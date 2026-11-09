@@ -21,6 +21,28 @@ A METHOD."
 ⛔⛔ ZERO CONTROL IS MANDATORY AND IT IS THE FIRST THING RUN: at J2 = 0 every derived
   coefficient must be EXACTLY zero. If it is not, I am measuring my quadrature.
 """
+import os as _os, sys as _sys
+def _host_root():
+    """Put the repo's host/ on sys.path regardless of this file's depth. The new repo
+    flattened guidance/*.py into host/ while mars/ and horizons/ stayed nested, so a
+    module like tg_pair_inclined sits one level ABOVE its importer. Running the stack
+    standalone is what found this -- copying files is not porting them."""
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    for _ in range(5):
+        if _os.path.basename(d) == "host":
+            return d
+        if _os.path.isdir(_os.path.join(d, "host")):
+            return _os.path.join(d, "host")
+        d = _os.path.dirname(d)
+    return None
+_h = _host_root()
+if _h and _h not in _sys.path:
+    _sys.path.insert(0, _h)
+    for _sub in ("mars", "horizons", "exact", "clock", "threebody"):
+        _p = _os.path.join(_h, _sub)
+        if _os.path.isdir(_p) and _p not in _sys.path:
+            _sys.path.insert(0, _p)
+
 import math, sys
 FAILED=[]
 def check(l,ok,d=""):

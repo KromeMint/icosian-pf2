@@ -5,6 +5,28 @@ with a TIME-DEPENDENT third-body force in place of J2.
 Reuses tg_pair_inclined's basis6 / plane_rho / ref_state / dgrav3 unchanged -- the same
 machinery work order 081200Z item 1 closed. Only the force and the clock origin differ.
 """
+import os as _os, sys as _sys
+def _host_root():
+    """Put the repo's host/ on sys.path regardless of this file's depth. The new repo
+    flattened guidance/*.py into host/ while mars/ and horizons/ stayed nested, so a
+    module like tg_pair_inclined sits one level ABOVE its importer. Running the stack
+    standalone is what found this -- copying files is not porting them."""
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    for _ in range(5):
+        if _os.path.basename(d) == "host":
+            return d
+        if _os.path.isdir(_os.path.join(d, "host")):
+            return _os.path.join(d, "host")
+        d = _os.path.dirname(d)
+    return None
+_h = _host_root()
+if _h and _h not in _sys.path:
+    _sys.path.insert(0, _h)
+    for _sub in ("mars", "horizons", "exact", "clock", "threebody"):
+        _p = _os.path.join(_h, _sub)
+        if _os.path.isdir(_p) and _p not in _sys.path:
+            _sys.path.insert(0, _p)
+
 import math
 import numpy as np
 import tg_pair_inclined as tgi

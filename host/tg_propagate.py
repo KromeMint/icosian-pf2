@@ -17,6 +17,28 @@ representation and measures what that costs:
 ⛔ CONTROL ON THE LADDER ITSELF: compare phi against base-2 and base-sqrt(phi) rungs. If phi
    is not better, the golden ladder is not doing work here and I must say so.
 """
+import os as _os, sys as _sys
+def _host_root():
+    """Put the repo's host/ on sys.path regardless of this file's depth. The new repo
+    flattened guidance/*.py into host/ while mars/ and horizons/ stayed nested, so a
+    module like tg_pair_inclined sits one level ABOVE its importer. Running the stack
+    standalone is what found this -- copying files is not porting them."""
+    d = _os.path.dirname(_os.path.abspath(__file__))
+    for _ in range(5):
+        if _os.path.basename(d) == "host":
+            return d
+        if _os.path.isdir(_os.path.join(d, "host")):
+            return _os.path.join(d, "host")
+        d = _os.path.dirname(d)
+    return None
+_h = _host_root()
+if _h and _h not in _sys.path:
+    _sys.path.insert(0, _h)
+    for _sub in ("mars", "horizons", "exact", "clock", "threebody"):
+        _p = _os.path.join(_h, _sub)
+        if _os.path.isdir(_p) and _p not in _sys.path:
+            _sys.path.insert(0, _p)
+
 import math, os, sys
 
 PHI = (1+5**0.5)/2
