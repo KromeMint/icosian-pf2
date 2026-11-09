@@ -437,9 +437,44 @@ both fixes did the 4× law appear.
 for a unit `u`. Norm error 8.4e-08 at 24 bits — same order, but a different KIND of error.
 A renormalise would cost a divide. **NOT BUILT, NOT MEASURED.**
 
-⇒ **NEXT: (a) `zrhsa` is COMBINATIONAL AND UNPIPELINED — NO fmax, 1,969 carry chains, the
-largest block in the stack. (b) The ABM register file (8 force vectors × 6 components)
-remains unbuilt, cost NOT MEASURED. (c) DSP choice is HIS: 22,544/0 DSP vs 884/42 DSP.**
+### ⚑⚑⚑ M111 — THE CRITICAL PATH IS THE DEPENDENCY CHAIN, NOT THE WIDTH
+
+**First timing number `zrhsa` has ever had** (registered wrapper; its FFs are not datapath):
+```
+-max_dsp 0  WNS@10ns -8.790 | @20ns +1.143 | @40ns +20.442   22,547 LUT  0 DSP  70-75 levels
+DSPs ok     WNS@10ns -6.419 | @20ns +3.466 | @40ns +23.466       884 LUT 42 DSP  49 levels
+```
+**Post-synth path ≈ 18.9 ns (LUT) / 16.5 ns (DSP) = 53 / 61 MHz.** ⛔ **NOT quoted as
+achieved** — at this project's 2.49× derate (M51, measured on a DIFFERENT block) that is
+~21 / ~24 MHz, and **no route has been run.**
+
+⚑⚑ **DSPs buy 25× THE AREA AND ONLY 13% OF THE TIMING** (22,547→884 LUT; 18.86→16.53 ns),
+still 49 logic levels with every multiply in a hard block ⇒ the five dependent multiplies
+`w·r1 → u·dr → u_i(u·dr) → ×ρ⁻¹ → ×KMU` are the path.
+
+**PREDICTION STATED BEFORE THE RUN** — *"if the chain is the limit, 1-deep should be ~1/5
+of 5-deep"*:
+| depth | mode | path | LUT | DSP | levels |
+|---|---|---|---|---|---|
+| 1 mult | `-max_dsp 0` | **4.56 ns** | 3,156 | 0 | 17 |
+| 1 mult | DSPs ok | **3.01 ns** | **0** | 6 | 6 |
+| 5 mult | `-max_dsp 0` | **18.86 ns** | 22,547 | 0 | 71 |
+| 5 mult | DSPs ok | **16.53 ns** | 884 | 42 | 49 |
+
+**Measured 4.14× / 5.49× against ~5× predicted.** ⇒ **THE CHAIN IS THE LIMIT.** ⚑ A
+prediction made before the run is what makes this evidence rather than a story fitted
+after — same discipline as M66's J2² and M98's convergence exponents.
+⇒ Pipelining 5 deep projects **~4.6 ns (219 MHz post-synth, ~88 MHz derated)** in LUTs or
+**~3.0 ns (332 / ~133 MHz)** with DSPs — **a PROJECTION, NOT MEASURED.**
+⚑ `zuvec` with DSPs is **0 LUT, 6 DSP, 3.01 ns** — the cleanest block in the stack.
+
+⛔ `create_clock` BEFORE `synth_design` fails ("No open design") — it must come via
+`read_xdc`. All six cells reported **NOT MEASURED, not a fake zero.**
+
+⇒ **NEXT: (a) THE PIPELINED MODULE IS NOT BUILT — the 4–5× projection rests on the 1-deep
+measurement and nothing else. (b) NO PAR anywhere; the 2.49× derate is borrowed from
+another block and has never been measured on `zrhsa`. (c) The ABM register file (8 force
+vectors × 6 components) is now the ONLY major unbuilt datapath piece.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
