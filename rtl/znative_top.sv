@@ -1,0 +1,128 @@
+// znative_top.sv -- THE FULL MANIP STACK, NATIVE MEMBERSHIP.
+//
+// ⛔⛔⛔ WHAT THIS CHANGES FROM zmanip_top, AND WHY. zmanip_top stays on main as the
+//   record of the drift; this does not replace it.
+//
+//   OUT: zband, ztrit       -- PHASE->VALUE TABLES (4 + 8 x 30-bit masks indexed by a
+//                              5-bit counter) for facts the w limb pair holds directly.
+//                              zseam reproduces every one of their outputs at 0/120.
+//   OUT: cm[0:9]            -- THE PORT I SHOULD NEVER HAVE MADE. CO, 092310Z: "the
+//                              force magnitude does NOT enter externally its part of
+//                              the force solve!!" gen_zharm3.py had already said it:
+//                              "cos(mE) IS PHASE m.k OF THE TICK -- 0 LUT, the carrier
+//                              already walks it." The magnitude now comes from
+//                              zharmrec, INTERNALLY.
+//   OUT: anomaly_ok         -- zparity's (phase < 30) on a 5-bit counter is ALWAYS
+//                              TRUE. A health output that CANNOT FIRE. Left unconnected.
+//   IN:  zseam              -- the seam and the ternary sign READ OFF THE LIMBS.
+//   IN:  zpair8, zpairform  -- the pair form's two arms, and z assembled with
+//                              golden_mul_cp: THE CO'S OWN GOLDEN ARITHMETIC. That
+//                              module was built and then LEFT OUT of zmanip_top while
+//                              binary modules were in it. golden_mul_cp synthesises to
+//                              ZERO LUT -- "a constant is free only as a literal",
+//                              measured.
+//   IN:  zharmrec           -- |z|^-3 as a Z[phi] RECURRENCE. Coefficients only
+//                              +-phi, 1, 2, +-phi^-1: a wire, a shift, or ONE Fibonacci
+//                              lane shift. 74 adds, 0 multipliers.
+//   KEPT: zparity, FOR THE SPINOR SHEET ONLY -- MEASURED, no single limb separates the
+//                              two sheets on any clock, so that bit is real state.
+//                              C^15 = -q; the 30 IS the spinor cover (M72). I called
+//                              this module dead once. It is not.
+//
+// ⛔ NOT YET NATIVE, STATED SO IT IS NOT MISTAKEN FOR FINISHED:
+//   · zharmrec's readout still accumulates into a 34-bit BINARY word (its 63 CARRY8)
+//   · fib_lane_shift carries W binary limbs, not (Z[phi] pair)/2^s with golden_norm
+//   golden_norm IS imported and available in this branch and is NOT yet wired into
+//   either readout. That is the next change, not this one.
+`default_nettype none
+
+module znative_top #(parameter int W = 20, parameter int NC = 30) (
+    input  var logic clk, rst,
+    input  var logic [3:0] adv,                      // advance each clock
+    input  var logic       pair_en,                  // advance the pair-form arms
+    input  var logic [1:0] rop,                      // radius op: HOLD/SEED/STEP/BACK
+    input  var logic signed [W-1:0] seed_a, seed_b,  // the radius ladder seed
+    input  var logic signed [2:0]   pair_seed [0:7], // the pair form's seed node
+    input  var logic       harm_step,                // advance the harmonic lanes
+
+    // ---- the state: the carrier itself, exported raw
+    output var logic signed [2:0] q [0:3][0:7],
+    output var logic [4:0] phase [0:3],              // ⛔ the sheet needs it; zseam does not
+    output var logic [3:0] shell [0:5],              // zconjoin's measured constants
+
+    // ---- the geometry, read off the limbs
+    output var logic [3:0] seam, trit_p, trit_m, trit_bal,
+    output var logic signed [1:0] alimb [0:3],
+    output var logic [2:0] n_seam,
+    output var logic       rendezvous,
+    output var logic [5:0] pair_meet,
+    output var logic       seam_fault,
+
+    // ---- the spinor sheet (the one thing the limbs do not carry)
+    output var logic [3:0] sheet, sheet_edge,
+
+    // ---- the pair form
+    output var logic signed [17:0] znum [0:7],       // z as 8 golden limbs
+    output var logic       pair_coincide,            // the FOLD: k=0 and k=15 only
+    output var logic       pair_exact_fail,
+
+    // ---- the radius ladder
+    output var logic signed [W-1:0] r_a, r_b,
+    output var logic [$clog2(NC+1)-1:0] r_len,
+    output var logic [3:0] r_ovf,
+
+    // ---- the force magnitude, SOURCED INTERNALLY
+    output var logic signed [33:0] inv3,
+    output var logic       harm_fault,
+
+    // ---- health
+    output var logic       exact_fail
+);
+
+  // ---------------------------------------------------------------- the four clocks
+  zclock4 u_clocks (.clk(clk), .rst(rst), .adv(adv), .q(q), .phase(phase),
+                    .shell(shell), .exact_fail(exact_fail));
+
+  // ------------------------------------------- the seam and the trit, FROM THE LIMBS
+  zseam #(.LW(3)) u_seam (
+      .q(q), .seam(seam), .p(trit_p), .m(trit_m), .balance(trit_bal),
+      .alimb(alimb), .n_seam(n_seam), .rendezvous(rendezvous),
+      .pair_meet(pair_meet), .fault(seam_fault));
+
+  // ------------------------------------------------- the spinor sheet, and ONLY that
+  // ⛔ anomaly_ok IS DELIBERATELY UNCONNECTED: (phase < 30) on a 5-bit counter cannot
+  //   fire. A health signal that cannot fail is worse than none -- it reads as proof.
+  zparity u_sheet (.phase(phase), .sgn(sheet), .boundary(sheet_edge),
+                   .anomaly_ok(/* UNCONNECTED ON PURPOSE -- cannot fire */));
+
+  // --------------------------------------- the pair form, with the GOLDEN arithmetic
+  zpairform #(.LW(3), .W(18), .SA(867), .SB(97), .WS(10)) u_pair (
+      .clk(clk), .rst(rst), .en(pair_en), .seed(pair_seed),
+      .num(znum), .exact_fail(pair_exact_fail));
+
+  // the FOLD is a property of the two arms coinciding -- tapped from zpair8 directly so
+  // it is observable, because "the arms coincide only at k=0 and k=15" is a claim the
+  // hardware should be able to contradict.
+  logic signed [2:0] pu [0:7], pd [0:7];
+  logic signed [3:0] psum [0:7], pdif [0:7];
+  logic pf_unused;
+  zpair8 #(.LW(3)) u_arms (
+      .clk(clk), .rst(rst), .en(pair_en), .seed(pair_seed),
+      .qu(pu), .qd(pd), .sum(psum), .diff(pdif),
+      .coincide(pair_coincide), .exact_fail(pf_unused));
+
+  // ----------------------------------------------------------- the radius, phi-ladder
+  logic signed [W-1:0] rt_a, rt_b;
+  fib_lane_shift #(.W(W), .NL(4), .NC(NC)) u_rad (
+      .clk(clk), .rst(rst), .op(rop), .lane(2'd0),
+      .seed_a(seed_a), .seed_b(seed_b),
+      .head_a0(r_a), .head_b0(r_b), .tail_a0(rt_a), .tail_b0(rt_b),
+      .len0(r_len), .ovf_lane(r_ovf));
+
+  // --------------------------------- the force magnitude: NO PORT, IT IS THE SOLVE
+  logic signed [4:0] hla [0:28], hlb [0:28];
+  zharmrec u_harm (.clk(clk), .rst(rst), .step(harm_step),
+                   .lane_a(hla), .lane_b(hlb), .val(inv3), .fault(harm_fault));
+
+endmodule
+`default_nettype wire
