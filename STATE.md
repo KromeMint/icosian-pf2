@@ -54,8 +54,48 @@ measured convergence exponents **3.98 / 5.96 / 7.93** vs expected 4/6/8.
 ⛔ One control was void (`0.000e+00` because the step loop never ran); replaced with a
 corrupted bootstrap weight, which fires at **17,316×**.
 
-⇒ **NEXT: the ABM integrator is HOST-ONLY. It needs `order` past force values — 8×6 words
-of state the RTL does not carry.** And M97's sparsity problem is untouched.
+### ⚑⚑⚑ M99 — THE RECIPROCAL WAS THE WHOLE COST. M97'S SPARSITY PROBLEM IS CLOSED.
+
+**Positive powers of `ρ` are FLAT in eccentricity; negative powers blow up.** Lanes at 1e-8:
+
+| e | ρ¹ | ρ² | ρ³ | ρ⁻¹ | ρ⁻³ |
+|---|---|---|---|---|---|
+| 0.0068 | **5** | **9** | **11** | 11 | 11 |
+| 0.0934 | **5** | **9** | **11** | 18 | 21 |
+| 0.2056 | **5** | **9** | **11** | 23 | **26** |
+| 0.5 | **5** | **9** | **11** | 29 | **30** |
+
+`ρ³` costs 11 lanes at e=0.5 exactly as at e=0.0068; `ρ` itself is **5 lanes to 1e-14**.
+**The carrier was never the problem — expanding the RECIPROCAL was.**
+
+⛔ **My first fix died on measurement: `log_φ(ρ)` is NOT sparse either (15/18/23/29 lanes).**
+The φ-exponent lane does not rescue this.
+
+⚑⚑⚑ **AND `ρ⁻³`/`ρ⁻⁵` WERE NEVER REQUIRED.** `|rr| = a·ρ` exactly (4.441e-16), so
+`rr = a·ρ·û`, and the integrator's own `ρ²` cancels both high powers:
+
+```
+rho^2 * dgrav3(rr,dr) == (MU/(a^3 rho)) * [ -dr + 3 u (u.dr) ]
+```
+
+**Verified 1.522e-15** over 6 orbits (`a` 57.9e6→778e6 km, `e` 0.0068→0.5, incl 0°→53.1°),
+**against `tgi.dgrav3`/`tgi.ref_state` themselves** — M97's lesson applied. Controls fire:
+coefficient 1 instead of 3 → 9.477e-01; `ρ⁻²` → 1.029e-01.
+
+**Reciprocal = Newton `y←y(2−ρy)`, `y₀=1`** since `ρ∈[1−e,1+e]`: **3 steps at e≤0.017,
+4 at e≤0.21, 6 at e=0.5.** Controls fire (`y₀=10` → inf; constant 3 → 1.450).
+
+⇒ **76 recurrence registers → 16, flat in eccentricity.** End-to-end vs DE441:
+**F/E = 1.000 on all 8 body-epochs, worst deviation 0.03%** — an identity, not an
+approximation.
+
+⛔⛔ **PRICE: ~10 runtime multiplies. A RUNTIME MULTIPLY IS NOT AN ADD-AND-SHIFT.** M53
+priced one 10-bit literal multiply at 410 LUT, so 10 multiplies vs 60 registers is **NOT
+MEASURED** and I am not asserting which wins.
+
+⇒ **NEXT: (a) regenerate `zharmrec.sv` for the `ρ⁻¹` form and synthesise the Newton
+reciprocal — the trade above is unresolved until then. (b) The ABM integrator is HOST-ONLY;
+it needs 8×6 words of past-force state the RTL does not carry.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 

@@ -258,6 +258,80 @@ def boot_weights(k):
     return W
 
 
+def integrate_abm_recip(a, k, h, ix, iy, lam0, lam_end, t0, apert, murho, order=8,
+                        nboot=40, ncorr=3, newton=6):
+    """CONFIG F. The REDUCED RHS, using only rho^-1, obtained from a SPARSE rho plus a
+    Newton reciprocal.
+
+    ⚑⚑⚑ THE IDENTITY, verified to 1.522e-15 over 6 orbits (incl. 53 deg inclination and
+      e=0.5), against tgi.dgrav3 and tgi.ref_state THEMSELVES, with two controls firing:
+
+          rho^2 * dgrav3(rr,dr)  ==  (MU/(a^3 rho)) * [ -dr + 3 u (u.dr) ],   u = rr/|rr|
+
+      because |rr| = a*rho exactly (measured 4.441e-16) so rr = a*rho*u and the
+      integrator's own rho^2 factor cancels BOTH high powers.
+      ⇒ rho^-3 AND rho^-5 WERE NEVER REQUIRED. The RHS needs ONE reciprocal power.
+
+    ⚑ AND WHY THIS MATTERS FOR COST: positive powers of rho are FLAT in eccentricity in
+      the lane basis (rho 5 lanes, rho^2 9, rho^3 11, at e=0.0068 AND at e=0.5), while
+      NEGATIVE powers blow up (rho^-1 11 -> 29, rho^-3 11 -> 30). The reciprocal is the
+      entire cost. So form rho SPARSELY (5 lanes, 16 registers, flat) and invert it with
+      Newton y <- y(2 - rho y), seeded y0 = 1 because rho is in [1-e, 1+e].
+      Measured: 3 steps to 1e-10 at e<=0.017, 4 at e<=0.21, 6 at e=0.5.
+      ⛔ log_phi(rho) is NOT sparse either (15/18/23/29 lanes) -- the exponent lane does
+        not rescue this. Measured, not assumed.
+      ⛔ 10 RUNTIME MULTIPLIES IS NOT ADDS-AND-SHIFTS. 76 registers -> 16 is a PRICED
+        trade, stated for his call, not claimed as a nativity win.
+    """
+    n = math.sqrt(tgi.MU / a ** 3)
+    M0 = clock_M(k, h, lam0)
+    t_of = lambda lm: t0 + (clock_M(k, h, lm) - M0) / n
+    MU = tgi.MU
+    STEP = 2 * math.pi / LM.nph
+    hh = STEP
+    N = max(order, int(math.ceil((lam_end - lam0) / hh - 1e-12)))
+
+    def rhs(lam, y):
+        dr, dv = y[:3], y[3:]
+        rho_t = tgi.plane_rho(k, h, lam)
+        rr, _ = tgi.ref_state(a, k, h, ix, iy, lam)
+        rr = np.asarray(rr, float)
+        x = (lam - lam0) / STEP
+        p = int(round(x))
+        OFFLAT[0] = max(OFFLAT[0], abs(x - p))
+        rho = LM.eval_phase(murho, p)              # rho from the SPARSE lanes
+        yv = 1.0                                   # Newton reciprocal, y0 = 1
+        for _ in range(newton):
+            yv = yv * (2.0 - rho * yv)
+        u = rr / math.sqrt(rr @ rr)
+        # the REDUCED form. rho^2 * acc is what the integrator wants, so return it direct.
+        rho2acc = (MU * yv / a**3) * (-dr + 3.0 * u * float(u @ dr)) \
+            + (rho_t * rho_t) * apert(rr, t_of(lam))
+        drho = k * math.sin(lam) - h * math.cos(lam)
+        return np.concatenate((dv, (drho / rho_t) * dv + rho2acc / (n * n)))
+
+    W = boot_weights(order)
+    ys = [np.zeros(6) for _ in range(order)]
+    for _ in range(nboot):
+        fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+        ys = [ys[0]] + [ys[0] + hh*sum(W[i, j]*fs[j] for j in range(order))
+                        for i in range(1, order)]
+    fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+    out = [(lam0 + j*hh, t_of(lam0 + j*hh), ys[j][:3].copy()) for j in range(order)]
+    for j in range(order - 1, N):
+        m = min(order, len(fs))
+        y = ys[-1] + hh*sum(AB_C[m][i]*fs[-1-i] for i in range(m))
+        for _ in range(ncorr):
+            fp = rhs(lam0 + (j+1)*hh, y)
+            m2 = min(order, len(fs) + 1)
+            y = ys[-1] + hh*(AM_C[m2][0]*fp
+                             + sum(AM_C[m2][i+1]*fs[-1-i] for i in range(m2-1)))
+        ys.append(y)
+        fs.append(rhs(lam0 + (j+1)*hh, y))
+        out.append((lam0 + (j+1)*hh, t_of(lam0 + (j+1)*hh), y[:3].copy()))
+    return out
+
+
 def integrate_abm(a, k, h, ix, iy, lam0, lam_end, t0, apert, lane, order=8, nboot=40,
                   ncorr=3):
     """Adams-Bashforth-Moulton in the clock lam, h = EXACTLY ONE carrier phase, with an
@@ -415,6 +489,7 @@ def run_epoch(ep):
         nrev = (le-lam0)/(2*math.pi)
         mu3e, r3e, n3 = LM.weights(k, h, lam0, 3)
         mu5e, r5e, n5 = LM.weights(k, h, lam0, 5)
+        murho, rrho, nrho = LM.weights(k, h, lam0, -1.0, tol=1e-14)   # rho ITSELF, sparse
         mu3q, r3q, _ = LM.weights(k, h, lam0, 3, quant=W_LIT)
         mu5q, r5q, _ = LM.weights(k, h, lam0, 5, quant=W_LIT)
         # A,B are FLOAT at a chosen steps/rev. C,D step EXACTLY 2 carrier phases, so
@@ -429,6 +504,7 @@ def run_epoch(ep):
             'C': (None,   (mu3e, mu5e)),
             'D': (None,   (mu3q, mu5q)),
             'E': (None,   (mu3q, mu5q)),      # ABM order 8, h = 1 phase, bootstrap start
+            'F': (None,   None),               # reduced RHS: sparse rho + Newton recip
         }
         res, wall = {}, {}
         kep = None
@@ -436,6 +512,10 @@ def run_epoch(ep):
             t = time.time()
             if tag == 'E':
                 sol = integrate_abm(a, k, h, ix, iy, lam0, le, 0.0, ap, lane, order=8)
+            elif tag == 'F':
+                nw = 3 if ecc <= 0.02 else (4 if ecc <= 0.25 else 6)
+                sol = integrate_abm_recip(a, k, h, ix, iy, lam0, le, 0.0, ap, murho,
+                                          order=8, newton=nw)
             else:
                 sol = integrate(a, k, h, ix, iy, lam0, le, 0.0, ap, None, lane, fine)
             wall[tag] = time.time()-t
@@ -529,7 +609,7 @@ def main():
         allr[ep] = r
         for b, v in r.items():
             print(f"    {b:>8} {v['a']:>13,.0f} {v['ecc']:>7.4f} {v['nrev']:>6.2f} "
-                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCDE"))
+                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCDEF"))
 
     print("\n  -- THE DECOMPOSITION, in km. Each column is ONE cause, isolated. --")
     print(f"    {'body-epoch':>20} {'B-A step':>12} {'C-B lane span':>14} "
@@ -553,11 +633,11 @@ def main():
                   f"{secs:>10.1f} s {D_/v['a']:>11.2e}")
 
     print("\n  -- WALL CLOCK: the native config does 1/26th the force evaluations --")
-    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCDE") + f" {'A/E':>7}")
+    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCDEF") + f" {'A/E':>7}")
     for ep, r in allr.items():
         for b, v in r.items():
             print(f"    {b+' '+ep[:4]:>20} "
-                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCDE")
+                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCDEF")
                   + f" {v['wall']['A']/max(v['wall']['E'],1e-9):>7.1f}x")
 
     # ------------------------------------------------------------------------ the gates
@@ -602,6 +682,22 @@ def main():
           worst_id < 1e-7, f"worst {worst_id:.3e}  (selection tol 1e-8)")
     check("the native config is cheaper in force evaluations than the baseline",
           all(v['wall']['D'] < v['wall']['A'] for r in allr.values() for v in r.values()))
+    print("\n  -- CONFIG F: the REDUCED RHS. rho^-3/rho^-5 were never required. --")
+    print(f"    {'body-epoch':>20} {'E (rho^-3,-5)':>14} {'F (rho^-1 only)':>16} {'F/E':>7} "
+          f"{'F vs baseline':>14} {'F/a':>10}")
+    for ep, r in allr.items():
+        for b, v in r.items():
+            print(f"    {b+' '+ep[:4]:>20} {v['res']['E']:>11,.0f} km {v['res']['F']:>13,.0f} km "
+                  f"{v['res']['F']/v['res']['E']:>7.3f} {v['res']['F']/v['res']['A']:>13.2f}x "
+                  f"{v['res']['F']/v['a']:>10.2e}")
+    frF = [v['res']['F']/v['a'] for r in allr.values() for v in r.values()]
+    print(f"    config F residual / a : min {min(frF):.2e}  max {max(frF):.2e}")
+    check("the REDUCED RHS reproduces the full one to within 2% on every body-epoch",
+          all(abs(v['res']['F']/v['res']['E'] - 1.0) < 0.02 for r in allr.values()
+              for v in r.values()),
+          "worst %.4f" % max(abs(v['res']['F']/v['res']['E'] - 1.0) for r in allr.values()
+                             for v in r.values()))
+
     print("\n  -- CONFIG E: the ON-LATTICE INTEGRATOR. RK4 (D) vs ABM order 8 (E) --")
     print(f"    {'body-epoch':>20} {'D RK4 h=2ph':>13} {'E ABM8 h=1ph':>13} {'E/D':>7} "
           f"{'E vs A baseline':>16} {'E/a':>10}")
