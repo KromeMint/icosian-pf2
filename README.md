@@ -76,6 +76,17 @@ an **add** — zero integer multipliers for the whole norm.
 (14,641/14,641 each way), so the ladder needs no stored history. `NC=30` is the tick's own
 period.
 
+### The cascade — `ζ`, and why the coefficients are triangular
+Field eqs 285: `ζ⁽ʳ⁾ := Σ (φ/2)^{rn} = 1/(1 − (φ/2)ʳ)` — *"the closed form of every nested
+geometric tower in the corpus"* — **with variants `ζ_X^(r)` for other decays.** The powers
+are one object: `ζ` → ones, `ζ²` → naturals, **`ζ³` → triangulars 1,3,6,10,15,21,28,36**.
+An inverse-**cube** force asks for the **third** power of a tower, and the cube is not a
+choice: `Λ = 2π/3` is the metric sector (R12), `g₆` has rotation-order 3, and the unique
+order-3 class *"carries both colour and metric gravity"* (field eqs 247).
+⇒ `zharm3` is **the same cascade read on the carrier's own phases** rather than evaluated
+term by term. Same mathematics, read natively. See branches `z/zrad3` and `z/zcascade`
+for the term-by-term forms and what they cost.
+
 ### `zharm3` — powers become harmonics
 `xⁿ = eⁿcosⁿE`, and `cosⁿE` expands into multiple angles — which are **other phases of the
 same tick, 0 LUT**. The runtime power chain disappears; the coefficients are per-body
