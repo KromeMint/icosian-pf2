@@ -189,11 +189,39 @@ ON-CHIP — M57's open architectural question, **his call.**
 (Venus), and at **Mars the no-debug build was LARGER** (2,251 vs 2,222). Below tool variance
 ⇒ **no "debug cost" to quote.** M58's effect is real but not here.
 
-⇒ **NEXT: (a) the sub-tick is NOT IN RTL AT ALL — no derivative lanes, no `δ` input.
-(b) The derivative weight sets are host FINITE DIFFERENCES and M=3 plateaued at p=3.00
-because my stencil is 2nd-order accurate — each derivative of `ρ^p` is the same harmonics
-and should be derived in CLOSED FORM. A finite difference is not a derivation.
-(c) Bench config E still runs `ρ⁻³`/`ρ⁻⁵`, so bench and RTL disagree on the canonical form.**
+### ⚑⚑⚑ M103 — THE SUB-TICK IS CLOSED FORM AND IT IS FREE
+
+**The derivatives of `ρ` CLOSE on `{1, ρ, ρ'}`:** `ρ'' = 1 − ρ` **exactly — no new
+function** — and `ρ'² = e² − (1−ρ)²` is **algebraic in ρ**. So every derivative of `ρ^p` is
+`A(ρ) + B(ρ)ρ'` with `A,B` Laurent polynomials, by the exact recursion
+`(A,B) → (B'(e²−(1−ρ)²) + B(1−ρ), A')`. **That is why the span holding `ρ^p` holds all its
+derivatives.**
+
+⚑ **Witness = the convergence exponent, NOT agreement with my own stencil:**
+**1.00 / 2.00 / 3.00 / 4.00** at e = 0.0167 / 0.0934 / 0.2056 — **M101's M=3 plateau at
+3.00 is GONE.** Mars at δ=1°: **1.38e-07 → 7.08e-10, 195×.** Control fires at 7,811×.
+
+⛔⛔ **And my FD comparison read EXACTLY 2.000 at m=3 — a relative difference of exactly 2
+means the two are NEGATIVES, a pure SIGN error. It was my stencil:** on `f=x³`
+(`f'''=6`) my coefficients gave **−6.000**. m=0/1/2 had already matched at 1e-17/1e-12/1e-9.
+**The clean number was the diagnostic.** ⛔ My gate was also mis-thresholded (3.27e-05 vs a
+1e-6 bar, when an m=3 FD at h=1e-3 has a ~1e-7 roundoff FLOOR) — M99's fault class again.
+
+⚑⚑⚑ **THE WHOLE TAYLOR SERIES FOLDS INTO ONE WEIGHT VECTOR, MEASURED EXACT TO 0.000e+00.**
+`δ` is the epoch sub-phase, fixed per mission ⇒ **one literal per lane, ZERO extra
+hardware.** Synthesised:
+```
+delta=0d  LUT=2549 FF=677 C8=63   delta=1d  LUT=2522 C8=63   delta=6d  LUT=2460 C8=61
+```
+⛔ **The 3.5% DROP is literal-value luck, NOT a saving — honest statement: no cost, within
+tool variance.** ⚑ **ZERO CONTROL PASSES: δ=0 reproduces the unshifted case at 1.437e-15.**
+Control with half δ fires at 5,407×. rc=0, 3,480 checks, 0 mismatches, planted 96.
+
+⇒ **NEXT: (a) ⛔ At W=24 the folded result FLOORS at ~1.5e-07, so for δ ≲ 2° the correction
+is ABSORBED AND INVISIBLE — exact and free, but currently buying nothing measurable.
+Raising W is what would expose it and that trade is NOT MEASURED. (b) The sub-tick is NOT
+wired into the benchmark — no `δ` path, so the km-level effect is NOT MEASURED.
+(c) Bench config E still runs `ρ⁻³`/`ρ⁻⁵`; bench and RTL disagree on the canonical form.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
