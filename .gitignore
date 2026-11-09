@@ -1,0 +1,11 @@
+# tmpfs and tool scratch -- fib_lane_shift.sv was LOST to /dev/shm. Nothing that
+# matters belongs anywhere a reboot can reach.
+__pycache__/
+*.pyc
+xsim.dir/
+*.wdb
+*.jou
+*.log
+*.pb
+.Xil/
+vivado*.str
