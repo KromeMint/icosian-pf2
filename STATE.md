@@ -397,10 +397,49 @@ were found by simulation, not synthesis. **Route A is NOT verified end to end.**
 is (192/192). ⛔ `tri` is a reserved net type — my first emission used it as a signal name
 and both tools refused; rc branching correctly said NOT MEASURED, not a fake zero.
 
-⇒ **NEXT: (a) `zuvec` needs a testbench with a planted fault before Route A can be called
-verified. (b) `zrhs` and `zuvec` are NOT WIRED TOGETHER — two modules, no top. (c) The ABM
-register file (8 force vectors × 6 components) remains unbuilt, cost NOT MEASURED.
-(d) Neither RHS is pipelined: NO fmax, 873–1,309 carry chains.**
+### ⚑ M110 — ROUTE A VERIFIED END TO END, AND THE CHEAP BUILD WAS UNDER-PRECISE
+
+`zrhsa.sv` wires `zuvec` → `zrhsq` in ONE top with a TB checking **both stages**:
+```
+ZRHSA_STAGE1 u   checks=192 mismatches=0
+ZRHSA_STAGE2 acc checks=192 mismatches=0
+ZRHSA_CONTROL planted differs 192/192     ZRHSA_PASS
+```
+| top | `-max_dsp 0` LUT / C8 | DSPs allowed |
+|---|---|---|
+| `zuvec` | 3,156 / 255 | **0 LUT, 6 DSP** |
+| `zrhsq` | 19,388 / 1,714 | 884 LUT, 36 DSP |
+| **`zrhsa`** | **22,544 / 1,969** | **884 LUT, 42 DSP** |
+
+⛔⛔⛔ **AND I CORRECTED MYSELF INSIDE THE SAME BELL.** Seeing 22,544 vs M109's 10,840 I
+wrote *"my scale decision cost 2.08×, `(26/18)²=2.09` predicted it."* **WRONG.** In `zuvec`
+`u = (w·r1) >>> W`, so **`u` carries 24 FRACTIONAL bits**; the 26-bit word only holds
+`|u| ≤ 1`. M108's `WU=18` carried **18 fractional bits**. ⇒ **The two builds are different
+PRECISIONS, not one model at two costs.**
+
+**Controlled sweep** (same draws every width; denominator `3|dr|`, which cannot vanish):
+monotonic at **~4× per 2 bits**, control at 4 bits fires 6.718e-02.
+```
+16 bits 1.634e-05 ABOVE | 18 bits 4.093e-06 ABOVE  <- M108, 20x OVER BUDGET
+20 bits 1.046e-06 ABOVE | 22 bits 2.521e-07 ABOVE
+24 bits 5.912e-08 BELOW the 2.01e-07 datapath  <- THE DESIGN POINT
+```
+⇒ **M108's 10,840 LUT build was UNDER-PRECISE BY 20×, not efficient. 22,544 LUT is the
+honest cost.** M100's shape again: *the cheap build was cheap because it was wrong.*
+⛔ **A cost comparison between two different precisions is not a cost comparison.**
+
+⛔ **The FIRST sweep was NON-MONOTONIC (18→1.879e-04, 20→2.618e-04) — two faults, mine:**
+a shared RNG so each width saw DIFFERENT draws (a tail statistic, not a dependence), and
+**a denominator `|3u(u·dr)|` that VANISHES when `dr ⊥ u`** — M46's trap exactly. Only after
+both fixes did the 4× law appear.
+
+⛔ **SEPARATE FAILURE MODE: quantising `u` breaks `|u|=1`**, and the identity is exact ONLY
+for a unit `u`. Norm error 8.4e-08 at 24 bits — same order, but a different KIND of error.
+A renormalise would cost a divide. **NOT BUILT, NOT MEASURED.**
+
+⇒ **NEXT: (a) `zrhsa` is COMBINATIONAL AND UNPIPELINED — NO fmax, 1,969 carry chains, the
+largest block in the stack. (b) The ABM register file (8 force vectors × 6 components)
+remains unbuilt, cost NOT MEASURED. (c) DSP choice is HIS: 22,544/0 DSP vs 884/42 DSP.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
