@@ -305,11 +305,37 @@ literal, **no refit** · clock E, no transcendental solve · **2,549 LUT / 677 F
 / 0 DSP**, ONE netlist source for every body, 3,480 integer checks 0 mismatches, planted
 control firing 96.
 
-⇒ **NEXT, AND THE LIST HAS NOT SHORTENED MUCH: (a) THE VARIATIONAL FORM IS STILL NOT IN
-RTL — only the inverse power is; the RHS assembly, the `û(û·dr)` product and the ABM state
-are ALL host-side. (b) The ABM integrator needs 8×6 words of past-force state the RTL does
-not carry — the largest unbuilt piece, and not small. (c) INPUT EPHEMERIS ERROR STILL NOT
-MEASURED, unit gain — it could dominate everything above and I have never bounded it.**
+### ⛔⛔⛔ M107 — "UNIT GAIN" IS WRONG BY UP TO 264×, AND I WROTE IT SIX TIMES
+
+**Measured** by perturbing `r₀`/`v₀` and re-propagating:
+
+| body | `r₀ +1 km` radial | at +100 km | along-track pos | `v₀` along-track |
+|---|---|---|---|---|
+| Mars | **28.48** | 28.48 | 0.58 | 2.35 |
+| EMB | **75.82** | 75.83 | 0.63 | 3.05 |
+| **Mercury** | **263.55** | 257.53 | 3.15 | 2.98 |
+
+**Linear across two decades** ⇒ a real amplification, not a nonlinearity. ⚑ **Mechanism
+stated BEFORE the run** (radial error → `a` → period → along-track drift growing LINEARLY),
+which is why along-track position barely amplifies and radial amplifies by hundreds — **the
+asymmetry is the signature.** Zero control **0.000e+00, exact.**
+
+⚑ **BUDGET NOW CLOSES, but only because the gain was measured.** Input error that would
+explain ALL of config H's residual: **Mercury 20.1 km · EMB 169.6 km · Mars 1,350.9 km.**
+DE441's inner-planet uncertainties are orders below 20 km ⇒ **the input is NOT dominant;
+the residual really is the method.** ⛔ **But carry the gain wherever the residual is
+quoted: below ~5,000 km at Mercury, anyone improving the method must bound the input to
+better than 20 km or be optimising against noise.**
+
+⛔ **LIMITS: measured on the BARE KEPLER arc (corrected-arc gain NOT MEASURED) · Venus NOT
+MEASURED · cross-track NOT MEASURED · DE441's error vs REALITY still NOT MEASURED and no
+self-consistency test can reach it.** ⚑ The file's printed precision IS measured and is
+negligible: 16 significant digits ⇒ ~1e-7 km = 0.1 mm.
+
+⇒ **NEXT: (a) THE VARIATIONAL FORM IS STILL NOT IN RTL — only the inverse power is; RHS
+assembly, the `û(û·dr)` product and the ABM state are ALL host-side. (b) The ABM integrator
+needs 8×6 words of past-force state the RTL does not carry — the largest unbuilt piece.
+(c) The corrected-arc gain and Venus's gain are NOT MEASURED.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
@@ -385,7 +411,7 @@ native arc is closed form, **36.1 µs/state regardless of horizon** (clock E, no
 ⛔ **The limit is FIRST-ORDER TRUNCATION in the variational derivation**, converged under
 16× refinement. The RTL datapath adds only 2.01e-07 of `a` (Mercury 11.6 km, Mars 45.8 km)
 — **arithmetic is not the limit.** GR uncarried (~480 km of Mercury's, a HYPOTHESIS never
-propagated). Input ephemeris error **NEVER MEASURED**, adds at unit gain.
+propagated). Input ephemeris error NOT MEASURED; **GAIN MEASURED 28×/76×/264× RADIAL (M107), NOT unity**.
 
 ---
 
