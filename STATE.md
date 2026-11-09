@@ -1,6 +1,79 @@
 # STATE — read this first after compaction
 
-`091427Z NOV 26` · repo `github.com/KromeMint/icosian-physics-general` (private) · `main`
+`091537Z NOV 26` · repo `github.com/KromeMint/icosian-physics-general` (private) · `main`
+
+---
+
+## ⚑⚑⚑ M97 — THE STEP SIZE IS THE WHOLE COST. THE LATTICE FORCE MODEL IS FREE.
+
+`host/horizons/bench_zharmrec.py`, **rc=0**, 8 body-epochs vs withheld DE441, decomposed
+so no column blames the model for the integrator:
+
+| cause | range |
+|---|---|
+| **step size** `B−A` | **+6,662 … +61,959 km — DOMINATES** |
+| lane span `C−B` | −2,057 … +3,073 km, **negative on 3 of 8** |
+| W=24 quantisation `D−C` | **worst 0.383 km — FREE** |
+
+Native residual/`a` **8.88e-05 … 6.45e-04** vs baseline 9.51e-06 … 6.86e-05 — about one
+decade, nearly all of it resolution. **~26× fewer force evaluations.**
+
+⛔⛔ **Mercury LOSES to bare Kepler at this resolution: 0.89× and 0.72×.** Both epochs.
+
+⇒ **NEXT STEP IS ON THE WORK ORDER: the SUB-TICK.** RK4's midpoints force `h = 2` phases,
+so 15 steps/rev is the finest on-lattice stencil; the found form's third job is literally
+*"sub-tick direction"*.
+
+### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
+
+- Tick eigen-angles measured `{±84,±156}` = `7×12`, `13×12` (det +1, orthogonal 5.6e-17).
+- `d_k = Re(conj(q)Cᵏq) = A cos(84k) + B cos(156k)` exact, **4.94e-15 over all 120 seeds**.
+- **`A` takes only FOUR values, 30 seeds each — a CLOCK LABEL**, ordered by latitude, swap
+  pairs reproducing the derived coset map `[3,2,1,0]`. Not in ℤ[φ]/2 (M75 holding).
+- A **stride-`s`** clock carries harmonics `7s`,`13s` mod 30; `7·13 ≡ 1`, so `s = 13m mod 30`
+  reaches every `m`. **`cos(mE)` is READ OFF A CO-RUNNING CLOCK, never computed.**
+- ⚑⚑⚑ **`2cos(12h)` is degree 4 and NOT in ℤ[φ] — but the PRODUCT polynomial's
+  coefficients ARE, 11/11 strides.** Every coefficient is `±φ`, `1`, `2`, `±φ⁻¹` ⇒ a wire,
+  a shift, or **one Fibonacci lane shift**. Lanes obey their recurrence to **8.882e-16 over
+  70 ticks**, wrong-recurrence control fires at 6.47. **74 adds, 46 regs, 0 multipliers.**
+- Lane values are **the nine shells, limbs `{0,±2,±4}` forever** ⇒ exact in ℤ[φ]; the only
+  approximation in the block is the W-bit literals.
+- ⚑ **ONE SOURCE, MANY WEIGHT SETS**: `dgrav3` needs `ρ⁻³` *and* `ρ⁻⁵`; same lanes, same
+  registers, different literals. **The second power is free.**
+
+| e | lanes | regs | CLB LUT | FF | CARRY8 | DSP |
+|---|---|---|---|---|---|---|
+| 0.0167 | 6 | 5 | **698** | 145 | 12 | 0 |
+| 0.0934 | 10 | 9 | **1,154** | 233 | 27 | 0 |
+| 0.2056 | 12 | 11 | **1,390** | 297 | 34 | 0 |
+| 0.5 | 16 | 15 | **1,835** | 341 | 53 | 0 |
+
+vs `zharm3n` 1,962 LUT / 134 CARRY8 **with `cm` off-chip**: 41% fewer LUT, 80% fewer carry
+chains, input closed. All sims 0 mismatches; planted-fault control fires every run.
+
+### ⛔⛔⛔ THE TWO THINGS THAT COST ME TWO RUNS — WRITE THESE DOWN
+
+1. **`⟨q,Cᵏq⟩` IS EXACTLY EVEN IN `k`** (measured `0.000e+00`, all four clock seeds) —
+   symmetric inner product, orthogonal `C`. **The self-dot lanes span only the 16-dim EVEN
+   subspace: cosines, no sines.** `ρ = 1 − e cos(λ−ω)` is even **only about periapsis**; I
+   fitted there and read at `λ₀`. **Mercury read 6.8e+80 km.**
+   ⇒ **THE SINES COME FROM CROSS-DOTS `⟨V[a],C^{sk}V[b]⟩`, `a≠b`** (not even: 1.618,
+   1.000) **and they obey the IDENTICAL recurrence** — same coefficients, new seeds only,
+   worst 4.441e-16. The order-4 polynomial annihilates `sin` too, so **the sines cost no
+   new structure.**
+2. ⛔ **MY DEFINING-IDENTITY GATE PASSED AT 1.398e-13 WHILE MERCURY READ 6.8e+80 km**,
+   because I built `rr` from the same periapsis origin as the weights. **A control
+   constructed from the object under test is not a control.** It now witnesses against
+   `tgi.plane_rho`/`tgi.dgrav3` themselves, four `λ₀`, with a wrong-origin control that fires.
+
+### ⛔⛔ AND MY NOISE CONTROL VOIDED THE SPAN CLAIM — SPARSITY IS THE ONLY CONTENT
+
+With cross-dots the basis is **rank 30 of 30** on 30 phases and fits **white noise to
+8.571e-15**. *A rank-30 basis on 30 points IS the phase→value table the order forbids.*
+Lanes needed at 1e-8 vs theory `1+2H`: **0.0068→11 (7) · 0.0167→15 (9) · 0.0934→21 (15) ·
+0.2056→26 (19) · 0.5→30 (35, exceeds 30 so the carrier cannot hold it)**. Noise needs all
+30 (**fires**), sawtooth 28. ⛔ **At `e ≳ 0.2`, 26-of-30 is close enough to a table that I
+will not call it native.**
 
 ---
 
@@ -142,10 +215,17 @@ BELOW." Set once at the first tick; no internal operation flips it.
 
 ## ⛔ OPEN, AND THE TRAPS THAT KEEP CATCHING ME
 
-- `zharm3`'s `cm[0:9]` is an **EXPOSED INPUT**. My claim that cos(mE) comes from the
-  up/down arm sum is **WRONG AS STATED** — the arm-sum ratio is **seed-dependent**
-  (stdev to 5.77e-01), so it is not a scalar cosine. The arms mix two rotation planes
-  (84° and 156°). **Unresolved.**
+- ✅ `zharm3`'s `cm[0:9]` **CLOSED by `zharmrec` (M97)** — see above. The old claim that
+  cos(mE) comes from the up/down arm sum stays **WRONG AS STATED** (arm-sum ratio
+  seed-dependent, stdev 5.77e-01); the real source is a **stride clock's dot**, and the
+  arms' two planes at 84°/156° are exactly why the self-dot is a *pair* of cosines.
+- ⛔ **NEW TOP OPEN ITEM: the STEP SIZE.** RK4's midpoints force `h = 2` carrier phases,
+  so 15 steps/rev is the finest on-lattice stencil, and that resolution — not the force
+  model — is the entire accuracy cost (B−A up to 61,959 km vs C−B at most 3,073). The
+  work order's found form already names the fix: **"sub-tick direction"**.
+- ⛔ **Sparsity degrades with eccentricity** (26 of 30 lanes at Mercury). Beyond
+  `e ≈ 0.35` the theoretical Fourier dimension exceeds 30, so the carrier genuinely
+  cannot represent `ρ⁻ᵖ` — the model saturates, which is correct, but it is a hard limit.
 - `zshadow` is **inert** against the current residual at both scales (arc means all land
   in shell 4; per-sample pooled corr −0.1007 over 1,168 points, signs flipping between
   epochs). The residual tracks **distance** (corr with `a` = +0.866).
@@ -166,13 +246,24 @@ BELOW." Set once at the first tick; no internal operation flips it.
 5. **Gates that assert the shape I expect instead of the property I need**, including
    tautologies printing `0.000e+00`.
 6. **Stale snapshots after a failed compile** return byte-identical results. Branch on rc.
+7. **A CONTROL BUILT FROM THE OBJECT UNDER TEST** — M97's identity gate passed at
+   1.398e-13 while the physics was wrong by 6.8e+80 km, because gate and model shared a
+   phase convention. **Witness against the real function, not my reconstruction of it.**
+8. **An assumption written only in prose is not a constraint** — M97's "the stencil is
+   on-lattice" was a docstring, never a gate, and `int()` truncation broke it silently.
+9. **A gate threshold that contradicts the design** measures my arithmetic, not the model
+   (asserted 1e-9 against a basis selected to 1e-8).
+10. **A complete basis is not a model.** Rank 30 on 30 points fits noise. Report SPARSITY.
 
 ---
 
 ## REPRODUCE
 
 ```bash
-python3 host/horizons/validate_stack.py      # 3 gates, rc=0, the 8 body-epochs
+python3 host/horizons/validate_stack.py       # 3 gates, rc=0, the 8 body-epochs
+python3 host/horizons/bench_zharmrec.py       # M97: the decomposed physical benchmark
+python3 rtl/gen_zharmrec.py --selftest        # the harmonic recurrence, host gates
+./rtl/run_zharmrec.sh 0.0167 0.0934 0.2056 0.5  # gen -> sim (+planted fault) -> synth
 python3 host/horizons/inv3_modes.py 2010-2014 # does the mantissa matter
 python3 rtl/gen_zdot.py --selftest            # host gates, no Vivado
 python3 rtl/gen_zharm3.py --selftest
