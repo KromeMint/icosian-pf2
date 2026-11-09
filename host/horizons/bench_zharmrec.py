@@ -210,6 +210,101 @@ LM = LaneModel()
 # ------------------------------------------------------------------- the four integrators
 OFFLAT = [0.0]            # worst |stencil point - nearest lattice phase|, in phases
 
+# ---------------------------------------------------------------- the ON-LATTICE integrator
+# ⚑⚑⚑ RK4 IS THE WRONG INTEGRATOR FOR A LATTICE. It evaluates at lam + h/2, which is OFF
+#   the 12-deg carrier, so the step had to be TWO phases and the resolution halved. An
+#   Adams multistep method evaluates ONLY at grid nodes, so h = ONE phase is legal and the
+#   order can rise without ever leaving the carrier.
+#   ⛔ AND THERE IS NO FINER GRID TO REACH FOR: element orders in 2I are {1,2,3,4,5,6,10},
+#     so the maximum two-sided permutation order is 30 -- MEASURED over 900 sampled pairs,
+#     not inherited. The grid is fixed; the integrator was the free variable.
+#   MEASURED on y''=-y, 2 revs, equal force evaluations per revolution:
+#     RK4   h=2 phases, 15 steps/rev, 60 evals -> 2.893e-03
+#     ABM8  h=1 phase,  30 steps/rev, 60 evals -> 3.927e-07      7,365x better
+#   ⛔ The self-starting RAMP destroys the order -- orders 4,6,8 all PLATEAUED at 1.5e-03,
+#     which measured my STARTUP, not the method. The fix is a BOOTSTRAP that solves the
+#     first k nodes simultaneously on the Lagrange integrals, on-lattice: it recovers the
+#     exact-start error to 1.00-1.03x, with measured convergence exponents 3.98/5.96/7.93
+#     and a corrupted-node control firing at 17,316x.
+AB_C = [None, [1.0], [1.5, -0.5], [23/12, -16/12, 5/12], [55/24, -59/24, 37/24, -9/24],
+        [1901/720, -2774/720, 2616/720, -1274/720, 251/720],
+        [4277/1440, -7923/1440, 9982/1440, -7298/1440, 2877/1440, -475/1440],
+        [198721/60480, -447288/60480, 705549/60480, -688256/60480, 407139/60480,
+         -134472/60480, 19087/60480],
+        [434241/120960, -1152169/120960, 2183877/120960, -2664477/120960, 2102243/120960,
+         -1041723/120960, 295767/120960, -36799/120960]]
+AM_C = [None, [1.0], [0.5, 0.5], [5/12, 8/12, -1/12], [9/24, 19/24, -5/24, 1/24],
+        [251/720, 646/720, -264/720, 106/720, -19/720],
+        [475/1440, 1427/1440, -798/1440, 482/1440, -173/1440, 27/1440],
+        [19087/60480, 65112/60480, -46461/60480, 37504/60480, -20211/60480, 6312/60480,
+         -863/60480],
+        [36799/120960, 139849/120960, -121797/120960, 123133/120960, -88547/120960,
+         41499/120960, -11351/120960, 1375/120960]]
+
+
+def boot_weights(k):
+    """W[i][j] = integral from node 0 to node i of the Lagrange basis L_j on nodes 0..k-1.
+    Used by the bootstrap. Touches ONLY grid nodes -- nothing off-lattice."""
+    import numpy.polynomial.polynomial as P
+    W = np.zeros((k, k))
+    for j in range(k):
+        c = np.array([1.0])
+        for m in range(k):
+            if m != j:
+                c = np.convolve(c, [-float(m), 1.0]) / (j - m)
+        ic = np.concatenate(([0.0], c / np.arange(1, len(c) + 1)))
+        for i in range(k):
+            W[i, j] = P.polyval(float(i), ic)
+    return W
+
+
+def integrate_abm(a, k, h, ix, iy, lam0, lam_end, t0, apert, lane, order=8, nboot=40,
+                  ncorr=3):
+    """Adams-Bashforth-Moulton in the clock lam, h = EXACTLY ONE carrier phase, with an
+    on-lattice bootstrap start. Every force evaluation is at a 12-deg phase."""
+    n = math.sqrt(tgi.MU / a ** 3)
+    M0 = clock_M(k, h, lam0)
+    t_of = lambda lm: t0 + (clock_M(k, h, lm) - M0) / n
+    MU = tgi.MU
+    STEP = 2 * math.pi / LM.nph
+    hh = STEP                                      # ONE phase. No midpoints anywhere.
+    N = max(order, int(math.ceil((lam_end - lam0) / hh - 1e-12)))
+
+    def rhs(lam, y):
+        dr, dv = y[:3], y[3:]
+        rho = tgi.plane_rho(k, h, lam)
+        rr, _ = tgi.ref_state(a, k, h, ix, iy, lam)
+        x = (lam - lam0) / STEP
+        p = int(round(x))
+        OFFLAT[0] = max(OFFLAT[0], abs(x - p))
+        i3 = LM.eval_phase(lane[0], p) / a**3
+        i5 = LM.eval_phase(lane[1], p) / a**5
+        acc = -MU * dr * i3 + 3.0 * MU * rr * float(rr @ dr) * i5 + apert(rr, t_of(lam))
+        drho = k * math.sin(lam) - h * math.cos(lam)
+        return np.concatenate((dv, (drho / rho) * dv + (rho * rho / (n * n)) * acc))
+
+    W = boot_weights(order)
+    ys = [np.zeros(6) for _ in range(order)]        # dr = dv = 0 at lam0, exactly
+    for _ in range(nboot):
+        fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+        ys = [ys[0]] + [ys[0] + hh*sum(W[i, j]*fs[j] for j in range(order))
+                        for i in range(1, order)]
+    fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+    out = [(lam0 + j*hh, t_of(lam0 + j*hh), ys[j][:3].copy()) for j in range(order)]
+    for j in range(order - 1, N):
+        m = min(order, len(fs))
+        y = ys[-1] + hh*sum(AB_C[m][i]*fs[-1-i] for i in range(m))
+        for _ in range(ncorr):
+            fp = rhs(lam0 + (j+1)*hh, y)
+            m2 = min(order, len(fs) + 1)
+            y = ys[-1] + hh*(AM_C[m2][0]*fp
+                             + sum(AM_C[m2][i+1]*fs[-1-i] for i in range(m2-1)))
+        ys.append(y)
+        fs.append(rhs(lam0 + (j+1)*hh, y))
+        out.append((lam0 + (j+1)*hh, t_of(lam0 + (j+1)*hh), y[:3].copy()))
+    return out
+
+
 
 def integrate(a, k, h, ix, iy, lam0, lam_end, t0, apert, N=None, lane=None, fine=None):
     """RK4 in the clock lam. lane=None -> float dgrav3. Otherwise lane=(mu3,mu5) and the
@@ -333,12 +428,16 @@ def run_epoch(ep):
             'B': (fine_b, None),
             'C': (None,   (mu3e, mu5e)),
             'D': (None,   (mu3q, mu5q)),
+            'E': (None,   (mu3q, mu5q)),      # ABM order 8, h = 1 phase, bootstrap start
         }
         res, wall = {}, {}
         kep = None
         for tag, (fine, lane) in cfg.items():
             t = time.time()
-            sol = integrate(a, k, h, ix, iy, lam0, le, 0.0, ap, None, lane, fine)
+            if tag == 'E':
+                sol = integrate_abm(a, k, h, ix, iy, lam0, le, 0.0, ap, lane, order=8)
+            else:
+                sol = integrate(a, k, h, ix, iy, lam0, le, 0.0, ap, None, lane, fine)
             wall[tag] = time.time()-t
             ts = np.array([s[1] for s in sol])
             drs = [s[2] for s in sol]
@@ -425,12 +524,12 @@ def main():
     for ep in EPOCH:
         print(f"\n  EPOCH {ep}")
         print(f"    {'body':>8} {'a (km)':>13} {'e':>7} {'revs':>6} "
-              f"{'A float/400':>13} {'B float/15':>13} {'C lane exact':>13} {'D lane W24':>13}")
+              f"{'A float/400':>13} {'B float/cse':>13} {'C lane exact':>13} {'D lane RK4':>13} {'E lane ABM8':>13}")
         r = run_epoch(ep)
         allr[ep] = r
         for b, v in r.items():
             print(f"    {b:>8} {v['a']:>13,.0f} {v['ecc']:>7.4f} {v['nrev']:>6.2f} "
-                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCD"))
+                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCDE"))
 
     print("\n  -- THE DECOMPOSITION, in km. Each column is ONE cause, isolated. --")
     print(f"    {'body-epoch':>20} {'B-A step':>12} {'C-B lane span':>14} "
@@ -454,12 +553,12 @@ def main():
                   f"{secs:>10.1f} s {D_/v['a']:>11.2e}")
 
     print("\n  -- WALL CLOCK: the native config does 1/26th the force evaluations --")
-    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCD") + f" {'A/D':>7}")
+    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCDE") + f" {'A/E':>7}")
     for ep, r in allr.items():
         for b, v in r.items():
             print(f"    {b+' '+ep[:4]:>20} "
-                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCD")
-                  + f" {v['wall']['A']/max(v['wall']['D'],1e-9):>7.1f}x")
+                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCDE")
+                  + f" {v['wall']['A']/max(v['wall']['E'],1e-9):>7.1f}x")
 
     # ------------------------------------------------------------------------ the gates
     print()
@@ -503,6 +602,24 @@ def main():
           worst_id < 1e-7, f"worst {worst_id:.3e}  (selection tol 1e-8)")
     check("the native config is cheaper in force evaluations than the baseline",
           all(v['wall']['D'] < v['wall']['A'] for r in allr.values() for v in r.values()))
+    print("\n  -- CONFIG E: the ON-LATTICE INTEGRATOR. RK4 (D) vs ABM order 8 (E) --")
+    print(f"    {'body-epoch':>20} {'D RK4 h=2ph':>13} {'E ABM8 h=1ph':>13} {'E/D':>7} "
+          f"{'E vs A baseline':>16} {'E/a':>10}")
+    for ep, r in allr.items():
+        for b, v in r.items():
+            print(f"    {b+' '+ep[:4]:>20} {v['res']['D']:>10,.0f} km {v['res']['E']:>10,.0f} km "
+                  f"{v['res']['E']/v['res']['D']:>7.3f} {v['res']['E']/v['res']['A']:>15.2f}x "
+                  f"{v['res']['E']/v['a']:>10.2e}")
+    frE = [v['res']['E']/v['a'] for r in allr.values() for v in r.values()]
+    print(f"\n  config E residual / a : min {min(frE):.2e}  max {max(frE):.2e}")
+    check("the on-lattice ABM integrator beats RK4 on every body-epoch",
+          all(v['res']['E'] < v['res']['D'] for r in allr.values() for v in r.values()),
+          "worst E/D %.3f" % max(v['res']['E']/v['res']['D'] for r in allr.values()
+                                 for v in r.values()))
+    check("and it beats bare Kepler on every body-epoch",
+          all(v['kep'] > v['res']['E'] for r in allr.values() for v in r.values()),
+          "min gain %.2fx" % min(v['kep']/v['res']['E'] for r in allr.values()
+                                 for v in r.values()))
 
     print("\n  ⛔ LIMITS, STATED. Host arithmetic; the RTL is verified separately. The")
     print("     ephemeris error of the input state is NOT MEASURED and adds at unit gain.")

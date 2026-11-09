@@ -20,9 +20,42 @@ decade, nearly all of it resolution. **~26× fewer force evaluations.**
 
 ⛔⛔ **Mercury LOSES to bare Kepler at this resolution: 0.89× and 0.72×.** Both epochs.
 
-⇒ **NEXT STEP IS ON THE WORK ORDER: the SUB-TICK.** RK4's midpoints force `h = 2` phases,
-so 15 steps/rev is the finest on-lattice stencil; the found form's third job is literally
-*"sub-tick direction"*.
+### ⚑⚑⚑ M98 — AND THE STEP SIZE IS FIXED: RK4 WAS THE WRONG INTEGRATOR
+
+**RK4 evaluates at `λ+h/2`, which is OFF the 12° carrier** — that is what forced `h = 2`
+phases. **An Adams multistep method evaluates ONLY at grid nodes, so `h = 1 phase` is
+legal** and the order rises without leaving the carrier.
+
+⛔ **And the grid was never the free variable: element orders in 2I are `{1,2,3,4,5,6,10}`,
+so the max two-sided permutation order is 30 — MEASURED over 900 sampled pairs.** There is
+no finer angular grid. The integrator was the only knob.
+
+| body-epoch | RK4 `h=2φ` | **ABM8 `h=1φ`** | vs baseline |
+|---|---|---|---|
+| Mercury 2020 | 37,338 km | **5,172 km** | 7.34× |
+| Venus 2020 | 38,837 | **13,487** | 6.28× |
+| EMB 2020 | 26,101 | **12,858** | 9.03× |
+| Mars 2020 | 74,396 | **38,475** | 3.22× |
+| Mercury 2010 | 33,494 | **5,303** | 1.97× |
+| Venus 2010 | 15,270 | **5,338** | 2.49× |
+| EMB 2010 | 31,634 | **15,544** | 3.54× |
+| **Mars 2010** | 20,241 | **11,546** | **0.74× — BEATS the fine float baseline** |
+
+**Residual/`a` 4.93e-05 … 1.69e-04** (was 8.88e-05 … 6.45e-04). ⚑ **M97's failure is
+closed: beats bare Kepler on all 8 body-epochs, min gain 4.55×** (RK4 lost at 0.89×/0.72×).
+
+On `y''=-y` at **equal force evaluations**: RK4 `h=2φ` **2.893e-03** vs ABM8 `h=1φ`
+**3.927e-07 — 7,365×**.
+
+⛔⛔ **THE SELF-STARTING RAMP WAS THE WHOLE PLATEAU** — orders 4/6/8 all read ~1.5e-03, so
+I was measuring my STARTUP. The **bootstrap** (first `k` nodes solved simultaneously on the
+Lagrange integrals, **on-lattice only**) recovers the exact start to **1.00–1.03×**, with
+measured convergence exponents **3.98 / 5.96 / 7.93** vs expected 4/6/8.
+⛔ One control was void (`0.000e+00` because the step loop never ran); replaced with a
+corrupted bootstrap weight, which fires at **17,316×**.
+
+⇒ **NEXT: the ABM integrator is HOST-ONLY. It needs `order` past force values — 8×6 words
+of state the RTL does not carry.** And M97's sparsity problem is untouched.
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
