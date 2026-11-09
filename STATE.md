@@ -367,11 +367,40 @@ SCALAR, not structure.** `rinv` is the only scalar shared by all three; I had th
 for two rounds. ⛔ My own order says *probe before a negative leaves my mouth* — **the rule
 is probe FIRST, not probe when stuck.**
 
-⇒ **NEXT: (a) `u` is an INPUT to zrhs, not produced by it — generating `û` from the lanes
-is unbuilt, so "the `û(û·dr)` product" is HALF done. (b) The ABM register file (8 force
-vectors × 6 components) is the remaining unbuilt piece, cost NOT MEASURED. (c) `zrhs` is
-combinational and unpipelined — NO fmax quoted, and at 633 carry chains the path is long.
-(d) DSP-vs-LUT is HIS call: 7,726/0 DSP vs 238/12 DSP.**
+### ⛔⛔⛔ M109 — THE MULTIPLY COUNT DOES NOT PREDICT THE COST
+
+**`û` is now PRODUCED, not assumed.** `û = ρ⁻¹w`, `w = M·r_plane/a`, and **`w`'s components
+are 5 lanes FLAT at every eccentricity** (DC + harmonic 1, like `ρ`; rep err 2.1e-14).
+Identity `ρ²dgrav3 = (MU/a³)[−ρ⁻¹dr + 3ρ⁻³w(w·dr)]` verified **2.309e-15**, control 1.299e-01.
+**Both routes cost 12 runtime products** — normalising only moves the ρ power between the
+vector and the scalar. I built route B on that basis. **The cost contradicted the count:**
+
+```
+ROUTE A  zrhs 7,726 + zuvec 3,114 = 10,840 LUT /  873 C8   <- WINS 1.40x / 1.50x
+ROUTE B  zrhs2                      15,212 LUT / 1,309 C8   (e_max 0.21)
+```
+
+⛔ **Wrong explanation 1 — "A's figure excluded `û`."** TRUE, and I built `zuvec` rather
+than argue it (3,114 LUT). Correcting it did **not** flip the verdict.
+⛔ **Wrong explanation 2 — "B pays for e=0.5 headroom."** MEASURED FALSE: the whole
+headroom is **4.7%** (15,212→15,920 across e_max 0.21/0.30/0.50). ⚑ My suspect was
+innocent, and I only know because I swept the knob instead of asserting it.
+⚑⚑ **WHAT COSTS IS OPERAND WIDTH, NOT COUNT.** B's context is 60 bits vs A's 52;
+multiplier area goes as width², `(60/52)² = 1.33`, times 12-vs-9 in-module = 1.78 predicted
+against 1.40 measured. ⇒ **Same shape as M100 INVERTED: there I counted registers and was
+wrong by 3.3× because multiplies cost; here I counted multiplies and was wrong because
+width costs. BOTH TIMES I COUNTED THE QUANTITY THAT WAS EASIEST TO COUNT.**
+
+⛔ **`zuvec` IS SYNTHESISED BUT NOT SIMULATED** — no TB, no planted control, no host
+comparison. Its cost is real; its **correctness is NOT MEASURED**, and M108's width faults
+were found by simulation, not synthesis. **Route A is NOT verified end to end.** `zrhs2`
+is (192/192). ⛔ `tri` is a reserved net type — my first emission used it as a signal name
+and both tools refused; rc branching correctly said NOT MEASURED, not a fake zero.
+
+⇒ **NEXT: (a) `zuvec` needs a testbench with a planted fault before Route A can be called
+verified. (b) `zrhs` and `zuvec` are NOT WIRED TOGETHER — two modules, no top. (c) The ABM
+register file (8 force vectors × 6 components) remains unbuilt, cost NOT MEASURED.
+(d) Neither RHS is pipelined: NO fmax, 873–1,309 carry chains.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
