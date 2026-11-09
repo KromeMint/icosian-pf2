@@ -1,4 +1,4 @@
-read_verilog -sv {ztick8.sv zdot.sv zclock4.sv zband.sv zparity.sv fib_lane_shift.sv zharm3.sv zmanip_top.sv}
+read_verilog -sv {ztick8.sv zdot.sv zclock4.sv zband.sv zparity.sv ztrit.sv fib_lane_shift.sv zharm3n.sv zmanip_top.sv}
 synth_design -top zmanip_top -part xck26-sfvc784-2LV-c -mode out_of_context -no_srlextract -max_dsp 0
 set lut [llength [get_cells -hier -filter {PRIMITIVE_GROUP == CLB && REF_NAME =~ LUT*}]]
 set ff  [llength [get_cells -hier -filter {REF_NAME =~ FD*}]]
