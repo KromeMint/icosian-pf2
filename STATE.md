@@ -132,11 +132,44 @@ and `--power`.
 was a periapsis-origin fit needing 10 lanes, valid only when `λ₀ = ω`. **DO NOT QUOTE
 M97'S TABLE WITHOUT THIS.**
 
-⇒ **NEXT: (a) the weights now depend on the CLOCK ORIGIN λ₀, i.e. on the epoch state — a
-wider literal dependency than GM/J2 and NOT yet reconciled with F17's consistency layer.
-(b) The bench still runs the `ρ⁻³`/`ρ⁻⁵` path in config E, so bench and RTL disagree about
-which form is canonical. (c) The ABM integrator is HOST-ONLY; 8×6 words of past-force
-state the RTL does not carry.**
+### ⚑⚑⚑ M101 — THE ORIGIN SHIFT *IS* THE TICK, AND THE SUB-TICK IS A TAYLOR SERIES
+
+⛔⛔ **M100's "λ₀ is a wider literal dependency" was MY SELECTOR, not the physics.** The lane
+basis is **closed under the tick** (shifted lanes in span, worst **3.908e-14**), so weight
+magnitudes MUST coincide under a one-phase shift. Greedy OMP gave 2.654e-02 and different
+lane *sets* ⇒ **greedy selection is not tick-covariant and was manufacturing the dependence.**
+
+On a **fixed, body-independent** basis (pivoted QR, 30 lanes, cond 3.628):
+```
+w depends ONLY on lam0 - omega : 0.000e+00 .. 4.857e-17
+w(lam0+Delta) == T^T w(lam0)   : 1.004e-15   (3 origins)
+  CONTROL with T^2             : 2.278e-02   FIRES
+```
+⚑⚑⚑ **THE EPOCH ENTERS AS POWERS OF ONE LITERAL MATRIX `T` = THE TICK ON LANE
+COEFFICIENTS.** `ω` and `λ₀` are **one** literal (`λ₀−ω`), not two. ⛔ **Price: 30 lanes
+(the full span) instead of 23 — and a rank-30 basis fits anything, so its 2e-15 is
+content-free. 30 lanes buys λ₀-independence; 23 refits per epoch. HIS CALL.**
+
+⚑ **Integer phase offsets are EXACT** (periapsis weights + `Tⁿ` → **6.0e-15**); control
+(`T⁴` for a 3-phase shift) fires at **3.313e+12**. The **sub-phase** residue is real,
+linear in the offset and ∝ `e` (2.29e-02 at 6°, e=0.2056) ⇒ **it is exactly the "sub-tick
+direction" the work order already names — a mechanism on the order, not a wart.**
+
+⚑⚑⚑ **AND THE SUB-TICK IS A TAYLOR SERIES WHOSE DERIVATIVE LANES ARE ALREADY IN THE SPAN**
+(each derivative of `ρ^p` is the same harmonics). One extra weight set per order, **δ the
+only runtime scalar.** Exponents in δ **1.00 / 2.00 / 3.00** vs expected 1/2/3; control
+(order-2 weight, order-1 δ power) fires at **9,849×**. At a half-phase, two orders give
+**2.29e-02 → 6.85e-05** (Mercury).
+
+⛔ **M=3 reads p=3.00 where 4 is expected and is WORSE than M=2 at 6° — that is MY STENCIL**
+(order-3 FD only 2nd-order accurate). M98's plateau signature again. **Confirmed to order 2;
+order 3 NOT MEASURED.**
+
+⇒ **NEXT: (a) the 30-lane FIXED basis is NOT BUILT — `zharmrec.sv` still emits a greedy
+per-body selection that M101 shows is not tick-covariant, so RTL and host disagree.
+(b) `T`'s cost is NOT MEASURED, and M100 is the warning: I priced Newton by registers and
+was wrong 3.3×. (c) The derivative weight sets are host FINITE DIFFERENCES — a finite
+difference is not a derivation, and the M=3 plateau is what that costs.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
