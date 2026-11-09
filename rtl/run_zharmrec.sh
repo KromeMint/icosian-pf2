@@ -54,10 +54,17 @@ for E in "${ECCS[@]}"; do
   echo "---- e = $E ----"
 
   # 2. generate module + TB from ONE source
-  nice -n 15 python3 gen_zharmrec.py --ecc "$E" -W 24 > /tmp/zhr_gen.txt
+  # ⛔ POWER -1, NOT -3. M99's identity removed the need for rho^-3/rho^-5
+  #   (rho^2*dgrav3 == (MU/(a^3 rho))*[-dr + 3u(u.dr)], verified 1.522e-15), and M100's
+  #   synthesis showed the DENSE lane reciprocal beats a Newton reciprocal 3.3x in LUT.
+  #   ⛔ omega/lam0 are REAL, not periapsis: rho is even only about periapsis, and an
+  #     earlier build fitted there and read at lam0 -- Mercury read 6.8e+80 km.
+  nice -n 15 python3 gen_zharmrec.py --ecc "$E" --omega 0.7 --lam0 1.7 --power -1 \
+       -W 24 > /tmp/zhr_gen.txt
   if [ $? -ne 0 ]; then echo "  GENERATE: FAIL"; tail -6 /tmp/zhr_gen.txt; RC=1; continue; fi
   echo "  GENERATE            : $(grep -a 'lanes' /tmp/zhr_gen.txt | head -1 | sed 's/^ *//')"
   echo "  RECONSTRUCTION      : $(grep -a 'rel err' /tmp/zhr_gen.txt | sed 's/^ *//')"
+  echo "  LANES/REGS          : $(grep -a 'lanes' /tmp/zhr_gen.txt | tail -1 | sed 's/^ *//')"
 
   # 3. PLANT A FAULT -- drop the negation on lane 0's recurrence. Deterministic string.
   rm -rf /tmp/zhr_bad; mkdir -p /tmp/zhr_bad

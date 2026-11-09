@@ -93,9 +93,50 @@ approximation.
 priced one 10-bit literal multiply at 410 LUT, so 10 multiplies vs 60 registers is **NOT
 MEASURED** and I am not asserting which wins.
 
-⇒ **NEXT: (a) regenerate `zharmrec.sv` for the `ρ⁻¹` form and synthesise the Newton
-reciprocal — the trade above is unresolved until then. (b) The ABM integrator is HOST-ONLY;
-it needs 8×6 words of past-force state the RTL does not carry.**
+### ⛔⛔⛔ M100 — SYNTHESIS REVERSED M99, AND THE CHEAP BUILD WAS CHEAP BECAUSE IT WAS WRONG
+
+**M99's Newton recommendation is WITHDRAWN.** Measured, OOC, `-max_dsp 0`:
+
+| build | CLB LUT | FF | CARRY8 |
+|---|---|---|---|
+| **A dense `ρ⁻¹` (23 lanes/76 reg)** | **2,465** | 593 | **62** |
+| B sparse `ρ` (5 lanes/16 reg) | 601 | 129 | 12 |
+| `zrecip` NSTEP=3/4/5/6 | 5,056 / 7,571 / 10,086 / 12,601 | 0 | 421/629/837/1,045 |
+| **B + Newton(4), ONE synth unit** | **8,160** | 129 | **640** |
+
+**A wins 3.3× LUT, 10.3× CARRY8.** ⇒ **I optimised the wrong resource** — 76 vs 16
+registers is 593 vs 129 FF, nearly free, while multiplies cost **~2,515 LUT per Newton
+step, dead linear.** Combined synth 8,160 vs my arithmetic 8,172 ⇒ **no cross-boundary
+sharing**; I measured the combination, not a sum.
+
+⚑⚑⚑ **THE REAL RESULT: THE LATTICE'S "WASTEFUL" 23-LANE RECIPROCAL IS 3.3× CHEAPER IN
+SILICON THAN TEXTBOOK NEWTON DIVISION.** Dense lanes are adds and shifts. **I spent M97 and
+M99 trying to fix the 23-lane density; it was already right, and sparsity was the wrong
+objective function.** ⚑ `zrecip` at NSTEP=5 is **0 DSP / 10,086 LUT — finder72 exactly**,
+which is why 0 DSP is not a nativity test.
+
+⛔⛔ **AND THE COMMITTED RTL HAD CARRIED NEITHER M97'S NOR M99'S FIX** — the generator still
+used the periapsis origin and `ρ⁻³` through two pushes. **A fix that lives only in the host
+is not a fix to the build.** Now regenerated on the cross-dot basis with real `(k,h,λ₀)`
+and `--power`.
+
+`run_zharmrec.sh` rc=0, planted control firing every run:
+
+| e | lanes | regs | CLB LUT | FF | CARRY8 | sim | planted |
+|---|---|---|---|---|---|---|---|
+| 0.0167 | 11 | 36 | 1,270 | 289 | 27 | 1,200, 0 mism | 88 |
+| 0.0934 | 18 | 58 | **1,920** | 449 | 46 | 2,040, 0 mism | 88 |
+| 0.2056 | 23 | 76 | **2,465** | 593 | 62 | 2,640, 0 mism | 88 |
+
+⛔ **M97 reported Mars at 1,154 LUT; the CORRECT build is 1,920 — 1.7× more.** The 1,154
+was a periapsis-origin fit needing 10 lanes, valid only when `λ₀ = ω`. **DO NOT QUOTE
+M97'S TABLE WITHOUT THIS.**
+
+⇒ **NEXT: (a) the weights now depend on the CLOCK ORIGIN λ₀, i.e. on the epoch state — a
+wider literal dependency than GM/J2 and NOT yet reconciled with F17's consistency layer.
+(b) The bench still runs the `ρ⁻³`/`ρ⁻⁵` path in config E, so bench and RTL disagree about
+which form is canonical. (c) The ABM integrator is HOST-ONLY; 8×6 words of past-force
+state the RTL does not carry.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 

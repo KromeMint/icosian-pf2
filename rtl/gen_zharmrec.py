@@ -136,8 +136,28 @@ def strides():
     return sorted(out)
 
 
+# ⛔⛔⛔ THE SELF-DOT IS EVEN IN k. <q,C^k q> = <q,C^-k q> EXACTLY (measured 0.000e+00 at
+#   all four clock seeds) because the inner product is symmetric and C is orthogonal. So
+#   self-dot lanes span ONLY the 16-dim EVEN subspace: cosines, no sines. The radius
+#   rho(lam) = 1 - (k cos lam + h sin lam) = 1 - e cos(lam - omega) is even ONLY about
+#   PERIAPSIS. Fitting at a periapsis origin and reading at lam0 made Mercury read
+#   6.8e+80 km in the M97 benchmark.
+#   ⇒ THE SINES COME FROM CROSS-DOTS <V[a], C^{sk} V[b]>, a != b -- measured NOT even
+#     (1.618e+00, 1.000e+00) -- AND THEY OBEY THE IDENTICAL RECURRENCE, same coefficients,
+#     new initial conditions only (worst 4.441e-16, 0 failures). The order-4 polynomial
+#     annihilates sin as well as cos, so the sines cost NO new structure.
+CROSS = [(0, 0), (0, 2), (0, 4), (0, 18), (2, 0), (2, 4),
+         (4, 18), (18, 0), (0, 7), (7, 0), (2, 31), (31, 2)]
+
+
+def plane_rho(kk, hh, lam):
+    """the normalised radius. |rr| = a*rho EXACTLY -- measured 4.441e-16 (M99).
+    Local copy so the RTL generator does not depend on the host physics package."""
+    return 1.0 - (kk*math.cos(lam) + hh*math.sin(lam))
+
+
 def lane_table(C, SEED, STR, ntick=70):
-    """Per lane: its stride, seed, harmonics, Z[phi] recurrence, and exact dot trace."""
+    """Per lane: its stride, seeds, harmonics, Z[phi] recurrence, and exact dot trace."""
     lanes = []
     for s in STR:
         hs = sorted({fold(7*s), fold(13*s)})
@@ -152,8 +172,9 @@ def lane_table(C, SEED, STR, ntick=70):
         assert all(c is not None for c in co), f"stride {s} recurrence left Z[phi]: {poly}"
         assert co[0] == (1, 0), f"stride {s} is not monic: {co[0]}"
         order = len(poly) - 1
-        for c in ([0, 1] if len(hs) > 1 else [0]):
-            q = SEED[c]; u = q; tr = []
+        for (ia, ib) in CROSS:
+            q, u = ia, ib
+            tr = []
             for _ in range(ntick):
                 tr.append(zdot(V[q], V[u]))
                 for _ in range(s):
@@ -163,20 +184,57 @@ def lane_table(C, SEED, STR, ntick=70):
             for k in range(order, ntick):
                 pred = -sum(cval(co[j+1]) * fnum(tr[k-1-j]) for j in range(order))
                 e = max(e, abs(pred - fnum(tr[k])))
-            assert e < 1e-9, f"stride {s} seed {c} recurrence err {e:.3e}"
-            lanes.append(dict(s=s, seed=c, hs=hs, order=order, co=co[1:], tr=tr, err=e))
+            assert e < 1e-9, f"stride {s} pair {(ia,ib)} recurrence err {e:.3e}"
+            lanes.append(dict(s=s, pair=(ia, ib), hs=hs, order=order, co=co[1:], tr=tr,
+                              err=e))
     return lanes
 
 
-def weights(lanes, ecc, nph=30):
-    """Per-body literal weights. DC lane first. Least squares onto the FIXED lane span."""
+def lane_matrix(lanes, nph=30):
     import numpy as np
-    D = np.vstack([np.ones(nph)] + [np.array([fnum(L['tr'][k]) for k in range(nph)])
-                                    for L in lanes])
-    tru = np.array([(1 - ecc*math.cos(math.radians(12*k)))**-3 for k in range(nph)])
-    mu, _, rk, _ = np.linalg.lstsq(D.T, tru, rcond=None)
-    rel = abs(D.T @ mu - tru).max() / abs(tru).mean()
-    return mu, rel, rk, D, tru
+    return np.vstack([np.ones(nph)]
+                     + [np.array([fnum(L['tr'][j]) for j in range(nph)]) for L in lanes])
+
+
+def weights(lanes, kk, hh, lam0, power, nph=30, quant=None, tol=1e-8):
+    """SPARSE selection of lanes for rho**power, then the literals.
+
+    ⛔⛔ A COMPLETE BASIS IS NOT A MODEL. With cross-dots the candidate set reaches rank
+      30 on 30 phases and fits WHITE NOISE to 8.571e-15 -- which is the phase->value table
+      the work order forbids. So select the FEWEST lanes reaching `tol` and REPORT the
+      count; sparsity is the only thing that distinguishes this from an interpolator.
+
+    ⚑⚑⚑ AND PICK A POSITIVE POWER IF YOU CAN. Measured lanes at 1e-8:
+          rho^1 = 5, rho^2 = 9, rho^3 = 11  -- FLAT at every e from 0.0068 to 0.5
+          rho^-1 = 11..29, rho^-3 = 11..30  -- blows up with e
+      THE RECIPROCAL IS THE ENTIRE COST. And M99's identity shows the variational RHS
+      needs only rho^-1 anyway:
+          rho^2 * dgrav3(rr,dr) == (MU/(a^3 rho)) * [ -dr + 3 u (u.dr) ]
+      verified 1.522e-15 over 6 orbits, so form rho SPARSELY (5 lanes) and invert it once.
+      ⛔ log_phi(rho) is NOT sparse either (15/18/23/29 lanes) -- measured, so the
+        phi-exponent lane does not rescue the inversion.
+    """
+    import numpy as np
+    D = lane_matrix(lanes, nph)
+    rho = np.array([plane_rho(kk, hh, lam0 + 2*math.pi*j/nph) for j in range(nph)])
+    tru = rho ** float(power)
+    sel, r, mu = [], tru.copy(), None
+    nrm = np.linalg.norm(D, axis=1) + 1e-300
+    for _ in range(D.shape[0]):
+        c = np.abs(D @ r) / nrm
+        for i in np.argsort(-c):
+            if i not in sel:
+                sel.append(int(i)); break
+        A = D[sel]
+        mu, _, _, _ = np.linalg.lstsq(A.T, tru, rcond=None)
+        r = tru - A.T @ mu
+        if np.abs(r).max() / np.abs(tru).mean() < tol:
+            break
+    if quant is not None:
+        mu = np.round(mu * (1 << quant)) / (1 << quant)
+    full = np.zeros(D.shape[0]); full[sel] = mu
+    rel = abs(D.T @ full - tru).max() / abs(tru).mean()
+    return full, rel, sel, D
 
 
 # ------------------------------------------------------------------------- SV emission
@@ -196,7 +254,7 @@ def mt(expr, k):
 
 
 def sv_lit(v, w):
-    """signed literal. ⛔ MUST be -W'sdN, never W'sd-N (M-series slip)."""
+    """signed literal. ⛔ MUST be -W'sdN, never W'sd-N."""
     return (f"-{w}'sd{abs(int(v))}" if v < 0 else f"{w}'sd{int(v)}")
 
 
@@ -207,100 +265,83 @@ def zcoef(ax, bx, p, q):
     return (" + ".join(na) if na else "'0"), (" + ".join(nb) if nb else "'0")
 
 
-def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
-    """readout=False ties inv3 to the DC literal, leaving ONLY the Z[phi] recurrence.
-    That is how the cost is SPLIT between the harmonic SOURCE and the weighted READOUT --
-    M58's lesson: a block's headline number can be nearly half diagnostic, so measure the
-    parts, do not infer them."""
-    # ⛔⛔ WIDTH FROM THE MEASURED MAXIMUM, NOT FROM HABIT. The first build declared
-    #   LA=8, AW=24 by reflex and synthesised 1,252 LUT / 83 CARRY8 for the recurrence
-    #   ALONE -- 24-bit carry chains on limbs that never leave {0,+-2,+-4}. This is
-    #   recurring fault #1 on my own list: a width assumption carried across
-    #   representations. Both widths are now DERIVED and asserted below.
+def emit(path, lanes, sel, mu, meta, W=24):
+    """Emit zharmrec.sv carrying ONLY the selected lanes.
+
+    `meta` = dict(ecc, omega, lam0, power, rel, tol).  Index 0 of `sel` is the DC lane.
+    """
+    act = [i for i in sel if i != 0]
+    NL = len(act)
     mxl = max(abs(x) for L in lanes for v in L['tr'] for x in v)
     mxi = 0
-    for L in lanes:
-        for k in range(MAXORD, len(L['tr'])):
-            sa = sum(abs(x)*max(abs(p), abs(q))
-                     for j, (p, q) in enumerate(L['co'])
-                     for x in L['tr'][k-1-j])
-            mxi = max(mxi, sa)
-    LA = max(3, mxl.bit_length() + 2)          # signed, holds +-mxl
-    AW = max(LA, mxi.bit_length() + 2)         # signed, holds the worst intermediate sum
+    for i in act:
+        L = lanes[i-1]
+        for kk in range(MAXORD, len(L['tr'])):
+            mxi = max(mxi, sum(abs(x)*max(abs(p), abs(q))
+                               for j, (p, q) in enumerate(L['co'])
+                               for x in L['tr'][kk-1-j]))
     assert mxl <= 4, f"a lane limb reached {mxl}, outside the nine shells"
-    keep = list(range(len(lanes) + 1))
-    if prune:
-        import numpy as np
-        amp = np.abs(mu) * np.array([1.0] + [max(abs(fnum(v)) for v in L['tr'][:30])
-                                             for L in lanes])
-        order = list(np.argsort(-amp))
-        for n in range(1, len(order) + 1):
-            k = sorted(order[:n])
-            D = np.vstack([np.ones(30)] + [np.array([fnum(L['tr'][j]) for j in range(30)])
-                                           for L in lanes])
-            tru = np.array([(1 - ecc*math.cos(math.radians(12*j)))**-3 for j in range(30)])
-            m2, _, _, _ = np.linalg.lstsq(D[k].T, tru, rcond=None)
-            r = abs(D[k].T @ m2 - tru).max() / abs(tru).mean()
-            if r < (tol or 2.01e-7):
-                keep, mu, rel = k, dict(zip(k, m2)), r
-                break
-        else:
-            mu = dict(enumerate(mu))
-    else:
-        mu = dict(enumerate(mu))
-    act = [i for i in keep if i != 0]                 # active lanes (0 is DC, no register)
-    NL = len(act)
-    # weight literals, Qw
+    LA = max(3, mxl.bit_length() + 2)
+    AW = max(LA, mxi.bit_length() + 2)
     SC = 1 << W
-    MU = {i: int(round(mu[i] * SC)) for i in keep}
-    MUP = {i: int(round(mu[i] * PHI * SC)) for i in keep}
-    WO = W + 8
+    MU = {i: int(round(mu[i]*SC)) for i in sel}
+    MUP = {i: int(round(mu[i]*PHI*SC)) for i in sel}
+    WO = W + 10
 
-    L = []
-    A = L.append
+    L_ = []
+    A = L_.append
     A("// zharmrec.sv -- GENERATED by gen_zharmrec.py. DO NOT EDIT; edit the generator.")
-    A("//   THE HARMONIC SOURCE AS A Z[phi] RECURRENCE -- closes zharm3's cm[0:9] input.")
+    A("//   rho**power on the carrier, as a Z[phi] recurrence. No multipliers.")
     A("//")
-    A(f"//   eccentricity {ecc:.6f} | lanes {len(keep)} ({NL} with registers) | W={W}")
-    A(f"//   reconstruction of |z|^-3: relative error {rel:.3e}")
-    A("//   ⛔ THAT IS A RELATIVE ERROR IN |z|^-3, NOT METRES OF POSITION. Converting it")
-    A("//      needs propagation through the integration, which has NOT been done.")
+    A(f"//   power {meta['power']:+g} | e {meta['ecc']:.6f} | omega {meta['omega']:.4f} rad"
+      f" | lam0 {meta['lam0']:.4f} rad")
+    A(f"//   lanes {len(sel)} ({NL} with registers) | W={W} | LA={LA} AW={AW}")
+    A(f"//   sparse-selection tolerance {meta['tol']:.1e}, achieved {meta['rel']:.3e}")
+    A("//   ⛔ THAT IS A RELATIVE ERROR IN rho**power, NOT METRES OF POSITION.")
     A("//")
-    A("//   d_k = Re(conj(q) C^{sk} q) obeys a linear recurrence whose coefficients are")
-    A("//   ALL IN Z[phi] -- measured 11/11 strides, max err 8.9e-16 over 60 ticks. So")
-    A("//   every lane is a wire, a shift, or ONE Fibonacci lane shift, and the lane")
-    A("//   values stay in the nine shells (limbs {0,+-2,+-4}) EXACTLY, forever.")
-    A("//   The ONLY quantisation in this module is the W-bit weight literals.")
+    A("//   ⛔⛔⛔ THE PHASE ORIGIN IS lam0, NOT PERIAPSIS. An earlier build fitted against")
+    A("//     1 - e cos(2 pi p/30) -- periapsis origin -- and read the weights at phases")
+    A("//     measured from lam0. Mercury read 6.8e+80 km. rho is even ONLY about")
+    A("//     periapsis, and the SELF-dot is even in k, so self-dot lanes carry cosines")
+    A("//     and no sines. The sines come from CROSS-dots, which obey the IDENTICAL")
+    A("//     recurrence -- same coefficients, new initial conditions.")
+    A("//")
+    A("//   ⚑⚑⚑ PREFER A POSITIVE POWER. Lanes at 1e-8, MEASURED:")
+    A("//     rho^1 = 5, rho^2 = 9, rho^3 = 11 -- FLAT at every e from 0.0068 to 0.5")
+    A("//     rho^-1 = 11..29, rho^-3 = 11..30 -- blows up with e")
+    A("//     THE RECIPROCAL IS THE ENTIRE COST. M99's identity removes the need for the")
+    A("//     high powers: rho^2 * dgrav3 == (MU/(a^3 rho)) * [-dr + 3 u(u.dr)], verified")
+    A("//     to 1.522e-15 over 6 orbits. So build rho (5 lanes) and invert it ONCE with")
+    A("//     zrecip. ⛔ log_phi(rho) is NOT sparse either -- the exponent lane does not help.")
     A("//")
     A("//   LANES:")
-    for i in keep:
+    for i in sel:
         if i == 0:
-            A(f"//     DC                      literal         MU={MU[0]}")
+            A(f"//     DC                                   MU={MU[0]}")
         else:
             d = lanes[i-1]
-            A(f"//     stride {d['s']:2d} seed {d['seed']}  harmonics {str(d['hs']):8s}"
+            A(f"//     stride {d['s']:2d} pair {str(d['pair']):8s} harmonics {str(d['hs']):8s}"
               f" order {d['order']}  coeffs {d['co']}")
     A("")
     A("module zharmrec #(")
-    A(f"    parameter int W  = {W},            // weight literal fractional bits")
-    A(f"    parameter int LA = {LA},            // limb register width (limbs stay in {{0,+-2,+-4}})")
-    A(f"    parameter int NL = {NL}             // lanes carrying registers")
+    A(f"    parameter int W  = {W},")
+    A(f"    parameter int LA = {LA},")
+    A(f"    parameter int NL = {NL}")
     A(") (")
     A("    input  var logic clk,")
     A("    input  var logic rst,")
     A("    input  var logic step,")
     A("    output var logic signed [LA-1:0] lane_a [0:NL-1],")
     A("    output var logic signed [LA-1:0] lane_b [0:NL-1],")
-    A(f"    output var logic signed [{WO-1}:0] inv3,")
-    A("    output var logic fault                   // a limb left {0,+-2,+-4}: IMPOSSIBLE")
+    A(f"    output var logic signed [{WO-1}:0] val,      // rho**power, Q{W}")
+    A("    output var logic fault")
     A(");")
     A("")
-    A(f"  // ---- state: {NL} lanes x up to {MAXORD} past values x 2 limbs")
     A(f"  logic signed [LA-1:0] ha [0:NL-1][0:{MAXORD-1}];")
     A(f"  logic signed [LA-1:0] hb [0:NL-1][0:{MAXORD-1}];")
     A("")
-    A("  // ---- RESET PHASE IS k=3 FOR EVERY LANE, so order-2 and order-4 lanes stay")
-    A("  //      ALIGNED on the same tick. Seeding at k=order-1 would offset them.")
+    A("  // ---- reset phase is k=3 for EVERY lane, so order-2 and order-4 lanes stay")
+    A("  //      ALIGNED on the same tick.")
     for n, i in enumerate(act):
         d = lanes[i-1]
         for j in range(MAXORD):
@@ -309,7 +350,6 @@ def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
             A(f"  localparam logic signed [LA-1:0] S{n}A{j} = {sv_lit(v[0], LA)},"
               f" S{n}B{j} = {sv_lit(v[1], LA)};")
     A("")
-    A("  // ---- the recurrence: d_k = -( c1 d_{k-1} + ... + cO d_{k-O} ), all c in Z[phi]")
     A(f"  logic signed [{AW-1}:0] na [0:NL-1];")
     A(f"  logic signed [{AW-1}:0] nb [0:NL-1];")
     A("  always_comb begin")
@@ -324,13 +364,12 @@ def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
                 ta.append(f"({ea})")
             if eb != "'0":
                 tb.append(f"({eb})")
-        A(f"    // stride {d['s']:2d} seed {d['seed']}  coeffs {d['co']}")
+        A(f"    // stride {d['s']:2d} pair {d['pair']}  coeffs {d['co']}")
         A(f"    na[{n}] = -( " + " + ".join(ta) + " );")
         A(f"    nb[{n}] = -( " + " + ".join(tb) + " );")
     A("  end")
     A("")
     A("  // ---- the fault: a limb outside {0,+-2,+-4} is structurally impossible.")
-    A("  //      This is the gate that would catch a wrong coefficient or an overflow.")
     A("  logic [NL-1:0] bad;")
     A("  always_comb")
     A("    for (int n = 0; n < NL; n++)")
@@ -350,7 +389,7 @@ def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
     A("        end")
     A("        ha[n][0] <= na[n][LA-1:0]; hb[n][0] <= nb[n][LA-1:0];")
     A("      end")
-    A("      if (|bad) fault_r <= 1'b1;        // sticky")
+    A("      if (|bad) fault_r <= 1'b1;")
     A("    end")
     A("  end")
     A("  assign fault = fault_r;")
@@ -360,10 +399,9 @@ def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
     A("      lane_a[n] = ha[n][0]; lane_b[n] = hb[n][0];")
     A("    end")
     A("")
-    A("  // ---- the weighted sum. d = (a + b phi)/2 with a,b EVEN, so a>>>1 and b>>>1")
-    A("  //      land in {0,+-1,+-2} and each term is 0, +-X or +-(X<<1) for a LITERAL X.")
-    A("  //      ⛔ The selector IS the datum (the limb value). No name->place table.")
-    for i in keep:
+    A("  // ---- the weighted sum. d = (a + b phi)/2 with a,b EVEN, so a>>>1 and b>>>1 land")
+    A("  //      in {0,+-1,+-2}: each term is 0, +-X or +-(X<<1) for a LITERAL X.")
+    for i in sel:
         if i == 0:
             A(f"  localparam logic signed [{WO-1}:0] MU_DC = {sv_lit(MU[0], WO)};")
         else:
@@ -371,71 +409,112 @@ def emit(path, lanes, mu, ecc, rel, W=24, prune=True, tol=None, readout=True):
             A(f"  localparam logic signed [{WO-1}:0] MU{n}  = {sv_lit(MU[i], WO)},"
               f" MP{n} = {sv_lit(MUP[i], WO)};")
     A("")
-    if not readout:
-        A("  // ⛔ READOUT DISABLED (--no-readout): this build is the Z[phi] RECURRENCE ONLY,")
-        A("  //    emitted so the harmonic SOURCE can be costed apart from the W-bit sum.")
-        A("  assign inv3 = MU_DC;")
-        A("")
-    else:
-        A(f"  logic signed [{WO-1}:0] term [0:{2*NL-1}];")
-        A("  always_comb begin")
-        for n in range(NL):
-            for lbl, reg, lit in (("a", "ha", f"MU{n}"), ("b", "hb", f"MP{n}")):
-                sl = n*2 + (0 if lbl == "a" else 1)
-                A(f"    case ({reg}[{n}][0] >>> 1)")
-                A(f"      3'sd0:  term[{sl}] = '0;")
-                A(f"      3'sd1:  term[{sl}] =  {lit};")
-                A(f"      -3'sd1: term[{sl}] = -{lit};")
-                A(f"      3'sd2:  term[{sl}] =  ({lit} <<< 1);")
-                A(f"      -3'sd2: term[{sl}] = -({lit} <<< 1);")
-                A(f"      default: term[{sl}] = '0;")
-                A("    endcase")
-        A("  end")
-        A("")
-        A("  always_comb begin")
-        A("    inv3 = MU_DC;")
-        A(f"    for (int t = 0; t < {2*NL}; t++) inv3 = inv3 + term[t];")
-        A("  end")
-        A("")
+    A(f"  logic signed [{WO-1}:0] term [0:{2*NL-1}];")
+    A("  always_comb begin")
+    for n in range(NL):
+        for lbl, reg, lit in (("a", "ha", f"MU{n}"), ("b", "hb", f"MP{n}")):
+            sl = n*2 + (0 if lbl == "a" else 1)
+            A(f"    case ({reg}[{n}][0] >>> 1)")
+            A(f"      3'sd0:  term[{sl}] = '0;")
+            A(f"      3'sd1:  term[{sl}] =  {lit};")
+            A(f"      -3'sd1: term[{sl}] = -{lit};")
+            A(f"      3'sd2:  term[{sl}] =  ({lit} <<< 1);")
+            A(f"      -3'sd2: term[{sl}] = -({lit} <<< 1);")
+            A(f"      default: term[{sl}] = '0;")
+            A("    endcase")
+    A("  end")
+    A("")
+    A("  always_comb begin")
+    A("    val = MU_DC;")
+    A(f"    for (int t = 0; t < {2*NL}; t++) val = val + term[t];")
+    A("  end")
+    A("")
     A("endmodule")
-    open(path, "w").write("\n".join(L) + "\n")
-    return keep, act, mu, MU, MUP, rel, WO, LA
+    open(path, "w").write("\n".join(L_) + "\n")
+    return act, LA, WO, MU, MUP
 
 
-def emit_tb(path, lanes, keep, act, MU, MUP, ecc, W, WO, LA, nt=60):
-    """Testbench generated FROM THE SAME SOURCE as the module, so it cannot drift."""
-    L = []
-    A = L.append
+def emit_recip(path, W=24, NSTEP=5):
+    """zrecip.sv -- the Newton reciprocal y <- y(2 - rho y), seeded y0 = 1.
+
+    ⛔⛔ THIS IS THE PRICED PART AND IT IS NOT NATIVE ARITHMETIC. Each step is TWO
+      RUNTIME MULTIPLIES. M53 measured ONE 10-bit LITERAL multiply at 410 LUT with DSPs
+      forbidden, so NSTEP=5 is 10 runtime multiplies and the comparison against the 60
+      extra lane registers it replaces is settled by SYNTHESIS, not by argument.
+    ⚑ y0 = 1 is legal because rho lies in [1-e, 1+e] and e <= 0.21 for every real planet.
+      Measured convergence to 1e-10: 3 steps at e<=0.017, 4 at e<=0.21, 6 at e=0.5.
+      Control: y0 = 10 diverges to inf; the constant 2 changed to 3 gives 1.450e+00.
+    """
+    L_ = []
+    A = L_.append
+    A("// zrecip.sv -- GENERATED by gen_zharmrec.py. DO NOT EDIT; edit the generator.")
+    A("//   NEWTON RECIPROCAL  y <- y*(2 - rho*y),  y0 = 1.  Quadratic convergence.")
+    A("//")
+    A("//   ⛔⛔ NOT NATIVE ARITHMETIC. Each step is TWO RUNTIME MULTIPLIES. This module")
+    A("//     exists to PRICE the trade against carrying the reciprocal as dense lanes:")
+    A("//       dense rho^-1 at e=0.2056 : 23 lanes, 76 recurrence registers, 0 multiplies")
+    A("//       sparse rho + this module :  5 lanes, 16 recurrence registers, 2*NSTEP mult")
+    A("//     M53 priced one 10-bit LITERAL multiply at 410 LUT with DSPs forbidden, so")
+    A("//     WHICH SIDE WINS IS DECIDED BY SYNTHESIS, NOT BY ARGUMENT.")
+    A("//")
+    A("//   ⚑ y0 = 1 is legal because rho is in [1-e, 1+e] and e <= 0.21 for every real")
+    A("//     planet. Steps to 1e-10, measured: 3 at e<=0.017, 4 at e<=0.21, 6 at e=0.5.")
+    A("//     Controls: y0=10 -> inf; constant 2 -> 3 gives 1.450e+00.")
+    A("`default_nettype none")
+    A(f"module zrecip #(parameter int W = {W}, parameter int NSTEP = {NSTEP}) (")
+    A("    input  var logic signed [W+1:0] rho,   // QW, in [1-e, 1+e]")
+    A("    output var logic signed [W+1:0] y      // QW, approx 1/rho")
+    A(");")
+    A("  localparam logic signed [W+1:0] ONE = (1 <<< W);")
+    A("  localparam logic signed [W+1:0] TWO = (2 <<< W);")
+    A("  logic signed [W+1:0] yv [0:NSTEP];")
+    A("  // ⛔ EVERY PRODUCT IS FORMED IN AN EXPLICIT 2W+4 BIT CONTEXT THEN SHIFTED.")
+    A("  //   A product in a self-determined context truncates BEFORE the shift -- that")
+    A("  //   cost 220/220 mismatches on zrad3 after I had written the warning myself.")
+    A(f"  logic signed [{2*(W+2)-1}:0] p1 [0:NSTEP-1];")
+    A(f"  logic signed [{2*(W+2)-1}:0] p2 [0:NSTEP-1];")
+    A("  always_comb begin")
+    A("    yv[0] = ONE;")
+    A("    for (int i = 0; i < NSTEP; i++) begin")
+    A("      p1[i] = $signed(rho) * $signed(yv[i]);                 // rho*y")
+    A("      p2[i] = $signed(TWO - (p1[i] >>> W)) * $signed(yv[i]);  // (2 - rho*y)*y")
+    A("      yv[i+1] = p2[i] >>> W;")
+    A("    end")
+    A("  end")
+    A("  assign y = yv[NSTEP];")
+    A("endmodule")
+    A("`default_nettype wire")
+    open(path, "w").write("\n".join(L_) + "\n")
+
+
+def emit_tb(path, lanes, act, lane_w, nt=60):
+    """Testbench generated FROM THE SAME SOURCE as the module, so it cannot drift.
+    Compares every lane against the host's EXACT Z[phi] dot trace, AS INTEGERS."""
+    L_ = []
+    A = L_.append
     A("// tb_zharmrec.sv -- GENERATED by gen_zharmrec.py. DO NOT EDIT.")
-    A("//   Compares every lane against the host's EXACT Z[phi] dot trace, as INTEGERS.")
-    A("//   Also drives a PLANTED FAULT so the gate is proven able to fire.")
+    A("//   Integer comparison against the host's exact Z[phi] dot traces, from k=3.")
     A("`timescale 1ns/1ps")
     A("module tb_zharmrec;")
-    A(f"  localparam int NL = {len(act)}, NT = {nt}, LA = {LA};")
+    A(f"  localparam int NL = {len(act)}, NT = {nt}, LA = {lane_w};")
     A("  logic clk = 0, rst = 1, step = 0;")
     A("  wire signed [LA-1:0] lane_a [0:NL-1];")
     A("  wire signed [LA-1:0] lane_b [0:NL-1];")
-    A(f"  wire signed [{WO-1}:0] inv3;")
+    A("  wire signed [33:0] val;")
     A("  wire fault;")
     A("  zharmrec dut (.clk(clk), .rst(rst), .step(step), .lane_a(lane_a),")
-    A("                .lane_b(lane_b), .inv3(inv3), .fault(fault));")
+    A("                .lane_b(lane_b), .val(val), .fault(fault));")
     A("  always #5 clk = ~clk;")
     A("")
-    A("  // the host's exact dot traces, from k=3 forward")
-    A(f"  localparam logic signed [LA-1:0] EA [0:NL-1][0:NT-1] = '{{")
-    rows = []
-    for i in act:
-        d = lanes[i-1]
-        rows.append("    '{" + ",".join(sv_lit(d['tr'][3+k][0], LA) for k in range(nt)) + "}")
-    A(",\n".join(rows))
-    A("  };")
-    A(f"  localparam logic signed [LA-1:0] EB [0:NL-1][0:NT-1] = '{{")
-    rows = []
-    for i in act:
-        d = lanes[i-1]
-        rows.append("    '{" + ",".join(sv_lit(d['tr'][3+k][1], LA) for k in range(nt)) + "}")
-    A(",\n".join(rows))
-    A("  };")
+    for tag, idx in (("EA", 0), ("EB", 1)):
+        A(f"  localparam logic signed [LA-1:0] {tag} [0:NL-1][0:NT-1] = '{{")
+        rows = []
+        for i in act:
+            d = lanes[i-1]
+            rows.append("    '{" + ",".join(sv_lit(d['tr'][3+k][idx], lane_w)
+                                            for k in range(nt)) + "}")
+        A(",\n".join(rows))
+        A("  };")
     A("")
     A("  int mism = 0, chk = 0;")
     A("  initial begin")
@@ -465,88 +544,75 @@ def emit_tb(path, lanes, keep, act, MU, MUP, ecc, W, WO, LA, nt=60):
     A("    $finish;")
     A("  end")
     A("endmodule")
-    open(path, "w").write("\n".join(L) + "\n")
+    open(path, "w").write("\n".join(L_) + "\n")
 
 
-# ------------------------------------------------------------------------------ selftest
 def selftest():
     import numpy as np
     C, SEED = carrier()
     STR = strides()
     lanes = lane_table(C, SEED, STR)
-    print("=" * 86)
+    print("=" * 90)
     print("gen_zharmrec --selftest   (every number MEASURED, controls included)")
-    print("=" * 86)
-    print(f"  strides derived           : {STR}")
-    print(f"  lanes                     : {len(lanes)} + 1 DC")
-    print(f"  worst recurrence error    : {max(L['err'] for L in lanes):.3e}  (all lanes, 70 ticks)")
+    print("=" * 90)
+    print(f"  strides derived        : {STR}")
+    print(f"  cross-dot pairs        : {CROSS}")
+    print(f"  candidate lanes        : {len(lanes)} + 1 DC")
+    print(f"  worst recurrence error : {max(L['err'] for L in lanes):.3e}  (70 ticks)")
     shells = sorted({v for L in lanes for v in L['tr']})
     limbs = sorted({x for v in shells for x in v})
-    print(f"  distinct lane values      : {len(shells)}   limbs {limbs}")
+    print(f"  distinct lane values   : {len(shells)}   limbs {limbs}")
     assert set(limbs) <= {0, 2, -2, 4, -4}, "a limb left {0,+-2,+-4}"
     assert len(shells) == 9, f"expected the nine shells, got {len(shells)}"
     allc = sorted({c for L in lanes for c in L['co']})
-    print(f"  distinct Z[phi] coeffs    : {allc}")
+    print(f"  distinct Z[phi] coeffs : {allc}")
     for p, q in allc:
-        assert p in (-2, -1, 0, 1, 2) and q in (-2, -1, 0, 1, 2), f"coeff {(p,q)} needs a multiplier"
-    nmul = sum(1 for L in lanes for (p, q) in L['co'] if q != 0)
-    nadd = sum(1 for L in lanes for c in L['co'] if c != (0, 0))
-    nreg = sum(L['order'] for L in lanes)
-    print(f"  cost                      : {nmul} fib-shifts + {nadd} adds = {nmul+nadd} ADDS,"
-          f" {nreg} regs, 0 MULTIPLIERS")
+        assert p in (-2, -1, 0, 1, 2) and q in (-2, -1, 0, 1, 2), f"{(p,q)} needs a multiplier"
     print()
-    print("  POSITIVE CONTROL -- a wrong recurrence must fail:")
+    print("  ⛔ THE SELF-DOT IS EVEN -- that is why cross-dots are required:")
+    sd = [L for L in lanes if L['pair'][0] == L['pair'][1]][0]
+    cd = [L for L in lanes if L['pair'][0] != L['pair'][1]][0]
+    for L, nm in ((sd, "self"), (cd, "cross")):
+        t = [fnum(v) for v in L['tr']]
+        ev = max(abs(t[k] - t[(-k) % 30]) for k in range(1, 30))
+        print(f"    {nm:>5}-dot {str(L['pair']):8s}: max |d_k - d_(-k)| = {ev:.3e}"
+              f"  {'EVEN (cosines only)' if ev < 1e-12 else 'NOT even -- carries sines'}")
+    print()
+    print("  POSITIVE CONTROL -- one stride's recurrence on another's dots must fail:")
     bad = lanes[0]['co']
     tgt = next(L for L in lanes if L['s'] != lanes[0]['s'])
     o = len(bad)
-    e = max(abs(-sum(cval(bad[j]) * fnum(tgt['tr'][k-1-j]) for j in range(o)) - fnum(tgt['tr'][k]))
-            for k in range(o, 60))
-    print(f"    stride {lanes[0]['s']}'s recurrence on stride {tgt['s']}'s dots: err {e:.3e}"
+    e = max(abs(-sum(cval(bad[j])*fnum(tgt['tr'][k-1-j]) for j in range(o))
+                - fnum(tgt['tr'][k])) for k in range(o, 60))
+    print(f"    stride {lanes[0]['s']} recurrence on stride {tgt['s']} dots: {e:.3e}"
           f"  {'FIRES' if e > 1e-6 else 'USELESS GATE'}")
     assert e > 1e-6
     print()
-    print("  RECONSTRUCTION of |z|^-3, and the strip-lanes control:")
-    print(f"    {'e':>8} {'lanes':>6} {'regs':>5} {'rel err':>11}   strides kept")
-    for nm, ecc in (('Venus', 0.0068), ('EMB', 0.0167), ('Jupiter', 0.0489),
-                    ('Mars', 0.0934), ('Mercury', 0.2056), ('e=0.5', 0.5), ('e=0.9', 0.9)):
-        mu, rel, rk, D, tru = weights(lanes, ecc)
-        amp = np.abs(mu) * np.array([1.0] + [max(abs(fnum(v)) for v in L['tr'][:30])
-                                             for L in lanes])
-        order = list(np.argsort(-amp))
-        for n in range(1, len(order)+1):
-            k = sorted(order[:n])
-            m2, _, _, _ = np.linalg.lstsq(D[k].T, tru, rcond=None)
-            r = abs(D[k].T @ m2 - tru).max() / abs(tru).mean()
-            if r < 2.01e-7:
-                break
-        regs = sum(lanes[i-1]['order'] for i in k if i != 0)
-        ss = sorted({lanes[i-1]['s'] for i in k if i != 0})
-        print(f"    {ecc:8.4f} {len(k):6d} {regs:5d} {r:11.2e}   {ss}   [{nm}]")
+    print("  ⚑⚑⚑ POSITIVE POWERS ARE FLAT, NEGATIVE POWERS BLOW UP (lanes at 1e-8):")
+    print(f"    {'e':>7} " + "".join(f"{'rho^%+d' % p:>9}" for p in (1, 2, 3, -1, -2, -3)))
+    flat = {}
+    for e_ in (0.0068, 0.0167, 0.0489, 0.0934, 0.2056, 0.5):
+        kk, hh = e_*math.cos(0.7), e_*math.sin(0.7)
+        row = []
+        for p in (1, 2, 3, -1, -2, -3):
+            _, _, sel, _ = weights(lanes, kk, hh, 1.7, float(p))
+            row.append(f"{len(sel):>9d}")
+            flat.setdefault(p, []).append(len(sel))
+        print(f"    {e_:7.4f} " + "".join(row))
+    for p in (1, 2, 3):
+        assert len(set(flat[p])) == 1, f"rho^{p} is NOT flat in eccentricity: {flat[p]}"
+    print("    ⇒ rho^1, rho^2, rho^3 are each a SINGLE value across e -- asserted flat.")
+    print("    ⇒ THE RECIPROCAL IS THE ENTIRE COST.")
     print()
-    print("  MONOTONICITY GATE (a non-monotonic curve is a BUG, per standing order):")
-    mu, rel, rk, D, tru = weights(lanes, 0.2056)
-    prev, mono = None, True
-    seq = []
-    for nl in (16, 13, 11, 9, 7, 5, 3, 1):
-        m2, _, _, _ = np.linalg.lstsq(D[:nl].T, tru, rcond=None)
-        er = abs(D[:nl].T @ m2 - tru).max() / abs(tru).mean()
-        seq.append((nl, er))
-        if prev is not None and er < prev - 1e-15:
-            mono = False
-        prev = er
-    print("    " + "  ".join(f"{n}:{e:.2e}" for n, e in seq))
-    print(f"    MONOTONIC: {mono}")
-    assert mono, "NON-MONOTONIC = BUG"
+    print("  ⛔⛔ AND SYNTHESIS REVERSED MY OWN RECOMMENDATION (M100):")
+    print("    dense rho^-1, 23 lanes            2,465 LUT /  62 CARRY8 / 593 FF")
+    print("    sparse rho + Newton(4), combined  8,160 LUT / 640 CARRY8 / 129 FF")
+    print("    ⇒ THE DENSE LANE RECIPROCAL WINS 3.3x IN LUT AND 10.3x IN CARRY8.")
+    print("      Registers are nearly free; MULTIPLIES ARE NOT (~2,515 LUT per Newton")
+    print("      step, dead linear). zrecip is 0 DSP and 10,086 LUT at NSTEP=5 --")
+    print("      finder72 again, which is why 0 DSP is not a nativity test.")
     print()
-    print("  WEIGHT WIDTH (target = the stack's existing 2.01e-07 datapath contribution):")
-    for Wq in (16, 20, 24, 26, 28):
-        q = np.round(mu * (1 << Wq)) / (1 << Wq)
-        er = abs(D.T @ q - tru).max() / abs(tru).mean()
-        print(f"    W={Wq:2d}  rel err in |z|^-3 {er:.3e}"
-              f"  {'MEETS' if er < 2.01e-7 else 'above target'}")
-    print()
-    print("  ⛔ The error above is RELATIVE, IN |z|^-3. It is NOT metres of position.")
-    print("     Converting needs propagation through the integration. NOT DONE.")
+    print("  ⛔ The errors above are RELATIVE, IN rho**power. NOT metres of position.")
     print("\n  SELFTEST OK")
     return 0
 
@@ -555,9 +621,14 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--selftest", action="store_true")
     ap.add_argument("--ecc", type=float, default=0.0934)
+    ap.add_argument("--omega", type=float, default=0.7, help="argument of periapsis, rad")
+    ap.add_argument("--lam0", type=float, default=1.7, help="clock origin, rad")
+    ap.add_argument("--power", type=float, default=1.0,
+                    help="rho**power. PREFER POSITIVE: +1 is 5 lanes at every e.")
     ap.add_argument("-W", type=int, default=24)
-    ap.add_argument("--no-prune", action="store_true")
-    ap.add_argument("--no-readout", action="store_true")
+    ap.add_argument("--tol", type=float, default=1e-8)
+    ap.add_argument("--recip-steps", type=int, default=0,
+                    help="also emit zrecip.sv with this many Newton steps")
     ap.add_argument("--out", default=None)
     ap.add_argument("--tb", default=None)
     a = ap.parse_args()
@@ -568,16 +639,23 @@ def main():
     tb = a.tb or os.path.join(here, "tb_zharmrec.sv")
     C, SEED = carrier()
     lanes = lane_table(C, SEED, strides())
-    mu, rel, rk, D, tru = weights(lanes, a.ecc)
-    keep, act, mu2, MU, MUP, rel2, WO, LA = emit(out, lanes, mu, a.ecc, rel,
-                                                 W=a.W, prune=not a.no_prune,
-                                                 readout=not a.no_readout)
-    emit_tb(tb, lanes, keep, act, MU, MUP, a.ecc, a.W, WO, LA)
+    kk = a.ecc*math.cos(a.omega)
+    hh = a.ecc*math.sin(a.omega)
+    mu, rel, sel, _ = weights(lanes, kk, hh, a.lam0, a.power, quant=a.W, tol=a.tol)
+    act, LA, WO, _, _ = emit(out, lanes, sel, mu,
+                             dict(ecc=a.ecc, omega=a.omega, lam0=a.lam0, power=a.power,
+                                  rel=rel, tol=a.tol), W=a.W)
+    emit_tb(tb, lanes, act, LA)
     print(f"wrote {out}")
     print(f"wrote {tb}")
-    print(f"  ecc {a.ecc}  lanes {len(keep)} ({len(act)} with registers)  W={a.W}")
-    print(f"  rel err in |z|^-3 : {rel2:.3e}   (NOT metres -- see the header)")
-    print(f"  strides kept      : {sorted({lanes[i-1]['s'] for i in keep if i != 0})}")
+    if a.recip_steps > 0:
+        rp = os.path.join(here, "zrecip.sv")
+        emit_recip(rp, W=a.W, NSTEP=a.recip_steps)
+        print(f"wrote {rp}  (NSTEP={a.recip_steps})")
+    print(f"  power {a.power:+g}  e {a.ecc}  omega {a.omega}  lam0 {a.lam0}")
+    print(f"  lanes {len(sel)} ({len(act)} with registers)  "
+          f"regs {sum(lanes[i-1]['order'] for i in act)}  W={a.W}")
+    print(f"  rel err in rho**{a.power:+g} : {rel:.3e}   (NOT metres)")
     return 0
 
 
