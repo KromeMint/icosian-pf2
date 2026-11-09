@@ -217,10 +217,41 @@ delta=0d  LUT=2549 FF=677 C8=63   delta=1d  LUT=2522 C8=63   delta=6d  LUT=2460 
 tool variance.** ⚑ **ZERO CONTROL PASSES: δ=0 reproduces the unshifted case at 1.437e-15.**
 Control with half δ fires at 5,407×. rc=0, 3,480 checks, 0 mismatches, planted 96.
 
-⇒ **NEXT: (a) ⛔ At W=24 the folded result FLOORS at ~1.5e-07, so for δ ≲ 2° the correction
-is ABSORBED AND INVISIBLE — exact and free, but currently buying nothing measurable.
-Raising W is what would expose it and that trade is NOT MEASURED. (b) The sub-tick is NOT
-wired into the benchmark — no `δ` path, so the km-level effect is NOT MEASURED.
+### ⛔⛔⛔ M104 — M103's TWO CLAIMS ARE WITHDRAWN. THE SUB-TICK IS LOAD-BEARING.
+
+**1. "Absorbed and invisible for δ ≲ 2°" — WRONG AND BACKWARDS.** That was measured where
+`δ = 0` BY CONSTRUCTION (the ABM integrator steps whole phases from λ₀ and the weights are
+fitted AT λ₀), so nothing could show. In the case that uses it — **one periapsis weight set,
+`e` alone, every epoch via `Tⁿ`** — at 6° sub-phase: **uncorrected 2.291e-02, folded
+4.070e-06, control 5,630×.** ⇒ **2.291e-02 is 460× the native DE441 residual (4.93e-05 of
+`a`). WITHOUT THE FOLD THE ONE-WEIGHT-SET ARCHITECTURE DOES NOT WORK.**
+⛔ **A format bug hid it a whole bell:** I printed `{4.93e-05/2.29e-02:.0f}x` → **"0x"** and
+read 0× as negligible. **A number formatted to zero digits is not a measurement.**
+
+**2. "The floor is quantisation" — WRONG. IT IS TAYLOR TRUNCATION.** The number barely moved
+W=20→W=32 (4.1e-06) — *a quantity that will not respond to the knob I am turning is not
+controlled by that knob.* At e=0.2056, 6°:
+```
+          order 1     order 2     order 3     order 4     order 5     order 6
+W=24    1.744e-03   6.856e-05   3.982e-06   3.383e-07   1.688e-07   1.995e-07
+W=40    1.744e-03   6.849e-05   4.070e-06   1.521e-07   8.619e-09   3.490e-10
+```
+**Unquantised order 3 → 6 is 11,697×.** ⚑ The floors CROSS: at W=24 **order 6 is WORSE than
+order 5**, so W and Taylor order are now COUPLED.
+
+⚑ **DESIGN POINT, measured against the physics and not a round number: order 0/1/2 are ALL
+ABOVE the 4.93e-05 floor; order 3 is the MINIMUM that clears it (12× below); ORDER 4 AT
+W=24 IS THE POINT (3.383e-07, 146× below).** Default moved 3 → 4 — one more Laurent term,
+**zero silicon** (the fold is still one literal per lane). rc=0, 3,480 checks, 0 mismatches,
+planted 96, **2,549 LUT / 677 FF / 63 CARRY8 / 0 DSP unchanged.**
+⚑ **This is M56 INVERTED:** M56 warned against paying for precision the physics can't use;
+here the first three orders were BENEATH what the physics needs — stopping at 2 would have
+been UNDER-building.
+
+⇒ **NEXT: (a) the km effect is still NOT MEASURED and I now know the question was
+ill-posed — the bench fits at λ₀ so δ=0. To measure it the bench must switch to
+PERIAPSIS weights + `Tⁿ` + fold, THE CONFIGURATION THE SUB-TICK EXISTS TO SERVE. Not built.
+(b) W and Taylor order are coupled; the surface is measured only at e=0.2056/6°.
 (c) Bench config E still runs `ρ⁻³`/`ρ⁻⁵`; bench and RTL disagree on the canonical form.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.

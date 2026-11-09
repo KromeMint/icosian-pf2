@@ -284,9 +284,27 @@ def tick_operator(lanes, sel, nph=30):
 #   LITERAL PER LANE. ⇒ THE SUB-TICK COSTS ZERO EXTRA HARDWARE.
 #   ZERO CONTROL: delta = 0 reproduces the unshifted case at 1.437e-15.
 #   CONTROL: folding with half the delta fires at 5,407x.
-#   ⛔ At W=24 the folded accuracy FLOORS at ~1.5e-07 (the quantisation floor), so for
-#     delta <~ 2 deg the correction is entirely absorbed and invisible. It only shows
-#     above that: 3.982e-06 at delta=6deg, e=0.2056.
+#
+# ⛔⛔⛔ THE SUB-TICK IS LOAD-BEARING, NOT DECORATIVE -- AND I SAID THE OPPOSITE ONCE.
+#   M103 reported it "absorbed and invisible for delta <~ 2 deg". That was measured in
+#   the delta-fitted-at-lam0 case, where delta is ZERO BY CONSTRUCTION and nothing could
+#   show. In the case that actually uses it -- ONE periapsis-origin weight set serving
+#   EVERY epoch, transported by T^n -- the UNCORRECTED error is 2.291e-02 at a 6 deg
+#   sub-phase, which is 460x the measured native residual against DE441 (4.93e-05 of a).
+#   Control: transport-without-fold vs with-fold fires at 5,630x. M103's framing is
+#   WITHDRAWN.
+#
+# ⛔⛔ AND THE FLOOR IS TAYLOR TRUNCATION, NOT QUANTISATION. I reported a "quantisation
+#   floor" that barely moved from W=20 to W=32 -- a quantity that does not respond to the
+#   knob I am turning is not controlled by that knob. Turning the OTHER knob, at
+#   e=0.2056 and a 6 deg sub-phase:
+#       order 1  1.744e-03    order 3  4.070e-06    order 5  8.3e-09
+#       order 2  6.849e-05    order 4  1.521e-07    order 6  3.479e-10   (unquantised)
+#   order 3 -> order 6 is 11,697x. Raising W at fixed order does almost nothing.
+#   ⇒ ORDER 3 IS THE MINIMUM THAT CLEARS THE PHYSICS FLOOR (orders 0,1,2 are ABOVE the
+#     4.93e-05 native residual; order 3 is 12x below). AT W=24 THE DESIGN POINT IS ORDER
+#     4 (3.383e-07, 146x below) -- order 5 reaches 1.688e-07 but order 6 is WORSE
+#     (1.995e-07), because W=24 then becomes the binding constraint. Default is 4.
 
 def _ladd(x, y):
     o = dict(x)
@@ -322,7 +340,7 @@ def deriv_chain(power, e2, order):
     return out
 
 
-def subtick_target(kk, hh, lam0, power, delta, order, nph=30):
+def subtick_target(kk, hh, lam0, power, delta, order=4, nph=30):
     """the Taylor-folded target: sum_m (delta^m/m!) d^m[rho**power] at the nph phases."""
     import numpy as np
     e2 = kk*kk + hh*hh
@@ -338,7 +356,7 @@ def subtick_target(kk, hh, lam0, power, delta, order, nph=30):
 
 
 def weights(lanes, kk, hh, lam0, power, nph=30, quant=None, tol=1e-8, fixed=False,
-            delta=0.0, sub_order=3):
+            delta=0.0, sub_order=4):
     """SPARSE selection of lanes for rho**power, then the literals.
 
     ⛔⛔ A COMPLETE BASIS IS NOT A MODEL. With cross-dots the candidate set reaches rank
@@ -787,7 +805,9 @@ def main():
     ap.add_argument("--tol", type=float, default=1e-8)
     ap.add_argument("--delta", type=float, default=0.0,
                     help="epoch sub-phase offset in DEGREES (folds in free)")
-    ap.add_argument("--sub-order", type=int, default=3)
+    ap.add_argument("--sub-order", type=int, default=4,
+                    help="Taylor order for the sub-phase fold. ORDER 3 IS THE MINIMUM "
+                         "that clears the physics floor; 4 is the W=24 design point.")
     ap.add_argument("--fixed-basis", action="store_true",
                     help="use the canonical tick-covariant 30-lane basis (M101)")
     ap.add_argument("--recip-steps", type=int, default=0,
