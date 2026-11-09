@@ -27,12 +27,30 @@
 //
 //   ⛔ The crossing masks below are NOT an address decode. They are a 30-bit constant
 //      per clock, indexed by that clock's OWN phase counter -- the datum's own time.
+//
+//   ⚑⚑ THE BAND IS A SCHEDULER, AND IT HAS AN EXCLUSION RULE. Measured rendezvous
+//      counts (phases where both clocks are at the band), all 15-periodic:
+//        MERID-GRAND  0   <- THE ONLY PAIR THAT NEVER MEETS
+//        MERID-MINOR  2        MERID-EQUAT  2   (coset PARTNERS)
+//        GRAND-MINOR  4   (coset PARTNERS)      GRAND-EQUAT  4
+//        MINOR-EQUAT  4
+//   ⚑ THE BAND RESOLVES A DEGENERACY THE SHADOW COUPLING CANNOT: both partner pairs
+//     couple at 420 and are identical by that measure, but the AXIS partners meet
+//     TWICE and the OBLIQUE partners meet FOUR times.
+//   ⚑ The equatorial clock is at the band 14 of 30 phases and gates 4 of 6 crossings
+//     for each oblique but only 2 of 4 for the meridional -- it carries the schedule,
+//     which fits its being the flattest (max|w| = 0.500, path 12.94).
+//   The visit word is a fixed 15 slots, EMGEEEMMEGMEGME, twice per revolution, 30
+//   visits partitioning the band exactly.
 `default_nettype none
 module zband (
     input  var logic [4:0] phase [0:3],   // each clock's own phase, from zclock4
     output var logic [3:0] at_band,       // which clocks are ON the equator now
     output var logic       rendezvous,    // two or more at once
-    output var logic [2:0] n_at_band      // how many
+    output var logic [2:0] n_at_band,     // how many
+    output var logic [5:0] pair_meet,     // which of the six pairs are co-present
+    output var logic       excluded       // the MERID-GRAND pair is co-present
+                                          // (must NEVER assert: measured 0/30)
 );
   localparam logic [29:0] CROSS0 = 30'b000100000010000000100000010000;   // 4 crossings
   localparam logic [29:0] CROSS1 = 30'b011000000100000011000000100000;   // 6 crossings
@@ -45,6 +63,16 @@ module zband (
     at_band[3] = CROSS3[phase[3]];
     n_at_band  = 3'(at_band[0]) + 3'(at_band[1]) + 3'(at_band[2]) + 3'(at_band[3]);
     rendezvous = (n_at_band > 3'd1);
+    // the six pairs, in the canonical order (0,1)(0,2)(0,3)(1,2)(1,3)(2,3)
+    pair_meet[0] = at_band[0] & at_band[1];
+    pair_meet[1] = at_band[0] & at_band[2];
+    pair_meet[2] = at_band[0] & at_band[3];
+    pair_meet[3] = at_band[1] & at_band[2];
+    pair_meet[4] = at_band[1] & at_band[3];
+    pair_meet[5] = at_band[2] & at_band[3];
+    // MERID-GRAND is pair 0 and is measured to NEVER co-occur. This is the
+    // live assertion of that: if it ever fires, the schedule is wrong.
+    excluded = pair_meet[0];
   end
 endmodule
 `default_nettype wire

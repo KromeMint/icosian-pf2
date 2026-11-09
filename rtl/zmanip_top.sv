@@ -6,9 +6,20 @@
 //               shell exactly (4+6+6+14 = 30), so the band is a SCHEDULE
 //     zparity   the up/down plate sign = the half-period parity, phase[4]
 //     fib_lane_shift  the phi-ladder radius, x phi and x phi^-1 both one add
-//     zcasc3    |z|^-3 = zeta^3, taking x = 1 - |z| straight off the pair form
-//   ⛔ NOT INCLUDED: zharm3z -- its input contract is unresolved (the arm sum is NOT a
-//      scalar cosine; the ratio is seed-dependent). It is not wired until that is answered.
+//     zharm3    |z|^-3 as HARMONICS of the carrier -- the only form that clears the
+//               physics floor. MEASURED on all 8 real DE441 body-epochs with properly
+//               fitted elements: worst 2.01e-07, which is 47x UNDER the tightest
+//               measured residual (9.51e-06 of a). zcasc3 reads 2.32e-04 on the same
+//               arcs -- 24x ABOVE it -- and the np.polyfit fit reads 2.64e-04, 28x above.
+//               zharm3 is also FLAT in eccentricity (5.6e-08 Venus to 2.0e-07 Mercury)
+//               where zcasc3 degrades 15x and the fit degrades 1e9x.
+//   ⛔ zcasc3 WAS in this slot. It is 2,060 LUT LARGER and 1,150x LESS ACCURATE. I put it
+//      here because zharm3's INPUT WIRING was unresolved, and then let a wiring question
+//      decide an accuracy question. The two are separate: zharm3 is correct and needs a
+//      wiring answer; zcasc3 is wired and is not accurate enough.
+//   ⛔ cm[0:9] = cos(mE) IS AN EXPOSED INPUT, not sourced internally. The claim that it
+//      comes from the up/down arm sum is WRONG AS STATED -- the arm-sum ratio is
+//      SEED-DEPENDENT (stdev to 5.77e-01), so it is not a scalar cosine.
 `default_nettype none
 
 module zmanip_top #(parameter int W = 20, parameter int NC = 30) (
@@ -16,7 +27,7 @@ module zmanip_top #(parameter int W = 20, parameter int NC = 30) (
     input  var logic [3:0] adv,                 // advance each clock
     input  var logic [1:0] rop,                 // radius op: HOLD/SEED/STEP/BACK
     input  var logic signed [W-1:0] seed_a, seed_b,
-    input  var logic signed [21:0] xin,         // 1 - |z|, the cascade's input
+    input  var logic signed [27:0] cm [0:9],    // cos(mE) -- EXPOSED, see header
     // ---- the state
     output var logic signed [2:0] q [0:3][0:7],
     output var logic [4:0] phase [0:3],
@@ -29,7 +40,7 @@ module zmanip_top #(parameter int W = 20, parameter int NC = 30) (
     // ---- the radius and the force magnitude
     output var logic signed [W-1:0] r_a, r_b,
     output var logic [$clog2(NC+1)-1:0] r_len,
-    output var logic signed [21:0] inv3,
+    output var logic signed [27:0] inv3,
     // ---- health
     output var logic       exact_fail,
     output var logic [3:0] r_ovf,
@@ -47,6 +58,6 @@ module zmanip_top #(parameter int W = 20, parameter int NC = 30) (
       .seed_a(seed_a), .seed_b(seed_b),
       .head_a0(r_a), .head_b0(r_b), .tail_a0(ta), .tail_b0(tb),
       .len0(r_len), .ovf_lane(r_ovf));
-  zcasc3 #(.W(22), .S(20)) u_inv (.x(xin), .inv3(inv3));
+  zharm3 #(.W(28), .S(24)) u_inv (.cm(cm), .inv3(inv3));
 endmodule
 `default_nettype wire

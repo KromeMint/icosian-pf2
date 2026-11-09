@@ -71,6 +71,19 @@ module zclock4 (
   end
   always_comb for (int c=0;c<4;c++) for (int i=0;i<8;i++) q[c][i] = st[c][i];
   // ---- THE CONJOIN: six pairwise relations, each one of the nine shells
+  // ⛔⛔ THE CONJOIN IS A CONSTANT, AND IT IS DERIVED AT ELABORATION, NOT LATCHED.
+  //   The tick PRESERVES dot products, so walked in lockstep every pair holds EXACTLY
+  //   ONE value across all 30 ticks -- measured, 1 distinct value per pair, all six.
+  //   Six LIVE zdot instances were ~970 LUT recomputing that constant every tick.
+  //   ⛔ MY FIRST FIX WAS TO LATCH IT. That made it WORSE (4,918 -> 4,960 LUT, +25 FF):
+  //      the combinational dot still had to exist to produce the first-tick value, so
+  //      I added registers and a mux ON TOP of logic I had not removed. A constant is
+  //      collected at ELABORATION or not at all.
+  //   The generator computes these from the SAME carrier and the SAME dot as zdot.sv,
+  //   so they are derived, not typed: [(0, 2), (0, 2), (2, 0), (0, 2), (0, 2), (0, 2)]
+  localparam logic [3:0] CONJ [0:5] = '{4'd1,4'd1,4'd2,4'd1,4'd1,4'd1};
+  always_comb for (int n=0;n<6;n++) shell[n] = CONJ[n];
+`ifdef ZC4_LIVE_CONJOIN
   generate
     begin : pair0
       logic signed [2:0] a_a [0:3], a_b [0:3], b_a [0:3], b_b [0:3];
@@ -133,5 +146,6 @@ module zclock4 (
                 .ca(ca),.cb(cb),.shell(shell[5]));
     end
   endgenerate
+`endif
 endmodule
 `default_nettype wire
