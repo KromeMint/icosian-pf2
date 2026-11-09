@@ -248,11 +248,37 @@ planted 96, **2,549 LUT / 677 FF / 63 CARRY8 / 0 DSP unchanged.**
 here the first three orders were BENEATH what the physics needs — stopping at 2 would have
 been UNDER-building.
 
-⇒ **NEXT: (a) the km effect is still NOT MEASURED and I now know the question was
-ill-posed — the bench fits at λ₀ so δ=0. To measure it the bench must switch to
-PERIAPSIS weights + `Tⁿ` + fold, THE CONFIGURATION THE SUB-TICK EXISTS TO SERVE. Not built.
-(b) W and Taylor order are coupled; the surface is measured only at e=0.2056/6°.
-(c) Bench config E still runs `ρ⁻³`/`ρ⁻⁵`; bench and RTL disagree on the canonical form.**
+### ⚑⚑⚑ M105 — ONE WEIGHT SET PER BODY, CONFIRMED END TO END vs DE441
+
+**Config G: one PERIAPSIS weight set (a function of `e` ALONE) carried to any epoch by
+`Tⁿ` + the Taylor fold. `G/E = 1.000` on all 8 body-epochs, worst deviation 0.01%**, across
+sub-phases 2.3°–10.6° and `n` = 0…29. Residual/`a` **4.93e-05 … 1.69e-04**, identical to
+the λ₀-fitted config. **rc=0, 11 of 11 gates.**
+⇒ **NO PER-EPOCH REFIT ANYWHERE. The weights depend on the BODY, not the launch.**
+
+⛔⛔⛔ **IT TOOK THREE WRONG DIAGNOSES, AND THE THIRD HAD BEEN LIVE SINCE M100:**
+1. **Sign convention** — real (`weights()` means `ρ^(−power)`; my new method used
+   `ρ^(+power)` with the SAME argument name — M97's two-scales fault again) but **NOT the
+   cause: 6.43e-01 → 7.46e-01 and the new assert did not fire.**
+2. **"The fold fails for `ρ⁻³`"** — I had verified it on `ρ⁻¹` and ASSUMED. **Measured, my
+   suspect was innocent:** `ρ⁻³` at the failing δ reads **2.018e-08**, not 0.75. Power
+   dependence is real but mild (~7× per two powers).
+3. ⛔⛔⛔ **THE BENCH HAD BEEN DOUBLE-CROSS-PAIRING.** `G.lane_matrix` = **133** rows;
+   bench `LaneModel.D` = **1,585** (132 lanes × 12 pairs). When M97 found the sines need
+   cross-dots I added them INSIDE `G.lane_table` — where the bench was already adding them
+   with its own `PAIRS` loop. **Nothing caught it for five milestones**, because the bench's
+   greedy `weights()` selects over its own `D` and still gives correct physics from a
+   redundant basis. It surfaced only when `canonical_basis` indices (max 121, built on the
+   133-row matrix) hit the 1,585-row one — **indices from one matrix used on another.**
+   ⇒ `G.lane_matrix` is now the SINGLE SOURCE OF TRUTH, with
+   `assert D.shape[0] == len(lanes)+1`.
+   ⚑ **A duplicated construction can be silently harmless until something indexes across
+   it — every gate I had was internally consistent with whichever matrix it used.**
+
+⇒ **NEXT: (a) config G still routes through `integrate_abm`, which consumes `ρ⁻³` AND
+`ρ⁻⁵`, but M99 proved only `ρ⁻¹` is required — the RTL emits `ρ⁻¹` while the bench's
+canonical config does not. THAT DISAGREEMENT IS NOW THREE MILESTONES OLD. (b) The bench's
+`PAIRS` list is dead code, left in place deliberately. (c) ABM integrator still host-only.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 

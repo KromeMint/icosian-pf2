@@ -1,0 +1,195 @@
+=== THE NODE SET, canonical lexicographic order ===
+vertices / distinct       : 120 / 120
+numerator norms           : {(4, 0): 120}   (unit <=> (4,0))
+(nonzero coords, has phi) : {(1, False): 8, (3, True): 96, (4, False): 16}
+products in the set       : 14400 / 14400
+negatives in the set      : 120 / 120
+CENTER (+1) node index    : 119
+NEG    (-1) node index    : 0
+
+=== AGREEMENT WITH Lattice_geometry_generator.py's ORDERING ===
+exact order == float lexicographic order : 120 / 120
+distinct float coordinate tuples         : 120 / 120
+
+=== ELEMENT ORDERS ===
+order -> count            : {1: 1, 2: 1, 3: 20, 4: 30, 5: 24, 6: 20, 10: 24}
+g5 = first order-5 node   : 1   coords (-0.809017, -0.5, -0.309017, 0.0)
+g6 = first order-6 node   : 87   coords (0.5, -0.809017, 0.0, -0.309017)
+
+=== ADJACENCY (600-cell edges: inner product phi/2) ===
+degree distribution       : {12: 120}
+
+=== LATITUDE SHELLS (by the w component) ===
+  w_numerator  (-1, 1)  ->   12 nodes
+  w_numerator   (1, 0)  ->   20 nodes
+  w_numerator   (0, 1)  ->   12 nodes
+  w_numerator   (2, 0)  ->    1 nodes
+  w_numerator   (0, 0)  ->   30 nodes
+  w_numerator  (-2, 0)  ->    1 nodes
+  w_numerator  (0, -1)  ->   12 nodes
+  w_numerator  (-1, 0)  ->   20 nodes
+  w_numerator  (1, -1)  ->   12 nodes
+w == phi   (real phi/2) shell : 12 nodes
+w == 0     (equator)    shell : 30 nodes
+
+=== THE TICK  C(q) = g5 . q . g6  (two-sided) ===
+permutation order         : 30
+cycles                    : 4  sizes {30: 4}
+C^15 == antipodal map     : 120 / 120
+C^15 fixed points         : 0
+C^30 == identity          : 120 / 120
+nodes whose tick-image is a neighbour : 0 / 120
+left only  g5.q  : perm order   5  cycles 24 sizes {5: 24}
+right only q.g6  : perm order   6  cycles 20 sizes {6: 20}
+
+=== ALU COST, counted by instrumenting the arithmetic ===
+one quaternion multiply   : 64 int-mult, 72 int-add
+one tick (2 qmul)         : 128 int-mult, 144 int-add
+full cycle (30 ticks)     : 3840 int-mult, 4320 int-add
+node state size           : 4 golden pairs = 8 ints, + 1 scale int = 9 ints
+
+=== NEGATIVE CONTROLS ===
+g6 . q . g5 (sides swapped) : order   30  cycles 4 sizes {30: 4}  C^15==anti 120/120
+g5 . q . g5                 : order    5  cycles 32 sizes {5: 22, 1: 10}  C^15==anti 0/120
+g6 . q . g6                 : order    3  cycles 44 sizes {3: 38, 1: 6}  C^15==anti 0/120
+planted swap of two images  : order None  cycles 5 sizes {9: 1, 21: 1, 30: 3}
+wrong adjacency target (0,1): degrees {0: 120}
+========================================================================================================
+zharmrec AGAINST REAL DE441 -- the lattice force model, decomposed
+========================================================================================================
+  A float/400-step (baseline)  B float/15-step  C lane/exact-weights  D lane/W=24
+  lanes 132 + DC | 15 steps/rev = the tick's ROTATION period, RK4
+  stencil entirely on the carrier (h = 2 phases, midpoints on 12-deg phases)
+
+  -- DEFINING IDENTITY: lane dgrav vs tgi.dgrav3 itself, real k,h,lam0 --
+    Mars     e=0.0934  worst over 4 lam0 x 30 phases x 3 dr: 9.749e-09
+    Mercury  e=0.2056  worst over 4 lam0 x 30 phases x 3 dr: 2.874e-08
+    Venus    e=0.0068  worst over 4 lam0 x 30 phases x 3 dr: 1.313e-08
+    e=0.5    e=0.5000  worst over 4 lam0 x 30 phases x 3 dr: 4.966e-13
+    POSITIVE CONTROL -- fit the weights at the WRONG lam0 (periapsis origin):
+    wrong phase origin: 5.224e-01  FIRES
+
+  -- can the 30 phases represent rho^-3 and rho^-5? span error, no quantisation --
+          e  omega   lam0      rho^-3      rho^-5
+     0.0068   0.70   1.70   4.021e-09   9.718e-09   lanes 11/12 of 133 cand, rank 30
+     0.0068   2.30   4.90   4.000e-09   3.381e-09   lanes 11/13 of 133 cand, rank 30
+     0.0167   0.70   1.70   1.676e-09   3.037e-09   lanes 15/16 of 133 cand, rank 30
+     0.0167   2.30   4.90   3.927e-09   9.418e-09   lanes 14/15 of 133 cand, rank 30
+     0.0489   0.70   1.70   7.304e-10   6.033e-09   lanes 18/18 of 133 cand, rank 30
+     0.0489   2.30   4.90   1.603e-09   3.421e-09   lanes 18/19 of 133 cand, rank 30
+     0.0934   0.70   1.70   6.964e-09   1.538e-09   lanes 21/23 of 133 cand, rank 30
+     0.0934   2.30   4.90   5.919e-10   5.672e-09   lanes 22/22 of 133 cand, rank 30
+     0.2056   0.70   1.70   1.215e-09   4.771e-09   lanes 26/27 of 133 cand, rank 30
+     0.2056   2.30   4.90   6.424e-09   4.664e-09   lanes 26/27 of 133 cand, rank 30
+     0.5000   0.70   1.70   2.764e-15   4.666e-15   lanes 30/30 of 133 cand, rank 30
+     0.5000   2.30   4.90   3.461e-15   1.030e-14   lanes 30/30 of 133 cand, rank 30
+
+  EPOCH 2020-2024
+        body        a (km)       e   revs   A float/400   B float/cse  C lane exact    D lane RK4   E lane ABM8
+     Mercury    57,908,986  0.2057  16.63        705 km     37,826 km     37,338 km     37,338 km      5,172 km      5,173 km      5,173 km
+       Venus   108,207,621  0.0067   6.50      2,148 km     35,764 km     38,838 km     38,837 km     13,487 km     13,487 km     13,487 km
+         EMB   149,599,478  0.0168   4.00      1,423 km     24,470 km     26,101 km     26,101 km     12,858 km     12,858 km     12,858 km
+        Mars   227,931,380  0.0935   2.12     11,965 km     73,924 km     74,396 km     74,396 km     38,475 km     38,475 km     38,475 km
+
+  EPOCH 2010-2014
+        body        a (km)       e   revs   A float/400   B float/cse  C lane exact    D lane RK4   E lane ABM8
+     Mercury    57,909,032  0.2056  16.58      2,696 km     33,663 km     33,494 km     33,494 km      5,303 km      5,302 km      5,304 km
+       Venus   108,208,488  0.0068   6.50      2,146 km     15,196 km     15,270 km     15,270 km      5,338 km      5,338 km      5,338 km
+         EMB   149,595,968  0.0167   4.00      4,393 km     30,406 km     31,634 km     31,634 km     15,544 km     15,544 km     15,544 km
+        Mars   227,941,754  0.0933   2.12     15,636 km     22,298 km     20,241 km     20,241 km     11,546 km     11,546 km     11,546 km
+
+  -- THE DECOMPOSITION, in km. Each column is ONE cause, isolated. --
+              body-epoch     B-A step  C-B lane span  D-C quantise    D-A total     D/A
+            Mercury 2020     +37,121          -488           +0     +36,633   52.96
+              Venus 2020     +33,616        +3,073           -0     +36,689   18.08
+                EMB 2020     +23,047        +1,632           +0     +24,678   18.34
+               Mars 2020     +61,959          +472           -0     +62,431    6.22
+            Mercury 2010     +30,968          -169           -0     +30,798   12.42
+              Venus 2010     +13,050           +74           -0     +13,125    7.12
+                EMB 2010     +26,013        +1,228           -0     +27,241    7.20
+               Mars 2010      +6,662        -2,057           +0      +4,605    1.29
+
+  -- IN REAL UNITS: error accumulation of the NATIVE config D --
+              body-epoch    days     total km     km/day     km/year      as time   frac of a
+            Mercury 2020    1460       37,338      25.57       9,341      780.0 s    6.45e-04
+              Venus 2020    1460       38,837      26.60       9,716     1109.0 s    3.59e-04
+                EMB 2020    1460       26,101      17.88       6,530      876.3 s    1.74e-04
+               Mars 2020    1460       74,396      50.96      18,612     3083.1 s    3.26e-04
+            Mercury 2010    1460       33,494      22.94       8,379      699.7 s    5.78e-04
+              Venus 2010    1460       15,270      10.46       3,820      436.0 s    1.41e-04
+                EMB 2010    1460       31,634      21.67       7,914     1062.1 s    2.11e-04
+               Mars 2010    1460       20,241      13.86       5,064      838.9 s    8.88e-05
+
+  -- WALL CLOCK: the native config does 1/26th the force evaluations --
+              body-epoch          A          B          C          D          E          F          G     A/E
+            Mercury 2020      5472m       214m       212m       210m       523m       521m       526m    10.5x
+              Venus 2020      2194m        81m        83m        83m       245m       254m       244m     9.0x
+                EMB 2020      1374m        50m        52m        52m       180m       178m       176m     7.6x
+               Mars 2020       719m        27m        28m        28m       125m       126m       125m     5.7x
+            Mercury 2010      5487m       206m       210m       211m       521m       522m       525m    10.5x
+              Venus 2010      2230m        82m        88m        86m       253m       249m       247m     8.8x
+                EMB 2010      1365m        50m        52m        52m       178m       179m       177m     7.7x
+               Mars 2010       723m        27m        28m        28m       127m       129m       130m     5.7x
+
+  native (D) residual / a : min 8.88e-05  max 6.45e-04  spread 7.3x
+  baseline (A) for compare: min 9.51e-06  max 6.86e-05
+
+  body-epochs where the coarse native config LOSES to bare Kepler: 2 of 8
+    Mercury 2020 (0.89x)
+    Mercury 2010 (0.72x)
+  [PASS] the LANE MODEL is not what costs accuracy: |C-B| << |B-A| on every body-epoch   worst ratio 0.309
+  [PASS] W=24 quantisation is free: |D-C| < 1 km on every body-epoch   worst 0.383 km
+  [PASS] quantisation to W=24 is not the limit (|D-C| < |C-B| everywhere)
+  [PASS] the 30 phases represent rho^-3 and rho^-5 to better than 1e-6, any omega/lam0   worst 9.72e-09
+  [PASS] EVERY RK4 stencil point landed ON a carrier phase (the gate I skipped first)   worst off-lattice 1.137e-13 phases
+  [PASS] lane dgrav == float dgrav3 within the 1e-8 sparse-selection tolerance   worst 2.874e-08  (selection tol 1e-8)
+  [PASS] the native config is cheaper in force evaluations than the baseline
+
+  -- CONFIG G: ONE periapsis weight set per body + T^n + Taylor fold --
+     This is the configuration the SUB-TICK exists to serve: no per-epoch refit.
+              body-epoch  n phases  sub-phase  E (lam0 fit)  G (periapsis)     G/E  rep err rho^-3
+            Mercury 2020        15     6.016d      5,172 km       5,173 km   1.000       1.369e-06
+              Venus 2020        19     4.903d     13,487 km      13,487 km   1.000       1.180e-07
+                EMB 2020        29     8.771d     12,858 km      12,858 km   1.000       1.982e-07
+               Mars 2020        20     2.325d     38,475 km      38,475 km   1.000       2.021e-07
+            Mercury 2010         0     2.577d      5,303 km       5,304 km   1.000       2.315e-07
+              Venus 2010        11    10.599d      5,338 km       5,338 km   1.000       1.609e-07
+                EMB 2010        29     9.292d     15,544 km      15,544 km   1.000       2.243e-07
+               Mars 2010        11     5.046d     11,546 km      11,546 km   1.000       2.042e-07
+    config G residual / a : min 4.93e-05  max 1.69e-04
+  [PASS] ONE periapsis weight set per body reproduces the lam0-fitted result to 2%   worst 0.0001
+
+  -- CONFIG F: the REDUCED RHS. rho^-3/rho^-5 were never required. --
+              body-epoch  E (rho^-3,-5)  F (rho^-1 only)     F/E  F vs baseline        F/a
+            Mercury 2020       5,172 km         5,173 km   1.000          7.34x   8.93e-05
+              Venus 2020      13,487 km        13,487 km   1.000          6.28x   1.25e-04
+                EMB 2020      12,858 km        12,858 km   1.000          9.03x   8.59e-05
+               Mars 2020      38,475 km        38,475 km   1.000          3.22x   1.69e-04
+            Mercury 2010       5,303 km         5,302 km   1.000          1.97x   9.16e-05
+              Venus 2010       5,338 km         5,338 km   1.000          2.49x   4.93e-05
+                EMB 2010      15,544 km        15,544 km   1.000          3.54x   1.04e-04
+               Mars 2010      11,546 km        11,546 km   1.000          0.74x   5.07e-05
+    config F residual / a : min 4.93e-05  max 1.69e-04
+  [PASS] the REDUCED RHS reproduces the full one to within 2% on every body-epoch   worst 0.0003
+
+  -- CONFIG E: the ON-LATTICE INTEGRATOR. RK4 (D) vs ABM order 8 (E) --
+              body-epoch   D RK4 h=2ph  E ABM8 h=1ph     E/D  E vs A baseline        E/a
+            Mercury 2020     37,338 km      5,172 km   0.139            7.34x   8.93e-05
+              Venus 2020     38,837 km     13,487 km   0.347            6.28x   1.25e-04
+                EMB 2020     26,101 km     12,858 km   0.493            9.03x   8.59e-05
+               Mars 2020     74,396 km     38,475 km   0.517            3.22x   1.69e-04
+            Mercury 2010     33,494 km      5,303 km   0.158            1.97x   9.16e-05
+              Venus 2010     15,270 km      5,338 km   0.350            2.49x   4.93e-05
+                EMB 2010     31,634 km     15,544 km   0.491            3.54x   1.04e-04
+               Mars 2010     20,241 km     11,546 km   0.570            0.74x   5.07e-05
+
+  config E residual / a : min 4.93e-05  max 1.69e-04
+  [PASS] the on-lattice ABM integrator beats RK4 on every body-epoch   worst E/D 0.570
+  [PASS] and it beats bare Kepler on every body-epoch   min gain 4.55x
+
+  ⛔ LIMITS, STATED. Host arithmetic; the RTL is verified separately. The
+     ephemeris error of the input state is NOT MEASURED and adds at unit gain.
+     GR is not carried (~480 km of Mercury's). The variational form itself is
+     still not in RTL -- only the inverse powers of the radius are.
+
+=== PASS  (0 failures)
