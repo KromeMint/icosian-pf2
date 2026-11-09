@@ -29,7 +29,7 @@ propagated). Input ephemeris error **NEVER MEASURED**, adds at unit gain.
 
 ---
 
-## THE RTL — `zmanip_top` = 3,946 CLB LUT / 163 FF / 523 CARRY8 / 0 DSP
+## THE RTL — `zmanip_top` = **2,331 CLB LUT / 163 FF / 140 CARRY8 / 0 DSP**
 
 | block | what | LUT | CARRY8 | verification |
 |---|---|---|---|---|
@@ -40,11 +40,12 @@ propagated). Input ephemeris error **NEVER MEASURED**, adds at unit gain.
 | `zdot` | the dot, nine shells | 162 | 0 | **14,400/14,400 exhaustive** |
 | `zshadow` | orthogonal shadow, top pair | 356 | 0 | knob, **measured inert** |
 | `zband` | the seam scheduler | 14 | 0 | 4 gates incl. period-15 |
-| `zparity` | up/down plate sign | 13 | 0 | 5 gates, ΣY=ΣY³=0 |
+| `zparity` | ⛔ binary half — INCOMPLETE | 13 | 0 | 5 gates; cannot express balance |
+| **`ztrit`** | **the φ state-sign, TERNARY** | **16** | 0 | 4 gates: 45/30/45, fault 0, swap 0, sum 0 |
 | `zconjoin` | the measured structure | **0** | 0 | constants, asserted |
 
-**`zharm3n` is not yet swapped into `zmanip_top`** — that is the next easy win
-(−1,623 LUT, −383 CARRY8, same mathematics).
+**`zharm3n` IS now in `zmanip_top`** (3,946 → 2,323 LUT, CARRY8 523 → 140). `ztrit` too
+(+8 LUT). Both verified.
 
 ---
 
@@ -78,6 +79,39 @@ Shared shadow: oblique pair **10 = 5 axes**, axis pair **6 = 3 axes = one octahe
 **The dot is nine values** — `Re(conj(q₁)q₂)` is a class function; census
 `120/1440/2400/1440/3600/1440/2400/1440/120`; every value has limbs in `{0,±2,±4}`;
 **φ/2 IS the pair (0,2)**.
+
+---
+
+## ⚑⚑⚑ THE STATE IS TERNARY — AND THE CORPUS PREDATES IT
+
+CO, `091430Z`: *"the physics corpus is at a state of research that precedes and doesn't
+inherit the work with the ternary phi sign state."*
+⇒ **The corpus's `{I,C,P,T} ≅ V₄` is BINARY. Do not force the trit into it.**
+
+The sign state is **{φ−1, φ, φ+1} = {(−1,1), (0,1), (1,1)}** — one limb pair differing
+only in the a-limb, so **the trit IS the a-limb**: it rides in the integer lane while φ
+carries the state, costing nothing extra.
+- `(φ−1)(φ+1) = φ` **exactly in the limbs** — outer × outer = middle, and **no other pair
+  of the three does it** (control fires).
+- `(φ−1)+(φ+1) = 2φ` — evenly spaced, step 1 in the a-limb.
+- `N(φ−1) = −1, N(φ) = −1, N(φ+1) = +1` — **units**, exactly invertible, no division.
+- ⚑ **Balance is φ, a UNIT — not an absence that annihilates.** *"There is no 0 in this
+  machine; 0 defines a state of BALANCE"* becomes arithmetic, not convention.
+
+**Each ternary state is TWO BINARY SIGNS — the up and down plates:**
+`p=1,m=0 → φ+1 above` · `p=0,m=1 → φ−1 below` · `p=0,m=0 → φ, BALANCE` ·
+`p=1,m=1 → IMPOSSIBLE` (`fault` asserts; 0 of 120 measured).
+**Negation is the p↔m SWAP**, so `C¹⁵ = −q` is a wire crossing — verified every phase,
+every clock. Same signed-digit encoding NAF uses in `zharm3n`: **the sign state and the
+arithmetic now share one representation.**
+
+⚑ **Census 45 above / 30 BALANCE / 45 below.** The binary 60/60 was averaging the seam
+into the halves. **The 30 balance phases ARE the seam** — the same 4+6+6+14 the band
+walks. The trit is 15-ANTI-periodic where the band is 15-periodic: **the band sees |·|,
+the trit sees the sign.**
+
+⚑ The ternary may map onto the 120-cell's three phases — up, down, shadow (CO's
+observation, NOT yet tested).
 
 ---
 
