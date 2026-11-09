@@ -59,8 +59,13 @@ for E in "${ECCS[@]}"; do
   #   synthesis showed the DENSE lane reciprocal beats a Newton reciprocal 3.3x in LUT.
   #   ⛔ omega/lam0 are REAL, not periapsis: rho is even only about periapsis, and an
   #     earlier build fitted there and read at lam0 -- Mercury read 6.8e+80 km.
+  # ⛔ --fixed-basis: the canonical tick-covariant 30-lane set (M101/M102). The greedy
+  #   per-body selection is NOT tick-covariant and was manufacturing an epoch dependence
+  #   that is not in the physics. MEASURED price of lam0-independence at Mercury: 2,549
+  #   vs 2,465 LUT = +3.4%, with CARRY8 63 vs 62. One netlist source serves every body;
+  #   the registers stay constant and the ARITHMETIC prunes as zero literals drop out.
   nice -n 15 python3 gen_zharmrec.py --ecc "$E" --omega 0.7 --lam0 1.7 --power -1 \
-       -W 24 > /tmp/zhr_gen.txt
+       --fixed-basis -W 24 > /tmp/zhr_gen.txt
   if [ $? -ne 0 ]; then echo "  GENERATE: FAIL"; tail -6 /tmp/zhr_gen.txt; RC=1; continue; fi
   echo "  GENERATE            : $(grep -a 'lanes' /tmp/zhr_gen.txt | head -1 | sed 's/^ *//')"
   echo "  RECONSTRUCTION      : $(grep -a 'rel err' /tmp/zhr_gen.txt | sed 's/^ *//')"

@@ -2,8 +2,8 @@
 //   rho**power on the carrier, as a Z[phi] recurrence. No multipliers.
 //
 //   power -1 | e 0.205600 | omega 0.7000 rad | lam0 1.7000 rad
-//   lanes 23 (22 with registers) | W=24 | LA=5 AW=6
-//   sparse-selection tolerance 1.0e-08, achieved 1.836e-07
+//   lanes 30 (29 with registers) | W=24 | LA=5 AW=6
+//   sparse-selection tolerance 1.0e-08, achieved 2.087e-07
 //   ⛔ THAT IS A RELATIVE ERROR IN rho**power, NOT METRES OF POSITION.
 //
 //   ⛔⛔⛔ THE PHASE ORIGIN IS lam0, NOT PERIAPSIS. An earlier build fitted against
@@ -23,33 +23,40 @@
 //
 //   LANES:
 //     DC                                   MU=17143467
-//     stride  7 pair (31, 2)  harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-//     stride  7 pair (0, 7)   harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-//     stride  7 pair (4, 18)  harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-//     stride  4 pair (4, 18)  harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-//     stride  4 pair (2, 4)   harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-//     stride  4 pair (2, 31)  harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-//     stride  4 pair (0, 2)   harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-//     stride  9 pair (0, 0)   harmonics [3]      order 2  coeffs [(0, -1), (1, 0)]
-//     stride  7 pair (2, 4)   harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-//     stride  9 pair (31, 2)  harmonics [3]      order 2  coeffs [(0, -1), (1, 0)]
-//     stride  2 pair (2, 0)   harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-//     stride  2 pair (0, 18)  harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-//     stride  2 pair (31, 2)  harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-//     stride  5 pair (2, 31)  harmonics [5]      order 2  coeffs [(-1, 0), (1, 0)]
-//     stride  2 pair (2, 4)   harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-//     stride  5 pair (0, 0)   harmonics [5]      order 2  coeffs [(-1, 0), (1, 0)]
-//     stride 12 pair (0, 7)   harmonics [6]      order 2  coeffs [(1, -1), (1, 0)]
+//     stride  1 pair (0, 0)   harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+//     stride  1 pair (2, 4)   harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
 //     stride  1 pair (4, 18)  harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-//     stride 12 pair (31, 2)  harmonics [6]      order 2  coeffs [(1, -1), (1, 0)]
-//     stride  1 pair (7, 0)   harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
 //     stride  1 pair (2, 31)  harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-//     stride  1 pair (18, 0)  harmonics [7, 13]  order 4  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+//     stride  2 pair (0, 0)   harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+//     stride  2 pair (2, 4)   harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+//     stride  2 pair (4, 18)  harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+//     stride  2 pair (2, 31)  harmonics [4, 14]  order 4  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+//     stride  3 pair (0, 0)   harmonics [9]      order 2  coeffs [(-1, 1), (1, 0)]
+//     stride  3 pair (2, 31)  harmonics [9]      order 2  coeffs [(-1, 1), (1, 0)]
+//     stride  4 pair (0, 0)   harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+//     stride  4 pair (2, 4)   harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+//     stride  4 pair (4, 18)  harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+//     stride  4 pair (2, 31)  harmonics [2, 8]   order 4  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+//     stride  5 pair (0, 0)   harmonics [5]      order 2  coeffs [(-1, 0), (1, 0)]
+//     stride  5 pair (2, 31)  harmonics [5]      order 2  coeffs [(-1, 0), (1, 0)]
+//     stride  6 pair (0, 0)   harmonics [12]     order 2  coeffs [(0, 1), (1, 0)]
+//     stride  6 pair (2, 31)  harmonics [12]     order 2  coeffs [(0, 1), (1, 0)]
+//     stride  7 pair (0, 0)   harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+//     stride  7 pair (2, 4)   harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+//     stride  7 pair (4, 18)  harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+//     stride  7 pair (2, 31)  harmonics [1, 11]  order 4  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+//     stride  9 pair (0, 0)   harmonics [3]      order 2  coeffs [(0, -1), (1, 0)]
+//     stride  9 pair (2, 31)  harmonics [3]      order 2  coeffs [(0, -1), (1, 0)]
+//     stride 10 pair (0, 0)   harmonics [10]     order 2  coeffs [(1, 0), (1, 0)]
+//     stride 10 pair (2, 31)  harmonics [10]     order 2  coeffs [(1, 0), (1, 0)]
+//     stride 12 pair (0, 0)   harmonics [6]      order 2  coeffs [(1, -1), (1, 0)]
+//     stride 12 pair (2, 31)  harmonics [6]      order 2  coeffs [(1, -1), (1, 0)]
+//     stride 15 pair (0, 0)   harmonics [15]     order 2  coeffs [(2, 0), (1, 0)]
 
 module zharmrec #(
     parameter int W  = 24,
     parameter int LA = 5,
-    parameter int NL = 22
+    parameter int NL = 29
 ) (
     input  var logic clk,
     input  var logic rst,
@@ -65,164 +72,213 @@ module zharmrec #(
 
   // ---- reset phase is k=3 for EVERY lane, so order-2 and order-4 lanes stay
   //      ALIGNED on the same tick.
-  localparam logic signed [LA-1:0] S0A0 = -5'sd2, S0B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S0A1 = 5'sd0, S0B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S0A2 = 5'sd0, S0B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S0A3 = 5'sd0, S0B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S1A0 = 5'sd0, S1B0 = 5'sd2;
-  localparam logic signed [LA-1:0] S1A1 = 5'sd2, S1B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S1A2 = 5'sd0, S1B2 = 5'sd2;
+  localparam logic signed [LA-1:0] S0A0 = 5'sd2, S0B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S0A1 = 5'sd2, S0B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S0A2 = 5'sd0, S0B2 = -5'sd2;
+  localparam logic signed [LA-1:0] S0A3 = 5'sd4, S0B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S1A0 = -5'sd2, S1B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S1A1 = 5'sd0, S1B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S1A2 = 5'sd0, S1B2 = 5'sd0;
   localparam logic signed [LA-1:0] S1A3 = 5'sd0, S1B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S2A0 = 5'sd0, S2B0 = 5'sd2;
-  localparam logic signed [LA-1:0] S2A1 = 5'sd2, S2B1 = -5'sd2;
-  localparam logic signed [LA-1:0] S2A2 = 5'sd0, S2B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S2A0 = 5'sd0, S2B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S2A1 = -5'sd2, S2B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S2A2 = -5'sd2, S2B2 = 5'sd0;
   localparam logic signed [LA-1:0] S2A3 = 5'sd0, S2B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S3A0 = 5'sd2, S3B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S3A1 = 5'sd2, S3B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S3A2 = 5'sd0, S3B2 = 5'sd2;
-  localparam logic signed [LA-1:0] S3A3 = 5'sd0, S3B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S4A0 = 5'sd0, S4B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S4A1 = -5'sd2, S4B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S4A2 = 5'sd0, S4B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S4A3 = 5'sd0, S4B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S5A0 = 5'sd0, S5B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S3A0 = 5'sd0, S3B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S3A1 = 5'sd2, S3B1 = -5'sd2;
+  localparam logic signed [LA-1:0] S3A2 = 5'sd0, S3B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S3A3 = 5'sd0, S3B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S4A0 = 5'sd0, S4B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S4A1 = 5'sd0, S4B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S4A2 = 5'sd2, S4B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S4A3 = 5'sd4, S4B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S5A0 = -5'sd2, S5B0 = 5'sd0;
   localparam logic signed [LA-1:0] S5A1 = 5'sd0, S5B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S5A2 = 5'sd0, S5B2 = -5'sd2;
-  localparam logic signed [LA-1:0] S5A3 = 5'sd0, S5B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S6A0 = 5'sd0, S6B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S6A1 = -5'sd2, S6B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S6A2 = 5'sd2, S6B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S5A2 = 5'sd0, S5B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S5A3 = 5'sd0, S5B3 = 5'sd2;
+  localparam logic signed [LA-1:0] S6A0 = 5'sd0, S6B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S6A1 = 5'sd0, S6B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S6A2 = -5'sd2, S6B2 = 5'sd0;
   localparam logic signed [LA-1:0] S6A3 = 5'sd0, S6B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S7A0 = 5'sd2, S7B0 = -5'sd2;
-  localparam logic signed [LA-1:0] S7A1 = -5'sd2, S7B1 = 5'sd2;
-  localparam logic signed [LA-1:0] S7A2 = 5'sd0, S7B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S7A0 = -5'sd2, S7B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S7A1 = 5'sd0, S7B1 = -5'sd2;
+  localparam logic signed [LA-1:0] S7A2 = 5'sd2, S7B2 = -5'sd2;
   localparam logic signed [LA-1:0] S7A3 = 5'sd0, S7B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S8A0 = 5'sd2, S8B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S8A1 = 5'sd0, S8B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S8A0 = 5'sd0, S8B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S8A1 = 5'sd0, S8B1 = -5'sd2;
   localparam logic signed [LA-1:0] S8A2 = 5'sd0, S8B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S8A3 = 5'sd0, S8B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S9A0 = 5'sd0, S9B0 = 5'sd2;
-  localparam logic signed [LA-1:0] S9A1 = 5'sd0, S9B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S8A3 = 5'sd0, S8B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S9A0 = -5'sd2, S9B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S9A1 = -5'sd2, S9B1 = 5'sd0;
   localparam logic signed [LA-1:0] S9A2 = 5'sd0, S9B2 = 5'sd0;
   localparam logic signed [LA-1:0] S9A3 = 5'sd0, S9B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S10A0 = 5'sd0, S10B0 = -5'sd2;
-  localparam logic signed [LA-1:0] S10A1 = 5'sd2, S10B1 = -5'sd2;
+  localparam logic signed [LA-1:0] S10A0 = -5'sd2, S10B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S10A1 = 5'sd0, S10B1 = -5'sd2;
   localparam logic signed [LA-1:0] S10A2 = 5'sd0, S10B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S10A3 = 5'sd0, S10B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S11A0 = 5'sd2, S11B0 = -5'sd2;
-  localparam logic signed [LA-1:0] S11A1 = 5'sd2, S11B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S10A3 = 5'sd4, S10B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S11A0 = 5'sd0, S11B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S11A1 = -5'sd2, S11B1 = 5'sd0;
   localparam logic signed [LA-1:0] S11A2 = 5'sd0, S11B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S11A3 = 5'sd2, S11B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S11A3 = 5'sd0, S11B3 = 5'sd2;
   localparam logic signed [LA-1:0] S12A0 = 5'sd2, S12B0 = 5'sd0;
   localparam logic signed [LA-1:0] S12A1 = 5'sd2, S12B1 = 5'sd0;
   localparam logic signed [LA-1:0] S12A2 = 5'sd0, S12B2 = 5'sd2;
-  localparam logic signed [LA-1:0] S12A3 = 5'sd0, S12B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S13A0 = 5'sd0, S13B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S13A1 = 5'sd2, S13B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S13A2 = 5'sd0, S13B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S12A3 = 5'sd0, S12B3 = 5'sd2;
+  localparam logic signed [LA-1:0] S13A0 = 5'sd0, S13B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S13A1 = 5'sd0, S13B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S13A2 = 5'sd0, S13B2 = -5'sd2;
   localparam logic signed [LA-1:0] S13A3 = 5'sd0, S13B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S14A0 = -5'sd2, S14B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S14A1 = 5'sd0, S14B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S14A0 = -5'sd4, S14B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S14A1 = -5'sd2, S14B1 = 5'sd0;
   localparam logic signed [LA-1:0] S14A2 = 5'sd0, S14B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S14A3 = 5'sd0, S14B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S15A0 = -5'sd4, S15B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S15A1 = -5'sd2, S15B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S14A3 = 5'sd0, S14B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S15A0 = 5'sd0, S15B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S15A1 = 5'sd2, S15B1 = 5'sd0;
   localparam logic signed [LA-1:0] S15A2 = 5'sd0, S15B2 = 5'sd0;
   localparam logic signed [LA-1:0] S15A3 = 5'sd0, S15B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S16A0 = 5'sd0, S16B0 = -5'sd2;
-  localparam logic signed [LA-1:0] S16A1 = -5'sd2, S16B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S16A0 = -5'sd2, S16B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S16A1 = -5'sd2, S16B1 = 5'sd2;
   localparam logic signed [LA-1:0] S16A2 = 5'sd0, S16B2 = 5'sd0;
   localparam logic signed [LA-1:0] S16A3 = 5'sd0, S16B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S17A0 = 5'sd0, S17B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S17A1 = -5'sd2, S17B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S17A2 = -5'sd2, S17B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S17A3 = 5'sd0, S17B3 = 5'sd2;
-  localparam logic signed [LA-1:0] S18A0 = 5'sd2, S18B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S18A1 = -5'sd2, S18B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S18A2 = 5'sd0, S18B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S18A3 = 5'sd0, S18B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S19A0 = -5'sd2, S19B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S19A1 = 5'sd2, S19B1 = 5'sd0;
-  localparam logic signed [LA-1:0] S19A2 = -5'sd2, S19B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S17A0 = 5'sd0, S17B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S17A1 = 5'sd0, S17B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S17A2 = 5'sd0, S17B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S17A3 = 5'sd0, S17B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S18A0 = 5'sd0, S18B0 = 5'sd2;
+  localparam logic signed [LA-1:0] S18A1 = 5'sd0, S18B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S18A2 = 5'sd0, S18B2 = 5'sd2;
+  localparam logic signed [LA-1:0] S18A3 = 5'sd4, S18B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S19A0 = 5'sd2, S19B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S19A1 = 5'sd0, S19B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S19A2 = 5'sd0, S19B2 = 5'sd0;
   localparam logic signed [LA-1:0] S19A3 = 5'sd0, S19B3 = 5'sd2;
   localparam logic signed [LA-1:0] S20A0 = 5'sd0, S20B0 = 5'sd2;
   localparam logic signed [LA-1:0] S20A1 = 5'sd2, S20B1 = -5'sd2;
   localparam logic signed [LA-1:0] S20A2 = 5'sd0, S20B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S20A3 = 5'sd0, S20B3 = 5'sd0;
-  localparam logic signed [LA-1:0] S21A0 = 5'sd0, S21B0 = 5'sd0;
-  localparam logic signed [LA-1:0] S21A1 = 5'sd2, S21B1 = -5'sd2;
-  localparam logic signed [LA-1:0] S21A2 = 5'sd0, S21B2 = 5'sd0;
-  localparam logic signed [LA-1:0] S21A3 = 5'sd2, S21B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S20A3 = 5'sd0, S20B3 = 5'sd2;
+  localparam logic signed [LA-1:0] S21A0 = 5'sd2, S21B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S21A1 = -5'sd2, S21B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S21A2 = 5'sd2, S21B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S21A3 = 5'sd0, S21B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S22A0 = 5'sd2, S22B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S22A1 = -5'sd2, S22B1 = 5'sd2;
+  localparam logic signed [LA-1:0] S22A2 = 5'sd0, S22B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S22A3 = 5'sd0, S22B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S23A0 = 5'sd0, S23B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S23A1 = 5'sd0, S23B1 = -5'sd2;
+  localparam logic signed [LA-1:0] S23A2 = 5'sd0, S23B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S23A3 = 5'sd0, S23B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S24A0 = 5'sd4, S24B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S24A1 = -5'sd2, S24B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S24A2 = 5'sd0, S24B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S24A3 = 5'sd0, S24B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S25A0 = 5'sd0, S25B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S25A1 = -5'sd2, S25B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S25A2 = 5'sd0, S25B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S25A3 = 5'sd0, S25B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S26A0 = 5'sd0, S26B0 = -5'sd2;
+  localparam logic signed [LA-1:0] S26A1 = 5'sd0, S26B1 = -5'sd2;
+  localparam logic signed [LA-1:0] S26A2 = 5'sd0, S26B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S26A3 = 5'sd0, S26B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S27A0 = -5'sd2, S27B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S27A1 = 5'sd2, S27B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S27A2 = 5'sd0, S27B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S27A3 = 5'sd0, S27B3 = 5'sd0;
+  localparam logic signed [LA-1:0] S28A0 = -5'sd4, S28B0 = 5'sd0;
+  localparam logic signed [LA-1:0] S28A1 = 5'sd4, S28B1 = 5'sd0;
+  localparam logic signed [LA-1:0] S28A2 = 5'sd0, S28B2 = 5'sd0;
+  localparam logic signed [LA-1:0] S28A3 = 5'sd0, S28B3 = 5'sd0;
 
   logic signed [5:0] na [0:NL-1];
   logic signed [5:0] nb [0:NL-1];
   always_comb begin
-    // stride  7 pair (31, 2)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-    na[0] = -( (($signed({{6-LA{ha[0][0][LA-1]}}, ha[0][0]})) + -($signed({{6-LA{hb[0][0][LA-1]}}, hb[0][0]}))) + (($signed({{6-LA{ha[0][1][LA-1]}}, ha[0][1]})) + -($signed({{6-LA{hb[0][1][LA-1]}}, hb[0][1]}))) + (($signed({{6-LA{ha[0][2][LA-1]}}, ha[0][2]})) + -($signed({{6-LA{hb[0][2][LA-1]}}, hb[0][2]}))) + (($signed({{6-LA{ha[0][3][LA-1]}}, ha[0][3]}))) );
-    nb[0] = -( (-($signed({{6-LA{ha[0][0][LA-1]}}, ha[0][0]})) + ($signed({{6-LA{hb[0][0][LA-1]}}, hb[0][0]})) + -($signed({{6-LA{hb[0][0][LA-1]}}, hb[0][0]}))) + (-($signed({{6-LA{ha[0][1][LA-1]}}, ha[0][1]})) + ($signed({{6-LA{hb[0][1][LA-1]}}, hb[0][1]})) + -($signed({{6-LA{hb[0][1][LA-1]}}, hb[0][1]}))) + (-($signed({{6-LA{ha[0][2][LA-1]}}, ha[0][2]})) + ($signed({{6-LA{hb[0][2][LA-1]}}, hb[0][2]})) + -($signed({{6-LA{hb[0][2][LA-1]}}, hb[0][2]}))) + (($signed({{6-LA{hb[0][3][LA-1]}}, hb[0][3]}))) );
-    // stride  7 pair (0, 7)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-    na[1] = -( (($signed({{6-LA{ha[1][0][LA-1]}}, ha[1][0]})) + -($signed({{6-LA{hb[1][0][LA-1]}}, hb[1][0]}))) + (($signed({{6-LA{ha[1][1][LA-1]}}, ha[1][1]})) + -($signed({{6-LA{hb[1][1][LA-1]}}, hb[1][1]}))) + (($signed({{6-LA{ha[1][2][LA-1]}}, ha[1][2]})) + -($signed({{6-LA{hb[1][2][LA-1]}}, hb[1][2]}))) + (($signed({{6-LA{ha[1][3][LA-1]}}, ha[1][3]}))) );
-    nb[1] = -( (-($signed({{6-LA{ha[1][0][LA-1]}}, ha[1][0]})) + ($signed({{6-LA{hb[1][0][LA-1]}}, hb[1][0]})) + -($signed({{6-LA{hb[1][0][LA-1]}}, hb[1][0]}))) + (-($signed({{6-LA{ha[1][1][LA-1]}}, ha[1][1]})) + ($signed({{6-LA{hb[1][1][LA-1]}}, hb[1][1]})) + -($signed({{6-LA{hb[1][1][LA-1]}}, hb[1][1]}))) + (-($signed({{6-LA{ha[1][2][LA-1]}}, ha[1][2]})) + ($signed({{6-LA{hb[1][2][LA-1]}}, hb[1][2]})) + -($signed({{6-LA{hb[1][2][LA-1]}}, hb[1][2]}))) + (($signed({{6-LA{hb[1][3][LA-1]}}, hb[1][3]}))) );
-    // stride  7 pair (4, 18)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-    na[2] = -( (($signed({{6-LA{ha[2][0][LA-1]}}, ha[2][0]})) + -($signed({{6-LA{hb[2][0][LA-1]}}, hb[2][0]}))) + (($signed({{6-LA{ha[2][1][LA-1]}}, ha[2][1]})) + -($signed({{6-LA{hb[2][1][LA-1]}}, hb[2][1]}))) + (($signed({{6-LA{ha[2][2][LA-1]}}, ha[2][2]})) + -($signed({{6-LA{hb[2][2][LA-1]}}, hb[2][2]}))) + (($signed({{6-LA{ha[2][3][LA-1]}}, ha[2][3]}))) );
-    nb[2] = -( (-($signed({{6-LA{ha[2][0][LA-1]}}, ha[2][0]})) + ($signed({{6-LA{hb[2][0][LA-1]}}, hb[2][0]})) + -($signed({{6-LA{hb[2][0][LA-1]}}, hb[2][0]}))) + (-($signed({{6-LA{ha[2][1][LA-1]}}, ha[2][1]})) + ($signed({{6-LA{hb[2][1][LA-1]}}, hb[2][1]})) + -($signed({{6-LA{hb[2][1][LA-1]}}, hb[2][1]}))) + (-($signed({{6-LA{ha[2][2][LA-1]}}, ha[2][2]})) + ($signed({{6-LA{hb[2][2][LA-1]}}, hb[2][2]})) + -($signed({{6-LA{hb[2][2][LA-1]}}, hb[2][2]}))) + (($signed({{6-LA{hb[2][3][LA-1]}}, hb[2][3]}))) );
-    // stride  4 pair (4, 18)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-    na[3] = -( (-($signed({{6-LA{hb[3][0][LA-1]}}, hb[3][0]}))) + (($signed({{6-LA{hb[3][1][LA-1]}}, hb[3][1]}))) + (-($signed({{6-LA{hb[3][2][LA-1]}}, hb[3][2]}))) + (($signed({{6-LA{ha[3][3][LA-1]}}, ha[3][3]}))) );
-    nb[3] = -( (-($signed({{6-LA{ha[3][0][LA-1]}}, ha[3][0]})) + -($signed({{6-LA{hb[3][0][LA-1]}}, hb[3][0]}))) + (($signed({{6-LA{ha[3][1][LA-1]}}, ha[3][1]})) + ($signed({{6-LA{hb[3][1][LA-1]}}, hb[3][1]}))) + (-($signed({{6-LA{ha[3][2][LA-1]}}, ha[3][2]})) + -($signed({{6-LA{hb[3][2][LA-1]}}, hb[3][2]}))) + (($signed({{6-LA{hb[3][3][LA-1]}}, hb[3][3]}))) );
-    // stride  4 pair (2, 4)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-    na[4] = -( (-($signed({{6-LA{hb[4][0][LA-1]}}, hb[4][0]}))) + (($signed({{6-LA{hb[4][1][LA-1]}}, hb[4][1]}))) + (-($signed({{6-LA{hb[4][2][LA-1]}}, hb[4][2]}))) + (($signed({{6-LA{ha[4][3][LA-1]}}, ha[4][3]}))) );
-    nb[4] = -( (-($signed({{6-LA{ha[4][0][LA-1]}}, ha[4][0]})) + -($signed({{6-LA{hb[4][0][LA-1]}}, hb[4][0]}))) + (($signed({{6-LA{ha[4][1][LA-1]}}, ha[4][1]})) + ($signed({{6-LA{hb[4][1][LA-1]}}, hb[4][1]}))) + (-($signed({{6-LA{ha[4][2][LA-1]}}, ha[4][2]})) + -($signed({{6-LA{hb[4][2][LA-1]}}, hb[4][2]}))) + (($signed({{6-LA{hb[4][3][LA-1]}}, hb[4][3]}))) );
-    // stride  4 pair (2, 31)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-    na[5] = -( (-($signed({{6-LA{hb[5][0][LA-1]}}, hb[5][0]}))) + (($signed({{6-LA{hb[5][1][LA-1]}}, hb[5][1]}))) + (-($signed({{6-LA{hb[5][2][LA-1]}}, hb[5][2]}))) + (($signed({{6-LA{ha[5][3][LA-1]}}, ha[5][3]}))) );
-    nb[5] = -( (-($signed({{6-LA{ha[5][0][LA-1]}}, ha[5][0]})) + -($signed({{6-LA{hb[5][0][LA-1]}}, hb[5][0]}))) + (($signed({{6-LA{ha[5][1][LA-1]}}, ha[5][1]})) + ($signed({{6-LA{hb[5][1][LA-1]}}, hb[5][1]}))) + (-($signed({{6-LA{ha[5][2][LA-1]}}, ha[5][2]})) + -($signed({{6-LA{hb[5][2][LA-1]}}, hb[5][2]}))) + (($signed({{6-LA{hb[5][3][LA-1]}}, hb[5][3]}))) );
-    // stride  4 pair (0, 2)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
-    na[6] = -( (-($signed({{6-LA{hb[6][0][LA-1]}}, hb[6][0]}))) + (($signed({{6-LA{hb[6][1][LA-1]}}, hb[6][1]}))) + (-($signed({{6-LA{hb[6][2][LA-1]}}, hb[6][2]}))) + (($signed({{6-LA{ha[6][3][LA-1]}}, ha[6][3]}))) );
-    nb[6] = -( (-($signed({{6-LA{ha[6][0][LA-1]}}, ha[6][0]})) + -($signed({{6-LA{hb[6][0][LA-1]}}, hb[6][0]}))) + (($signed({{6-LA{ha[6][1][LA-1]}}, ha[6][1]})) + ($signed({{6-LA{hb[6][1][LA-1]}}, hb[6][1]}))) + (-($signed({{6-LA{ha[6][2][LA-1]}}, ha[6][2]})) + -($signed({{6-LA{hb[6][2][LA-1]}}, hb[6][2]}))) + (($signed({{6-LA{hb[6][3][LA-1]}}, hb[6][3]}))) );
-    // stride  9 pair (0, 0)  coeffs [(0, -1), (1, 0)]
-    na[7] = -( (-($signed({{6-LA{hb[7][0][LA-1]}}, hb[7][0]}))) + (($signed({{6-LA{ha[7][1][LA-1]}}, ha[7][1]}))) );
-    nb[7] = -( (-($signed({{6-LA{ha[7][0][LA-1]}}, ha[7][0]})) + -($signed({{6-LA{hb[7][0][LA-1]}}, hb[7][0]}))) + (($signed({{6-LA{hb[7][1][LA-1]}}, hb[7][1]}))) );
-    // stride  7 pair (2, 4)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
-    na[8] = -( (($signed({{6-LA{ha[8][0][LA-1]}}, ha[8][0]})) + -($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]}))) + (($signed({{6-LA{ha[8][1][LA-1]}}, ha[8][1]})) + -($signed({{6-LA{hb[8][1][LA-1]}}, hb[8][1]}))) + (($signed({{6-LA{ha[8][2][LA-1]}}, ha[8][2]})) + -($signed({{6-LA{hb[8][2][LA-1]}}, hb[8][2]}))) + (($signed({{6-LA{ha[8][3][LA-1]}}, ha[8][3]}))) );
-    nb[8] = -( (-($signed({{6-LA{ha[8][0][LA-1]}}, ha[8][0]})) + ($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]})) + -($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]}))) + (-($signed({{6-LA{ha[8][1][LA-1]}}, ha[8][1]})) + ($signed({{6-LA{hb[8][1][LA-1]}}, hb[8][1]})) + -($signed({{6-LA{hb[8][1][LA-1]}}, hb[8][1]}))) + (-($signed({{6-LA{ha[8][2][LA-1]}}, ha[8][2]})) + ($signed({{6-LA{hb[8][2][LA-1]}}, hb[8][2]})) + -($signed({{6-LA{hb[8][2][LA-1]}}, hb[8][2]}))) + (($signed({{6-LA{hb[8][3][LA-1]}}, hb[8][3]}))) );
-    // stride  9 pair (31, 2)  coeffs [(0, -1), (1, 0)]
-    na[9] = -( (-($signed({{6-LA{hb[9][0][LA-1]}}, hb[9][0]}))) + (($signed({{6-LA{ha[9][1][LA-1]}}, ha[9][1]}))) );
-    nb[9] = -( (-($signed({{6-LA{ha[9][0][LA-1]}}, ha[9][0]})) + -($signed({{6-LA{hb[9][0][LA-1]}}, hb[9][0]}))) + (($signed({{6-LA{hb[9][1][LA-1]}}, hb[9][1]}))) );
-    // stride  2 pair (2, 0)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-    na[10] = -( (-($signed({{6-LA{ha[10][0][LA-1]}}, ha[10][0]})) + ($signed({{6-LA{hb[10][0][LA-1]}}, hb[10][0]}))) + (($signed({{6-LA{ha[10][1][LA-1]}}, ha[10][1]})) + -($signed({{6-LA{hb[10][1][LA-1]}}, hb[10][1]}))) + (-($signed({{6-LA{ha[10][2][LA-1]}}, ha[10][2]})) + ($signed({{6-LA{hb[10][2][LA-1]}}, hb[10][2]}))) + (($signed({{6-LA{ha[10][3][LA-1]}}, ha[10][3]}))) );
-    nb[10] = -( (($signed({{6-LA{ha[10][0][LA-1]}}, ha[10][0]})) + -($signed({{6-LA{hb[10][0][LA-1]}}, hb[10][0]})) + ($signed({{6-LA{hb[10][0][LA-1]}}, hb[10][0]}))) + (-($signed({{6-LA{ha[10][1][LA-1]}}, ha[10][1]})) + ($signed({{6-LA{hb[10][1][LA-1]}}, hb[10][1]})) + -($signed({{6-LA{hb[10][1][LA-1]}}, hb[10][1]}))) + (($signed({{6-LA{ha[10][2][LA-1]}}, ha[10][2]})) + -($signed({{6-LA{hb[10][2][LA-1]}}, hb[10][2]})) + ($signed({{6-LA{hb[10][2][LA-1]}}, hb[10][2]}))) + (($signed({{6-LA{hb[10][3][LA-1]}}, hb[10][3]}))) );
-    // stride  2 pair (0, 18)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-    na[11] = -( (-($signed({{6-LA{ha[11][0][LA-1]}}, ha[11][0]})) + ($signed({{6-LA{hb[11][0][LA-1]}}, hb[11][0]}))) + (($signed({{6-LA{ha[11][1][LA-1]}}, ha[11][1]})) + -($signed({{6-LA{hb[11][1][LA-1]}}, hb[11][1]}))) + (-($signed({{6-LA{ha[11][2][LA-1]}}, ha[11][2]})) + ($signed({{6-LA{hb[11][2][LA-1]}}, hb[11][2]}))) + (($signed({{6-LA{ha[11][3][LA-1]}}, ha[11][3]}))) );
-    nb[11] = -( (($signed({{6-LA{ha[11][0][LA-1]}}, ha[11][0]})) + -($signed({{6-LA{hb[11][0][LA-1]}}, hb[11][0]})) + ($signed({{6-LA{hb[11][0][LA-1]}}, hb[11][0]}))) + (-($signed({{6-LA{ha[11][1][LA-1]}}, ha[11][1]})) + ($signed({{6-LA{hb[11][1][LA-1]}}, hb[11][1]})) + -($signed({{6-LA{hb[11][1][LA-1]}}, hb[11][1]}))) + (($signed({{6-LA{ha[11][2][LA-1]}}, ha[11][2]})) + -($signed({{6-LA{hb[11][2][LA-1]}}, hb[11][2]})) + ($signed({{6-LA{hb[11][2][LA-1]}}, hb[11][2]}))) + (($signed({{6-LA{hb[11][3][LA-1]}}, hb[11][3]}))) );
-    // stride  2 pair (31, 2)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-    na[12] = -( (-($signed({{6-LA{ha[12][0][LA-1]}}, ha[12][0]})) + ($signed({{6-LA{hb[12][0][LA-1]}}, hb[12][0]}))) + (($signed({{6-LA{ha[12][1][LA-1]}}, ha[12][1]})) + -($signed({{6-LA{hb[12][1][LA-1]}}, hb[12][1]}))) + (-($signed({{6-LA{ha[12][2][LA-1]}}, ha[12][2]})) + ($signed({{6-LA{hb[12][2][LA-1]}}, hb[12][2]}))) + (($signed({{6-LA{ha[12][3][LA-1]}}, ha[12][3]}))) );
-    nb[12] = -( (($signed({{6-LA{ha[12][0][LA-1]}}, ha[12][0]})) + -($signed({{6-LA{hb[12][0][LA-1]}}, hb[12][0]})) + ($signed({{6-LA{hb[12][0][LA-1]}}, hb[12][0]}))) + (-($signed({{6-LA{ha[12][1][LA-1]}}, ha[12][1]})) + ($signed({{6-LA{hb[12][1][LA-1]}}, hb[12][1]})) + -($signed({{6-LA{hb[12][1][LA-1]}}, hb[12][1]}))) + (($signed({{6-LA{ha[12][2][LA-1]}}, ha[12][2]})) + -($signed({{6-LA{hb[12][2][LA-1]}}, hb[12][2]})) + ($signed({{6-LA{hb[12][2][LA-1]}}, hb[12][2]}))) + (($signed({{6-LA{hb[12][3][LA-1]}}, hb[12][3]}))) );
-    // stride  5 pair (2, 31)  coeffs [(-1, 0), (1, 0)]
-    na[13] = -( (-($signed({{6-LA{ha[13][0][LA-1]}}, ha[13][0]}))) + (($signed({{6-LA{ha[13][1][LA-1]}}, ha[13][1]}))) );
-    nb[13] = -( (-($signed({{6-LA{hb[13][0][LA-1]}}, hb[13][0]}))) + (($signed({{6-LA{hb[13][1][LA-1]}}, hb[13][1]}))) );
+    // stride  1 pair (0, 0)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+    na[0] = -( (($signed({{6-LA{hb[0][0][LA-1]}}, hb[0][0]}))) + (($signed({{6-LA{hb[0][1][LA-1]}}, hb[0][1]}))) + (($signed({{6-LA{hb[0][2][LA-1]}}, hb[0][2]}))) + (($signed({{6-LA{ha[0][3][LA-1]}}, ha[0][3]}))) );
+    nb[0] = -( (($signed({{6-LA{ha[0][0][LA-1]}}, ha[0][0]})) + ($signed({{6-LA{hb[0][0][LA-1]}}, hb[0][0]}))) + (($signed({{6-LA{ha[0][1][LA-1]}}, ha[0][1]})) + ($signed({{6-LA{hb[0][1][LA-1]}}, hb[0][1]}))) + (($signed({{6-LA{ha[0][2][LA-1]}}, ha[0][2]})) + ($signed({{6-LA{hb[0][2][LA-1]}}, hb[0][2]}))) + (($signed({{6-LA{hb[0][3][LA-1]}}, hb[0][3]}))) );
+    // stride  1 pair (2, 4)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+    na[1] = -( (($signed({{6-LA{hb[1][0][LA-1]}}, hb[1][0]}))) + (($signed({{6-LA{hb[1][1][LA-1]}}, hb[1][1]}))) + (($signed({{6-LA{hb[1][2][LA-1]}}, hb[1][2]}))) + (($signed({{6-LA{ha[1][3][LA-1]}}, ha[1][3]}))) );
+    nb[1] = -( (($signed({{6-LA{ha[1][0][LA-1]}}, ha[1][0]})) + ($signed({{6-LA{hb[1][0][LA-1]}}, hb[1][0]}))) + (($signed({{6-LA{ha[1][1][LA-1]}}, ha[1][1]})) + ($signed({{6-LA{hb[1][1][LA-1]}}, hb[1][1]}))) + (($signed({{6-LA{ha[1][2][LA-1]}}, ha[1][2]})) + ($signed({{6-LA{hb[1][2][LA-1]}}, hb[1][2]}))) + (($signed({{6-LA{hb[1][3][LA-1]}}, hb[1][3]}))) );
+    // stride  1 pair (4, 18)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+    na[2] = -( (($signed({{6-LA{hb[2][0][LA-1]}}, hb[2][0]}))) + (($signed({{6-LA{hb[2][1][LA-1]}}, hb[2][1]}))) + (($signed({{6-LA{hb[2][2][LA-1]}}, hb[2][2]}))) + (($signed({{6-LA{ha[2][3][LA-1]}}, ha[2][3]}))) );
+    nb[2] = -( (($signed({{6-LA{ha[2][0][LA-1]}}, ha[2][0]})) + ($signed({{6-LA{hb[2][0][LA-1]}}, hb[2][0]}))) + (($signed({{6-LA{ha[2][1][LA-1]}}, ha[2][1]})) + ($signed({{6-LA{hb[2][1][LA-1]}}, hb[2][1]}))) + (($signed({{6-LA{ha[2][2][LA-1]}}, ha[2][2]})) + ($signed({{6-LA{hb[2][2][LA-1]}}, hb[2][2]}))) + (($signed({{6-LA{hb[2][3][LA-1]}}, hb[2][3]}))) );
+    // stride  1 pair (2, 31)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
+    na[3] = -( (($signed({{6-LA{hb[3][0][LA-1]}}, hb[3][0]}))) + (($signed({{6-LA{hb[3][1][LA-1]}}, hb[3][1]}))) + (($signed({{6-LA{hb[3][2][LA-1]}}, hb[3][2]}))) + (($signed({{6-LA{ha[3][3][LA-1]}}, ha[3][3]}))) );
+    nb[3] = -( (($signed({{6-LA{ha[3][0][LA-1]}}, ha[3][0]})) + ($signed({{6-LA{hb[3][0][LA-1]}}, hb[3][0]}))) + (($signed({{6-LA{ha[3][1][LA-1]}}, ha[3][1]})) + ($signed({{6-LA{hb[3][1][LA-1]}}, hb[3][1]}))) + (($signed({{6-LA{ha[3][2][LA-1]}}, ha[3][2]})) + ($signed({{6-LA{hb[3][2][LA-1]}}, hb[3][2]}))) + (($signed({{6-LA{hb[3][3][LA-1]}}, hb[3][3]}))) );
+    // stride  2 pair (0, 0)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+    na[4] = -( (-($signed({{6-LA{ha[4][0][LA-1]}}, ha[4][0]})) + ($signed({{6-LA{hb[4][0][LA-1]}}, hb[4][0]}))) + (($signed({{6-LA{ha[4][1][LA-1]}}, ha[4][1]})) + -($signed({{6-LA{hb[4][1][LA-1]}}, hb[4][1]}))) + (-($signed({{6-LA{ha[4][2][LA-1]}}, ha[4][2]})) + ($signed({{6-LA{hb[4][2][LA-1]}}, hb[4][2]}))) + (($signed({{6-LA{ha[4][3][LA-1]}}, ha[4][3]}))) );
+    nb[4] = -( (($signed({{6-LA{ha[4][0][LA-1]}}, ha[4][0]})) + -($signed({{6-LA{hb[4][0][LA-1]}}, hb[4][0]})) + ($signed({{6-LA{hb[4][0][LA-1]}}, hb[4][0]}))) + (-($signed({{6-LA{ha[4][1][LA-1]}}, ha[4][1]})) + ($signed({{6-LA{hb[4][1][LA-1]}}, hb[4][1]})) + -($signed({{6-LA{hb[4][1][LA-1]}}, hb[4][1]}))) + (($signed({{6-LA{ha[4][2][LA-1]}}, ha[4][2]})) + -($signed({{6-LA{hb[4][2][LA-1]}}, hb[4][2]})) + ($signed({{6-LA{hb[4][2][LA-1]}}, hb[4][2]}))) + (($signed({{6-LA{hb[4][3][LA-1]}}, hb[4][3]}))) );
     // stride  2 pair (2, 4)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
-    na[14] = -( (-($signed({{6-LA{ha[14][0][LA-1]}}, ha[14][0]})) + ($signed({{6-LA{hb[14][0][LA-1]}}, hb[14][0]}))) + (($signed({{6-LA{ha[14][1][LA-1]}}, ha[14][1]})) + -($signed({{6-LA{hb[14][1][LA-1]}}, hb[14][1]}))) + (-($signed({{6-LA{ha[14][2][LA-1]}}, ha[14][2]})) + ($signed({{6-LA{hb[14][2][LA-1]}}, hb[14][2]}))) + (($signed({{6-LA{ha[14][3][LA-1]}}, ha[14][3]}))) );
-    nb[14] = -( (($signed({{6-LA{ha[14][0][LA-1]}}, ha[14][0]})) + -($signed({{6-LA{hb[14][0][LA-1]}}, hb[14][0]})) + ($signed({{6-LA{hb[14][0][LA-1]}}, hb[14][0]}))) + (-($signed({{6-LA{ha[14][1][LA-1]}}, ha[14][1]})) + ($signed({{6-LA{hb[14][1][LA-1]}}, hb[14][1]})) + -($signed({{6-LA{hb[14][1][LA-1]}}, hb[14][1]}))) + (($signed({{6-LA{ha[14][2][LA-1]}}, ha[14][2]})) + -($signed({{6-LA{hb[14][2][LA-1]}}, hb[14][2]})) + ($signed({{6-LA{hb[14][2][LA-1]}}, hb[14][2]}))) + (($signed({{6-LA{hb[14][3][LA-1]}}, hb[14][3]}))) );
+    na[5] = -( (-($signed({{6-LA{ha[5][0][LA-1]}}, ha[5][0]})) + ($signed({{6-LA{hb[5][0][LA-1]}}, hb[5][0]}))) + (($signed({{6-LA{ha[5][1][LA-1]}}, ha[5][1]})) + -($signed({{6-LA{hb[5][1][LA-1]}}, hb[5][1]}))) + (-($signed({{6-LA{ha[5][2][LA-1]}}, ha[5][2]})) + ($signed({{6-LA{hb[5][2][LA-1]}}, hb[5][2]}))) + (($signed({{6-LA{ha[5][3][LA-1]}}, ha[5][3]}))) );
+    nb[5] = -( (($signed({{6-LA{ha[5][0][LA-1]}}, ha[5][0]})) + -($signed({{6-LA{hb[5][0][LA-1]}}, hb[5][0]})) + ($signed({{6-LA{hb[5][0][LA-1]}}, hb[5][0]}))) + (-($signed({{6-LA{ha[5][1][LA-1]}}, ha[5][1]})) + ($signed({{6-LA{hb[5][1][LA-1]}}, hb[5][1]})) + -($signed({{6-LA{hb[5][1][LA-1]}}, hb[5][1]}))) + (($signed({{6-LA{ha[5][2][LA-1]}}, ha[5][2]})) + -($signed({{6-LA{hb[5][2][LA-1]}}, hb[5][2]})) + ($signed({{6-LA{hb[5][2][LA-1]}}, hb[5][2]}))) + (($signed({{6-LA{hb[5][3][LA-1]}}, hb[5][3]}))) );
+    // stride  2 pair (4, 18)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+    na[6] = -( (-($signed({{6-LA{ha[6][0][LA-1]}}, ha[6][0]})) + ($signed({{6-LA{hb[6][0][LA-1]}}, hb[6][0]}))) + (($signed({{6-LA{ha[6][1][LA-1]}}, ha[6][1]})) + -($signed({{6-LA{hb[6][1][LA-1]}}, hb[6][1]}))) + (-($signed({{6-LA{ha[6][2][LA-1]}}, ha[6][2]})) + ($signed({{6-LA{hb[6][2][LA-1]}}, hb[6][2]}))) + (($signed({{6-LA{ha[6][3][LA-1]}}, ha[6][3]}))) );
+    nb[6] = -( (($signed({{6-LA{ha[6][0][LA-1]}}, ha[6][0]})) + -($signed({{6-LA{hb[6][0][LA-1]}}, hb[6][0]})) + ($signed({{6-LA{hb[6][0][LA-1]}}, hb[6][0]}))) + (-($signed({{6-LA{ha[6][1][LA-1]}}, ha[6][1]})) + ($signed({{6-LA{hb[6][1][LA-1]}}, hb[6][1]})) + -($signed({{6-LA{hb[6][1][LA-1]}}, hb[6][1]}))) + (($signed({{6-LA{ha[6][2][LA-1]}}, ha[6][2]})) + -($signed({{6-LA{hb[6][2][LA-1]}}, hb[6][2]})) + ($signed({{6-LA{hb[6][2][LA-1]}}, hb[6][2]}))) + (($signed({{6-LA{hb[6][3][LA-1]}}, hb[6][3]}))) );
+    // stride  2 pair (2, 31)  coeffs [(-1, 1), (1, -1), (-1, 1), (1, 0)]
+    na[7] = -( (-($signed({{6-LA{ha[7][0][LA-1]}}, ha[7][0]})) + ($signed({{6-LA{hb[7][0][LA-1]}}, hb[7][0]}))) + (($signed({{6-LA{ha[7][1][LA-1]}}, ha[7][1]})) + -($signed({{6-LA{hb[7][1][LA-1]}}, hb[7][1]}))) + (-($signed({{6-LA{ha[7][2][LA-1]}}, ha[7][2]})) + ($signed({{6-LA{hb[7][2][LA-1]}}, hb[7][2]}))) + (($signed({{6-LA{ha[7][3][LA-1]}}, ha[7][3]}))) );
+    nb[7] = -( (($signed({{6-LA{ha[7][0][LA-1]}}, ha[7][0]})) + -($signed({{6-LA{hb[7][0][LA-1]}}, hb[7][0]})) + ($signed({{6-LA{hb[7][0][LA-1]}}, hb[7][0]}))) + (-($signed({{6-LA{ha[7][1][LA-1]}}, ha[7][1]})) + ($signed({{6-LA{hb[7][1][LA-1]}}, hb[7][1]})) + -($signed({{6-LA{hb[7][1][LA-1]}}, hb[7][1]}))) + (($signed({{6-LA{ha[7][2][LA-1]}}, ha[7][2]})) + -($signed({{6-LA{hb[7][2][LA-1]}}, hb[7][2]})) + ($signed({{6-LA{hb[7][2][LA-1]}}, hb[7][2]}))) + (($signed({{6-LA{hb[7][3][LA-1]}}, hb[7][3]}))) );
+    // stride  3 pair (0, 0)  coeffs [(-1, 1), (1, 0)]
+    na[8] = -( (-($signed({{6-LA{ha[8][0][LA-1]}}, ha[8][0]})) + ($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]}))) + (($signed({{6-LA{ha[8][1][LA-1]}}, ha[8][1]}))) );
+    nb[8] = -( (($signed({{6-LA{ha[8][0][LA-1]}}, ha[8][0]})) + -($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]})) + ($signed({{6-LA{hb[8][0][LA-1]}}, hb[8][0]}))) + (($signed({{6-LA{hb[8][1][LA-1]}}, hb[8][1]}))) );
+    // stride  3 pair (2, 31)  coeffs [(-1, 1), (1, 0)]
+    na[9] = -( (-($signed({{6-LA{ha[9][0][LA-1]}}, ha[9][0]})) + ($signed({{6-LA{hb[9][0][LA-1]}}, hb[9][0]}))) + (($signed({{6-LA{ha[9][1][LA-1]}}, ha[9][1]}))) );
+    nb[9] = -( (($signed({{6-LA{ha[9][0][LA-1]}}, ha[9][0]})) + -($signed({{6-LA{hb[9][0][LA-1]}}, hb[9][0]})) + ($signed({{6-LA{hb[9][0][LA-1]}}, hb[9][0]}))) + (($signed({{6-LA{hb[9][1][LA-1]}}, hb[9][1]}))) );
+    // stride  4 pair (0, 0)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+    na[10] = -( (-($signed({{6-LA{hb[10][0][LA-1]}}, hb[10][0]}))) + (($signed({{6-LA{hb[10][1][LA-1]}}, hb[10][1]}))) + (-($signed({{6-LA{hb[10][2][LA-1]}}, hb[10][2]}))) + (($signed({{6-LA{ha[10][3][LA-1]}}, ha[10][3]}))) );
+    nb[10] = -( (-($signed({{6-LA{ha[10][0][LA-1]}}, ha[10][0]})) + -($signed({{6-LA{hb[10][0][LA-1]}}, hb[10][0]}))) + (($signed({{6-LA{ha[10][1][LA-1]}}, ha[10][1]})) + ($signed({{6-LA{hb[10][1][LA-1]}}, hb[10][1]}))) + (-($signed({{6-LA{ha[10][2][LA-1]}}, ha[10][2]})) + -($signed({{6-LA{hb[10][2][LA-1]}}, hb[10][2]}))) + (($signed({{6-LA{hb[10][3][LA-1]}}, hb[10][3]}))) );
+    // stride  4 pair (2, 4)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+    na[11] = -( (-($signed({{6-LA{hb[11][0][LA-1]}}, hb[11][0]}))) + (($signed({{6-LA{hb[11][1][LA-1]}}, hb[11][1]}))) + (-($signed({{6-LA{hb[11][2][LA-1]}}, hb[11][2]}))) + (($signed({{6-LA{ha[11][3][LA-1]}}, ha[11][3]}))) );
+    nb[11] = -( (-($signed({{6-LA{ha[11][0][LA-1]}}, ha[11][0]})) + -($signed({{6-LA{hb[11][0][LA-1]}}, hb[11][0]}))) + (($signed({{6-LA{ha[11][1][LA-1]}}, ha[11][1]})) + ($signed({{6-LA{hb[11][1][LA-1]}}, hb[11][1]}))) + (-($signed({{6-LA{ha[11][2][LA-1]}}, ha[11][2]})) + -($signed({{6-LA{hb[11][2][LA-1]}}, hb[11][2]}))) + (($signed({{6-LA{hb[11][3][LA-1]}}, hb[11][3]}))) );
+    // stride  4 pair (4, 18)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+    na[12] = -( (-($signed({{6-LA{hb[12][0][LA-1]}}, hb[12][0]}))) + (($signed({{6-LA{hb[12][1][LA-1]}}, hb[12][1]}))) + (-($signed({{6-LA{hb[12][2][LA-1]}}, hb[12][2]}))) + (($signed({{6-LA{ha[12][3][LA-1]}}, ha[12][3]}))) );
+    nb[12] = -( (-($signed({{6-LA{ha[12][0][LA-1]}}, ha[12][0]})) + -($signed({{6-LA{hb[12][0][LA-1]}}, hb[12][0]}))) + (($signed({{6-LA{ha[12][1][LA-1]}}, ha[12][1]})) + ($signed({{6-LA{hb[12][1][LA-1]}}, hb[12][1]}))) + (-($signed({{6-LA{ha[12][2][LA-1]}}, ha[12][2]})) + -($signed({{6-LA{hb[12][2][LA-1]}}, hb[12][2]}))) + (($signed({{6-LA{hb[12][3][LA-1]}}, hb[12][3]}))) );
+    // stride  4 pair (2, 31)  coeffs [(0, -1), (0, 1), (0, -1), (1, 0)]
+    na[13] = -( (-($signed({{6-LA{hb[13][0][LA-1]}}, hb[13][0]}))) + (($signed({{6-LA{hb[13][1][LA-1]}}, hb[13][1]}))) + (-($signed({{6-LA{hb[13][2][LA-1]}}, hb[13][2]}))) + (($signed({{6-LA{ha[13][3][LA-1]}}, ha[13][3]}))) );
+    nb[13] = -( (-($signed({{6-LA{ha[13][0][LA-1]}}, ha[13][0]})) + -($signed({{6-LA{hb[13][0][LA-1]}}, hb[13][0]}))) + (($signed({{6-LA{ha[13][1][LA-1]}}, ha[13][1]})) + ($signed({{6-LA{hb[13][1][LA-1]}}, hb[13][1]}))) + (-($signed({{6-LA{ha[13][2][LA-1]}}, ha[13][2]})) + -($signed({{6-LA{hb[13][2][LA-1]}}, hb[13][2]}))) + (($signed({{6-LA{hb[13][3][LA-1]}}, hb[13][3]}))) );
     // stride  5 pair (0, 0)  coeffs [(-1, 0), (1, 0)]
+    na[14] = -( (-($signed({{6-LA{ha[14][0][LA-1]}}, ha[14][0]}))) + (($signed({{6-LA{ha[14][1][LA-1]}}, ha[14][1]}))) );
+    nb[14] = -( (-($signed({{6-LA{hb[14][0][LA-1]}}, hb[14][0]}))) + (($signed({{6-LA{hb[14][1][LA-1]}}, hb[14][1]}))) );
+    // stride  5 pair (2, 31)  coeffs [(-1, 0), (1, 0)]
     na[15] = -( (-($signed({{6-LA{ha[15][0][LA-1]}}, ha[15][0]}))) + (($signed({{6-LA{ha[15][1][LA-1]}}, ha[15][1]}))) );
     nb[15] = -( (-($signed({{6-LA{hb[15][0][LA-1]}}, hb[15][0]}))) + (($signed({{6-LA{hb[15][1][LA-1]}}, hb[15][1]}))) );
-    // stride 12 pair (0, 7)  coeffs [(1, -1), (1, 0)]
-    na[16] = -( (($signed({{6-LA{ha[16][0][LA-1]}}, ha[16][0]})) + -($signed({{6-LA{hb[16][0][LA-1]}}, hb[16][0]}))) + (($signed({{6-LA{ha[16][1][LA-1]}}, ha[16][1]}))) );
-    nb[16] = -( (-($signed({{6-LA{ha[16][0][LA-1]}}, ha[16][0]})) + ($signed({{6-LA{hb[16][0][LA-1]}}, hb[16][0]})) + -($signed({{6-LA{hb[16][0][LA-1]}}, hb[16][0]}))) + (($signed({{6-LA{hb[16][1][LA-1]}}, hb[16][1]}))) );
-    // stride  1 pair (4, 18)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-    na[17] = -( (($signed({{6-LA{hb[17][0][LA-1]}}, hb[17][0]}))) + (($signed({{6-LA{hb[17][1][LA-1]}}, hb[17][1]}))) + (($signed({{6-LA{hb[17][2][LA-1]}}, hb[17][2]}))) + (($signed({{6-LA{ha[17][3][LA-1]}}, ha[17][3]}))) );
-    nb[17] = -( (($signed({{6-LA{ha[17][0][LA-1]}}, ha[17][0]})) + ($signed({{6-LA{hb[17][0][LA-1]}}, hb[17][0]}))) + (($signed({{6-LA{ha[17][1][LA-1]}}, ha[17][1]})) + ($signed({{6-LA{hb[17][1][LA-1]}}, hb[17][1]}))) + (($signed({{6-LA{ha[17][2][LA-1]}}, ha[17][2]})) + ($signed({{6-LA{hb[17][2][LA-1]}}, hb[17][2]}))) + (($signed({{6-LA{hb[17][3][LA-1]}}, hb[17][3]}))) );
-    // stride 12 pair (31, 2)  coeffs [(1, -1), (1, 0)]
-    na[18] = -( (($signed({{6-LA{ha[18][0][LA-1]}}, ha[18][0]})) + -($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]}))) + (($signed({{6-LA{ha[18][1][LA-1]}}, ha[18][1]}))) );
-    nb[18] = -( (-($signed({{6-LA{ha[18][0][LA-1]}}, ha[18][0]})) + ($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]})) + -($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]}))) + (($signed({{6-LA{hb[18][1][LA-1]}}, hb[18][1]}))) );
-    // stride  1 pair (7, 0)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-    na[19] = -( (($signed({{6-LA{hb[19][0][LA-1]}}, hb[19][0]}))) + (($signed({{6-LA{hb[19][1][LA-1]}}, hb[19][1]}))) + (($signed({{6-LA{hb[19][2][LA-1]}}, hb[19][2]}))) + (($signed({{6-LA{ha[19][3][LA-1]}}, ha[19][3]}))) );
-    nb[19] = -( (($signed({{6-LA{ha[19][0][LA-1]}}, ha[19][0]})) + ($signed({{6-LA{hb[19][0][LA-1]}}, hb[19][0]}))) + (($signed({{6-LA{ha[19][1][LA-1]}}, ha[19][1]})) + ($signed({{6-LA{hb[19][1][LA-1]}}, hb[19][1]}))) + (($signed({{6-LA{ha[19][2][LA-1]}}, ha[19][2]})) + ($signed({{6-LA{hb[19][2][LA-1]}}, hb[19][2]}))) + (($signed({{6-LA{hb[19][3][LA-1]}}, hb[19][3]}))) );
-    // stride  1 pair (2, 31)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-    na[20] = -( (($signed({{6-LA{hb[20][0][LA-1]}}, hb[20][0]}))) + (($signed({{6-LA{hb[20][1][LA-1]}}, hb[20][1]}))) + (($signed({{6-LA{hb[20][2][LA-1]}}, hb[20][2]}))) + (($signed({{6-LA{ha[20][3][LA-1]}}, ha[20][3]}))) );
-    nb[20] = -( (($signed({{6-LA{ha[20][0][LA-1]}}, ha[20][0]})) + ($signed({{6-LA{hb[20][0][LA-1]}}, hb[20][0]}))) + (($signed({{6-LA{ha[20][1][LA-1]}}, ha[20][1]})) + ($signed({{6-LA{hb[20][1][LA-1]}}, hb[20][1]}))) + (($signed({{6-LA{ha[20][2][LA-1]}}, ha[20][2]})) + ($signed({{6-LA{hb[20][2][LA-1]}}, hb[20][2]}))) + (($signed({{6-LA{hb[20][3][LA-1]}}, hb[20][3]}))) );
-    // stride  1 pair (18, 0)  coeffs [(0, 1), (0, 1), (0, 1), (1, 0)]
-    na[21] = -( (($signed({{6-LA{hb[21][0][LA-1]}}, hb[21][0]}))) + (($signed({{6-LA{hb[21][1][LA-1]}}, hb[21][1]}))) + (($signed({{6-LA{hb[21][2][LA-1]}}, hb[21][2]}))) + (($signed({{6-LA{ha[21][3][LA-1]}}, ha[21][3]}))) );
-    nb[21] = -( (($signed({{6-LA{ha[21][0][LA-1]}}, ha[21][0]})) + ($signed({{6-LA{hb[21][0][LA-1]}}, hb[21][0]}))) + (($signed({{6-LA{ha[21][1][LA-1]}}, ha[21][1]})) + ($signed({{6-LA{hb[21][1][LA-1]}}, hb[21][1]}))) + (($signed({{6-LA{ha[21][2][LA-1]}}, ha[21][2]})) + ($signed({{6-LA{hb[21][2][LA-1]}}, hb[21][2]}))) + (($signed({{6-LA{hb[21][3][LA-1]}}, hb[21][3]}))) );
+    // stride  6 pair (0, 0)  coeffs [(0, 1), (1, 0)]
+    na[16] = -( (($signed({{6-LA{hb[16][0][LA-1]}}, hb[16][0]}))) + (($signed({{6-LA{ha[16][1][LA-1]}}, ha[16][1]}))) );
+    nb[16] = -( (($signed({{6-LA{ha[16][0][LA-1]}}, ha[16][0]})) + ($signed({{6-LA{hb[16][0][LA-1]}}, hb[16][0]}))) + (($signed({{6-LA{hb[16][1][LA-1]}}, hb[16][1]}))) );
+    // stride  6 pair (2, 31)  coeffs [(0, 1), (1, 0)]
+    na[17] = -( (($signed({{6-LA{hb[17][0][LA-1]}}, hb[17][0]}))) + (($signed({{6-LA{ha[17][1][LA-1]}}, ha[17][1]}))) );
+    nb[17] = -( (($signed({{6-LA{ha[17][0][LA-1]}}, ha[17][0]})) + ($signed({{6-LA{hb[17][0][LA-1]}}, hb[17][0]}))) + (($signed({{6-LA{hb[17][1][LA-1]}}, hb[17][1]}))) );
+    // stride  7 pair (0, 0)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+    na[18] = -( (($signed({{6-LA{ha[18][0][LA-1]}}, ha[18][0]})) + -($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]}))) + (($signed({{6-LA{ha[18][1][LA-1]}}, ha[18][1]})) + -($signed({{6-LA{hb[18][1][LA-1]}}, hb[18][1]}))) + (($signed({{6-LA{ha[18][2][LA-1]}}, ha[18][2]})) + -($signed({{6-LA{hb[18][2][LA-1]}}, hb[18][2]}))) + (($signed({{6-LA{ha[18][3][LA-1]}}, ha[18][3]}))) );
+    nb[18] = -( (-($signed({{6-LA{ha[18][0][LA-1]}}, ha[18][0]})) + ($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]})) + -($signed({{6-LA{hb[18][0][LA-1]}}, hb[18][0]}))) + (-($signed({{6-LA{ha[18][1][LA-1]}}, ha[18][1]})) + ($signed({{6-LA{hb[18][1][LA-1]}}, hb[18][1]})) + -($signed({{6-LA{hb[18][1][LA-1]}}, hb[18][1]}))) + (-($signed({{6-LA{ha[18][2][LA-1]}}, ha[18][2]})) + ($signed({{6-LA{hb[18][2][LA-1]}}, hb[18][2]})) + -($signed({{6-LA{hb[18][2][LA-1]}}, hb[18][2]}))) + (($signed({{6-LA{hb[18][3][LA-1]}}, hb[18][3]}))) );
+    // stride  7 pair (2, 4)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+    na[19] = -( (($signed({{6-LA{ha[19][0][LA-1]}}, ha[19][0]})) + -($signed({{6-LA{hb[19][0][LA-1]}}, hb[19][0]}))) + (($signed({{6-LA{ha[19][1][LA-1]}}, ha[19][1]})) + -($signed({{6-LA{hb[19][1][LA-1]}}, hb[19][1]}))) + (($signed({{6-LA{ha[19][2][LA-1]}}, ha[19][2]})) + -($signed({{6-LA{hb[19][2][LA-1]}}, hb[19][2]}))) + (($signed({{6-LA{ha[19][3][LA-1]}}, ha[19][3]}))) );
+    nb[19] = -( (-($signed({{6-LA{ha[19][0][LA-1]}}, ha[19][0]})) + ($signed({{6-LA{hb[19][0][LA-1]}}, hb[19][0]})) + -($signed({{6-LA{hb[19][0][LA-1]}}, hb[19][0]}))) + (-($signed({{6-LA{ha[19][1][LA-1]}}, ha[19][1]})) + ($signed({{6-LA{hb[19][1][LA-1]}}, hb[19][1]})) + -($signed({{6-LA{hb[19][1][LA-1]}}, hb[19][1]}))) + (-($signed({{6-LA{ha[19][2][LA-1]}}, ha[19][2]})) + ($signed({{6-LA{hb[19][2][LA-1]}}, hb[19][2]})) + -($signed({{6-LA{hb[19][2][LA-1]}}, hb[19][2]}))) + (($signed({{6-LA{hb[19][3][LA-1]}}, hb[19][3]}))) );
+    // stride  7 pair (4, 18)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+    na[20] = -( (($signed({{6-LA{ha[20][0][LA-1]}}, ha[20][0]})) + -($signed({{6-LA{hb[20][0][LA-1]}}, hb[20][0]}))) + (($signed({{6-LA{ha[20][1][LA-1]}}, ha[20][1]})) + -($signed({{6-LA{hb[20][1][LA-1]}}, hb[20][1]}))) + (($signed({{6-LA{ha[20][2][LA-1]}}, ha[20][2]})) + -($signed({{6-LA{hb[20][2][LA-1]}}, hb[20][2]}))) + (($signed({{6-LA{ha[20][3][LA-1]}}, ha[20][3]}))) );
+    nb[20] = -( (-($signed({{6-LA{ha[20][0][LA-1]}}, ha[20][0]})) + ($signed({{6-LA{hb[20][0][LA-1]}}, hb[20][0]})) + -($signed({{6-LA{hb[20][0][LA-1]}}, hb[20][0]}))) + (-($signed({{6-LA{ha[20][1][LA-1]}}, ha[20][1]})) + ($signed({{6-LA{hb[20][1][LA-1]}}, hb[20][1]})) + -($signed({{6-LA{hb[20][1][LA-1]}}, hb[20][1]}))) + (-($signed({{6-LA{ha[20][2][LA-1]}}, ha[20][2]})) + ($signed({{6-LA{hb[20][2][LA-1]}}, hb[20][2]})) + -($signed({{6-LA{hb[20][2][LA-1]}}, hb[20][2]}))) + (($signed({{6-LA{hb[20][3][LA-1]}}, hb[20][3]}))) );
+    // stride  7 pair (2, 31)  coeffs [(1, -1), (1, -1), (1, -1), (1, 0)]
+    na[21] = -( (($signed({{6-LA{ha[21][0][LA-1]}}, ha[21][0]})) + -($signed({{6-LA{hb[21][0][LA-1]}}, hb[21][0]}))) + (($signed({{6-LA{ha[21][1][LA-1]}}, ha[21][1]})) + -($signed({{6-LA{hb[21][1][LA-1]}}, hb[21][1]}))) + (($signed({{6-LA{ha[21][2][LA-1]}}, ha[21][2]})) + -($signed({{6-LA{hb[21][2][LA-1]}}, hb[21][2]}))) + (($signed({{6-LA{ha[21][3][LA-1]}}, ha[21][3]}))) );
+    nb[21] = -( (-($signed({{6-LA{ha[21][0][LA-1]}}, ha[21][0]})) + ($signed({{6-LA{hb[21][0][LA-1]}}, hb[21][0]})) + -($signed({{6-LA{hb[21][0][LA-1]}}, hb[21][0]}))) + (-($signed({{6-LA{ha[21][1][LA-1]}}, ha[21][1]})) + ($signed({{6-LA{hb[21][1][LA-1]}}, hb[21][1]})) + -($signed({{6-LA{hb[21][1][LA-1]}}, hb[21][1]}))) + (-($signed({{6-LA{ha[21][2][LA-1]}}, ha[21][2]})) + ($signed({{6-LA{hb[21][2][LA-1]}}, hb[21][2]})) + -($signed({{6-LA{hb[21][2][LA-1]}}, hb[21][2]}))) + (($signed({{6-LA{hb[21][3][LA-1]}}, hb[21][3]}))) );
+    // stride  9 pair (0, 0)  coeffs [(0, -1), (1, 0)]
+    na[22] = -( (-($signed({{6-LA{hb[22][0][LA-1]}}, hb[22][0]}))) + (($signed({{6-LA{ha[22][1][LA-1]}}, ha[22][1]}))) );
+    nb[22] = -( (-($signed({{6-LA{ha[22][0][LA-1]}}, ha[22][0]})) + -($signed({{6-LA{hb[22][0][LA-1]}}, hb[22][0]}))) + (($signed({{6-LA{hb[22][1][LA-1]}}, hb[22][1]}))) );
+    // stride  9 pair (2, 31)  coeffs [(0, -1), (1, 0)]
+    na[23] = -( (-($signed({{6-LA{hb[23][0][LA-1]}}, hb[23][0]}))) + (($signed({{6-LA{ha[23][1][LA-1]}}, ha[23][1]}))) );
+    nb[23] = -( (-($signed({{6-LA{ha[23][0][LA-1]}}, ha[23][0]})) + -($signed({{6-LA{hb[23][0][LA-1]}}, hb[23][0]}))) + (($signed({{6-LA{hb[23][1][LA-1]}}, hb[23][1]}))) );
+    // stride 10 pair (0, 0)  coeffs [(1, 0), (1, 0)]
+    na[24] = -( (($signed({{6-LA{ha[24][0][LA-1]}}, ha[24][0]}))) + (($signed({{6-LA{ha[24][1][LA-1]}}, ha[24][1]}))) );
+    nb[24] = -( (($signed({{6-LA{hb[24][0][LA-1]}}, hb[24][0]}))) + (($signed({{6-LA{hb[24][1][LA-1]}}, hb[24][1]}))) );
+    // stride 10 pair (2, 31)  coeffs [(1, 0), (1, 0)]
+    na[25] = -( (($signed({{6-LA{ha[25][0][LA-1]}}, ha[25][0]}))) + (($signed({{6-LA{ha[25][1][LA-1]}}, ha[25][1]}))) );
+    nb[25] = -( (($signed({{6-LA{hb[25][0][LA-1]}}, hb[25][0]}))) + (($signed({{6-LA{hb[25][1][LA-1]}}, hb[25][1]}))) );
+    // stride 12 pair (0, 0)  coeffs [(1, -1), (1, 0)]
+    na[26] = -( (($signed({{6-LA{ha[26][0][LA-1]}}, ha[26][0]})) + -($signed({{6-LA{hb[26][0][LA-1]}}, hb[26][0]}))) + (($signed({{6-LA{ha[26][1][LA-1]}}, ha[26][1]}))) );
+    nb[26] = -( (-($signed({{6-LA{ha[26][0][LA-1]}}, ha[26][0]})) + ($signed({{6-LA{hb[26][0][LA-1]}}, hb[26][0]})) + -($signed({{6-LA{hb[26][0][LA-1]}}, hb[26][0]}))) + (($signed({{6-LA{hb[26][1][LA-1]}}, hb[26][1]}))) );
+    // stride 12 pair (2, 31)  coeffs [(1, -1), (1, 0)]
+    na[27] = -( (($signed({{6-LA{ha[27][0][LA-1]}}, ha[27][0]})) + -($signed({{6-LA{hb[27][0][LA-1]}}, hb[27][0]}))) + (($signed({{6-LA{ha[27][1][LA-1]}}, ha[27][1]}))) );
+    nb[27] = -( (-($signed({{6-LA{ha[27][0][LA-1]}}, ha[27][0]})) + ($signed({{6-LA{hb[27][0][LA-1]}}, hb[27][0]})) + -($signed({{6-LA{hb[27][0][LA-1]}}, hb[27][0]}))) + (($signed({{6-LA{hb[27][1][LA-1]}}, hb[27][1]}))) );
+    // stride 15 pair (0, 0)  coeffs [(2, 0), (1, 0)]
+    na[28] = -( ((($signed({{6-LA{ha[28][0][LA-1]}}, ha[28][0]})) <<< 1)) + (($signed({{6-LA{ha[28][1][LA-1]}}, ha[28][1]}))) );
+    nb[28] = -( ((($signed({{6-LA{hb[28][0][LA-1]}}, hb[28][0]})) <<< 1)) + (($signed({{6-LA{hb[28][1][LA-1]}}, hb[28][1]}))) );
   end
 
   // ---- the fault: a limb outside {0,+-2,+-4} is structurally impossible.
@@ -322,6 +378,34 @@ module zharmrec #(
       ha[21][1] <= S21A1; hb[21][1] <= S21B1;
       ha[21][2] <= S21A2; hb[21][2] <= S21B2;
       ha[21][3] <= S21A3; hb[21][3] <= S21B3;
+      ha[22][0] <= S22A0; hb[22][0] <= S22B0;
+      ha[22][1] <= S22A1; hb[22][1] <= S22B1;
+      ha[22][2] <= S22A2; hb[22][2] <= S22B2;
+      ha[22][3] <= S22A3; hb[22][3] <= S22B3;
+      ha[23][0] <= S23A0; hb[23][0] <= S23B0;
+      ha[23][1] <= S23A1; hb[23][1] <= S23B1;
+      ha[23][2] <= S23A2; hb[23][2] <= S23B2;
+      ha[23][3] <= S23A3; hb[23][3] <= S23B3;
+      ha[24][0] <= S24A0; hb[24][0] <= S24B0;
+      ha[24][1] <= S24A1; hb[24][1] <= S24B1;
+      ha[24][2] <= S24A2; hb[24][2] <= S24B2;
+      ha[24][3] <= S24A3; hb[24][3] <= S24B3;
+      ha[25][0] <= S25A0; hb[25][0] <= S25B0;
+      ha[25][1] <= S25A1; hb[25][1] <= S25B1;
+      ha[25][2] <= S25A2; hb[25][2] <= S25B2;
+      ha[25][3] <= S25A3; hb[25][3] <= S25B3;
+      ha[26][0] <= S26A0; hb[26][0] <= S26B0;
+      ha[26][1] <= S26A1; hb[26][1] <= S26B1;
+      ha[26][2] <= S26A2; hb[26][2] <= S26B2;
+      ha[26][3] <= S26A3; hb[26][3] <= S26B3;
+      ha[27][0] <= S27A0; hb[27][0] <= S27B0;
+      ha[27][1] <= S27A1; hb[27][1] <= S27B1;
+      ha[27][2] <= S27A2; hb[27][2] <= S27B2;
+      ha[27][3] <= S27A3; hb[27][3] <= S27B3;
+      ha[28][0] <= S28A0; hb[28][0] <= S28B0;
+      ha[28][1] <= S28A1; hb[28][1] <= S28B1;
+      ha[28][2] <= S28A2; hb[28][2] <= S28B2;
+      ha[28][3] <= S28A3; hb[28][3] <= S28B3;
       fault_r <= 1'b0;
     end else if (step) begin
       for (int n = 0; n < NL; n++) begin
@@ -343,30 +427,37 @@ module zharmrec #(
   // ---- the weighted sum. d = (a + b phi)/2 with a,b EVEN, so a>>>1 and b>>>1 land
   //      in {0,+-1,+-2}: each term is 0, +-X or +-(X<<1) for a LITERAL X.
   localparam logic signed [33:0] MU_DC = 34'sd17143467;
-  localparam logic signed [33:0] MU0  = 34'sd2125685, MP0 = 34'sd3439431;
-  localparam logic signed [33:0] MU1  = 34'sd778469, MP1 = 34'sd1259589;
-  localparam logic signed [33:0] MU2  = 34'sd404585, MP2 = 34'sd654632;
-  localparam logic signed [33:0] MU3  = -34'sd224231, MP3 = -34'sd362813;
-  localparam logic signed [33:0] MU4  = 34'sd187389, MP4 = 34'sd303202;
-  localparam logic signed [33:0] MU5  = -34'sd88704, MP5 = -34'sd143526;
-  localparam logic signed [33:0] MU6  = -34'sd58372, MP6 = -34'sd94448;
-  localparam logic signed [33:0] MU7  = -34'sd19042, MP7 = -34'sd30811;
-  localparam logic signed [33:0] MU8  = 34'sd6639, MP8 = 34'sd10742;
-  localparam logic signed [33:0] MU9  = -34'sd3191, MP9 = -34'sd5163;
-  localparam logic signed [33:0] MU10  = -34'sd3185, MP10 = -34'sd5153;
-  localparam logic signed [33:0] MU11  = 34'sd1005, MP11 = 34'sd1626;
-  localparam logic signed [33:0] MU12  = 34'sd309, MP12 = 34'sd500;
-  localparam logic signed [33:0] MU13  = 34'sd345, MP13 = 34'sd558;
-  localparam logic signed [33:0] MU14  = 34'sd949, MP14 = 34'sd1536;
-  localparam logic signed [33:0] MU15  = 34'sd59, MP15 = 34'sd95;
-  localparam logic signed [33:0] MU16  = 34'sd26, MP16 = 34'sd42;
-  localparam logic signed [33:0] MU17  = 34'sd3, MP17 = 34'sd5;
-  localparam logic signed [33:0] MU18  = 34'sd1, MP18 = 34'sd2;
-  localparam logic signed [33:0] MU19  = -34'sd1, MP19 = -34'sd2;
-  localparam logic signed [33:0] MU20  = 34'sd1, MP20 = 34'sd2;
-  localparam logic signed [33:0] MU21  = -34'sd1, MP21 = -34'sd2;
+  localparam logic signed [33:0] MU0  = 34'sd0, MP0 = 34'sd0;
+  localparam logic signed [33:0] MU1  = -34'sd1, MP1 = -34'sd2;
+  localparam logic signed [33:0] MU2  = 34'sd3, MP2 = 34'sd5;
+  localparam logic signed [33:0] MU3  = 34'sd1, MP3 = 34'sd2;
+  localparam logic signed [33:0] MU4  = -34'sd725, MP4 = -34'sd1173;
+  localparam logic signed [33:0] MU5  = -34'sd735, MP5 = -34'sd1189;
+  localparam logic signed [33:0] MU6  = 34'sd17, MP6 = 34'sd28;
+  localparam logic signed [33:0] MU7  = -34'sd2011, MP7 = -34'sd3254;
+  localparam logic signed [33:0] MU8  = 34'sd0, MP8 = 34'sd0;
+  localparam logic signed [33:0] MU9  = 34'sd0, MP9 = 34'sd0;
+  localparam logic signed [33:0] MU10  = -34'sd52210, MP10 = -34'sd84478;
+  localparam logic signed [33:0] MU11  = 34'sd203523, MP11 = 34'sd329307;
+  localparam logic signed [33:0] MU12  = -34'sd234203, MP12 = -34'sd378948;
+  localparam logic signed [33:0] MU13  = -34'sd62599, MP13 = -34'sd101287;
+  localparam logic signed [33:0] MU14  = 34'sd59, MP14 = 34'sd95;
+  localparam logic signed [33:0] MU15  = 34'sd345, MP15 = 34'sd558;
+  localparam logic signed [33:0] MU16  = 34'sd0, MP16 = 34'sd0;
+  localparam logic signed [33:0] MU17  = 34'sd0, MP17 = 34'sd0;
+  localparam logic signed [33:0] MU18  = 34'sd2010030, MP18 = 34'sd3252297;
+  localparam logic signed [33:0] MU19  = -34'sd1020464, MP19 = -34'sd1651145;
+  localparam logic signed [33:0] MU20  = -34'sd274376, MP20 = -34'sd443950;
+  localparam logic signed [33:0] MU21  = -34'sd1992707, MP21 = -34'sd3224268;
+  localparam logic signed [33:0] MU22  = -34'sd19042, MP22 = -34'sd30811;
+  localparam logic signed [33:0] MU23  = 34'sd3191, MP23 = 34'sd5163;
+  localparam logic signed [33:0] MU24  = 34'sd0, MP24 = 34'sd0;
+  localparam logic signed [33:0] MU25  = 34'sd0, MP25 = 34'sd0;
+  localparam logic signed [33:0] MU26  = 34'sd21, MP26 = 34'sd34;
+  localparam logic signed [33:0] MU27  = 34'sd7, MP27 = 34'sd11;
+  localparam logic signed [33:0] MU28  = 34'sd0, MP28 = 34'sd0;
 
-  logic signed [33:0] term [0:43];
+  logic signed [33:0] term [0:57];
   always_comb begin
     case (ha[0][0] >>> 1)
       3'sd0:  term[0] = '0;
@@ -720,11 +811,123 @@ module zharmrec #(
       -3'sd2: term[43] = -(MP21 <<< 1);
       default: term[43] = '0;
     endcase
+    case (ha[22][0] >>> 1)
+      3'sd0:  term[44] = '0;
+      3'sd1:  term[44] =  MU22;
+      -3'sd1: term[44] = -MU22;
+      3'sd2:  term[44] =  (MU22 <<< 1);
+      -3'sd2: term[44] = -(MU22 <<< 1);
+      default: term[44] = '0;
+    endcase
+    case (hb[22][0] >>> 1)
+      3'sd0:  term[45] = '0;
+      3'sd1:  term[45] =  MP22;
+      -3'sd1: term[45] = -MP22;
+      3'sd2:  term[45] =  (MP22 <<< 1);
+      -3'sd2: term[45] = -(MP22 <<< 1);
+      default: term[45] = '0;
+    endcase
+    case (ha[23][0] >>> 1)
+      3'sd0:  term[46] = '0;
+      3'sd1:  term[46] =  MU23;
+      -3'sd1: term[46] = -MU23;
+      3'sd2:  term[46] =  (MU23 <<< 1);
+      -3'sd2: term[46] = -(MU23 <<< 1);
+      default: term[46] = '0;
+    endcase
+    case (hb[23][0] >>> 1)
+      3'sd0:  term[47] = '0;
+      3'sd1:  term[47] =  MP23;
+      -3'sd1: term[47] = -MP23;
+      3'sd2:  term[47] =  (MP23 <<< 1);
+      -3'sd2: term[47] = -(MP23 <<< 1);
+      default: term[47] = '0;
+    endcase
+    case (ha[24][0] >>> 1)
+      3'sd0:  term[48] = '0;
+      3'sd1:  term[48] =  MU24;
+      -3'sd1: term[48] = -MU24;
+      3'sd2:  term[48] =  (MU24 <<< 1);
+      -3'sd2: term[48] = -(MU24 <<< 1);
+      default: term[48] = '0;
+    endcase
+    case (hb[24][0] >>> 1)
+      3'sd0:  term[49] = '0;
+      3'sd1:  term[49] =  MP24;
+      -3'sd1: term[49] = -MP24;
+      3'sd2:  term[49] =  (MP24 <<< 1);
+      -3'sd2: term[49] = -(MP24 <<< 1);
+      default: term[49] = '0;
+    endcase
+    case (ha[25][0] >>> 1)
+      3'sd0:  term[50] = '0;
+      3'sd1:  term[50] =  MU25;
+      -3'sd1: term[50] = -MU25;
+      3'sd2:  term[50] =  (MU25 <<< 1);
+      -3'sd2: term[50] = -(MU25 <<< 1);
+      default: term[50] = '0;
+    endcase
+    case (hb[25][0] >>> 1)
+      3'sd0:  term[51] = '0;
+      3'sd1:  term[51] =  MP25;
+      -3'sd1: term[51] = -MP25;
+      3'sd2:  term[51] =  (MP25 <<< 1);
+      -3'sd2: term[51] = -(MP25 <<< 1);
+      default: term[51] = '0;
+    endcase
+    case (ha[26][0] >>> 1)
+      3'sd0:  term[52] = '0;
+      3'sd1:  term[52] =  MU26;
+      -3'sd1: term[52] = -MU26;
+      3'sd2:  term[52] =  (MU26 <<< 1);
+      -3'sd2: term[52] = -(MU26 <<< 1);
+      default: term[52] = '0;
+    endcase
+    case (hb[26][0] >>> 1)
+      3'sd0:  term[53] = '0;
+      3'sd1:  term[53] =  MP26;
+      -3'sd1: term[53] = -MP26;
+      3'sd2:  term[53] =  (MP26 <<< 1);
+      -3'sd2: term[53] = -(MP26 <<< 1);
+      default: term[53] = '0;
+    endcase
+    case (ha[27][0] >>> 1)
+      3'sd0:  term[54] = '0;
+      3'sd1:  term[54] =  MU27;
+      -3'sd1: term[54] = -MU27;
+      3'sd2:  term[54] =  (MU27 <<< 1);
+      -3'sd2: term[54] = -(MU27 <<< 1);
+      default: term[54] = '0;
+    endcase
+    case (hb[27][0] >>> 1)
+      3'sd0:  term[55] = '0;
+      3'sd1:  term[55] =  MP27;
+      -3'sd1: term[55] = -MP27;
+      3'sd2:  term[55] =  (MP27 <<< 1);
+      -3'sd2: term[55] = -(MP27 <<< 1);
+      default: term[55] = '0;
+    endcase
+    case (ha[28][0] >>> 1)
+      3'sd0:  term[56] = '0;
+      3'sd1:  term[56] =  MU28;
+      -3'sd1: term[56] = -MU28;
+      3'sd2:  term[56] =  (MU28 <<< 1);
+      -3'sd2: term[56] = -(MU28 <<< 1);
+      default: term[56] = '0;
+    endcase
+    case (hb[28][0] >>> 1)
+      3'sd0:  term[57] = '0;
+      3'sd1:  term[57] =  MP28;
+      -3'sd1: term[57] = -MP28;
+      3'sd2:  term[57] =  (MP28 <<< 1);
+      -3'sd2: term[57] = -(MP28 <<< 1);
+      default: term[57] = '0;
+    endcase
   end
 
   always_comb begin
     val = MU_DC;
-    for (int t = 0; t < 44; t++) val = val + term[t];
+    for (int t = 0; t < 58; t++) val = val + term[t];
   end
 
 endmodule

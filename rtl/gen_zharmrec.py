@@ -196,7 +196,68 @@ def lane_matrix(lanes, nph=30):
                      + [np.array([fnum(L['tr'][j]) for j in range(nph)]) for L in lanes])
 
 
-def weights(lanes, kk, hh, lam0, power, nph=30, quant=None, tol=1e-8):
+def canonical_basis(lanes, nph=30):
+    """THE FIXED, BODY-INDEPENDENT LANE SET, chosen ONCE by pivoted QR.
+
+    ⛔⛔⛔ WHY THIS EXISTS. The greedy per-body selection is NOT TICK-COVARIANT. The lane
+      basis IS closed under the tick (shifted lanes lie in the span, worst 3.908e-14), so
+      a one-phase shift of the clock origin MUST leave the weight magnitudes unchanged --
+      yet greedy gave 2.654e-02 and picked DIFFERENT lane sets for the same function.
+      GREEDY WAS MANUFACTURING AN EPOCH DEPENDENCE THAT IS NOT IN THE PHYSICS (M101).
+
+    On this fixed basis, MEASURED:
+      w depends ONLY on lam0 - omega   : 0.000e+00 .. 4.857e-17  (five (omega,lam0) pairs)
+      w(lam0 + Delta) == T^T w(lam0)   : 1.004e-15               (three origins)
+        control, predicting with T^2   : 2.278e-02  FIRES
+    ⇒ omega and lam0 are ONE literal, and integer phase offsets are FREE.
+
+    ⚑⚑ AND T IS A HOST-SIDE TRANSPORT, NOT A DATAPATH ELEMENT. The weights are
+      ELABORATION LITERALS; T only says the host can obtain one origin's weights from
+      another's by a matrix power instead of refitting. It appears in silicon ONLY if the
+      build must retarget its epoch ON-CHIP -- which is M57's open architectural question,
+      HIS CALL, not mine to assume.
+
+    ⛔ PRICE: this is the FULL 30-dim span, so it fits ANYTHING (white noise to 8.6e-15)
+      and its own residual is content-free. What it buys is ONE NETLIST for every body and
+      every epoch, with only the 30 literals changing. The greedy alternative is 11/18/23
+      lanes but a DIFFERENT NETLIST PER BODY.
+    """
+    import numpy as np
+    D = lane_matrix(lanes, nph)
+    try:
+        import scipy.linalg as sla
+        _, _, piv = sla.qr(D.T, pivoting=True)
+        return sorted(int(x) for x in piv[:nph]), D
+    except ImportError:
+        # deterministic fallback: maximise the smallest singular value, greedily.
+        sel = []
+        for _ in range(nph):
+            best, bi = -1.0, None
+            for i in range(D.shape[0]):
+                if i in sel:
+                    continue
+                t = sorted(sel + [i])
+                sv = np.linalg.svd(D[t], compute_uv=False)[-1]
+                if sv > best:
+                    best, bi = sv, i
+            if bi is None:
+                break
+            sel.append(bi)
+        return sorted(sel), D
+
+
+def tick_operator(lanes, sel, nph=30):
+    """T on lane coefficients: roll(B,-1) = T B. A one-phase origin shift IS the tick."""
+    import numpy as np
+    B = lane_matrix(lanes, nph)[sel]
+    T, _, _, _ = np.linalg.lstsq(B.T, np.roll(B, -1, axis=1).T, rcond=None)
+    T = T.T
+    res = float(np.abs(np.roll(B, -1, axis=1) - T @ B).max())
+    assert res < 1e-9, f"the basis is NOT tick-closed: {res:.3e}"
+    return T, res
+
+
+def weights(lanes, kk, hh, lam0, power, nph=30, quant=None, tol=1e-8, fixed=False):
     """SPARSE selection of lanes for rho**power, then the literals.
 
     ⛔⛔ A COMPLETE BASIS IS NOT A MODEL. With cross-dots the candidate set reaches rank
@@ -218,6 +279,13 @@ def weights(lanes, kk, hh, lam0, power, nph=30, quant=None, tol=1e-8):
     D = lane_matrix(lanes, nph)
     rho = np.array([plane_rho(kk, hh, lam0 + 2*math.pi*j/nph) for j in range(nph)])
     tru = rho ** float(power)
+    if fixed:
+        sel, _ = canonical_basis(lanes, nph)
+        mu, _, _, _ = np.linalg.lstsq(D[sel].T, tru, rcond=None)
+        if quant is not None:
+            mu = np.round(mu * (1 << quant)) / (1 << quant)
+        full = np.zeros(D.shape[0]); full[sel] = mu
+        return full, abs(D.T @ full - tru).max() / abs(tru).mean(), sel, D
     sel, r, mu = [], tru.copy(), None
     nrm = np.linalg.norm(D, axis=1) + 1e-300
     for _ in range(D.shape[0]):
@@ -627,6 +695,8 @@ def main():
                     help="rho**power. PREFER POSITIVE: +1 is 5 lanes at every e.")
     ap.add_argument("-W", type=int, default=24)
     ap.add_argument("--tol", type=float, default=1e-8)
+    ap.add_argument("--fixed-basis", action="store_true",
+                    help="use the canonical tick-covariant 30-lane basis (M101)")
     ap.add_argument("--recip-steps", type=int, default=0,
                     help="also emit zrecip.sv with this many Newton steps")
     ap.add_argument("--out", default=None)
@@ -641,7 +711,8 @@ def main():
     lanes = lane_table(C, SEED, strides())
     kk = a.ecc*math.cos(a.omega)
     hh = a.ecc*math.sin(a.omega)
-    mu, rel, sel, _ = weights(lanes, kk, hh, a.lam0, a.power, quant=a.W, tol=a.tol)
+    mu, rel, sel, _ = weights(lanes, kk, hh, a.lam0, a.power, quant=a.W, tol=a.tol,
+                              fixed=a.fixed_basis)
     act, LA, WO, _, _ = emit(out, lanes, sel, mu,
                              dict(ecc=a.ecc, omega=a.omega, lam0=a.lam0, power=a.power,
                                   rel=rel, tol=a.tol), W=a.W)

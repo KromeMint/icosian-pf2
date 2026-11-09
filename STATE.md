@@ -165,11 +165,35 @@ only runtime scalar.** Exponents in δ **1.00 / 2.00 / 3.00** vs expected 1/2/3;
 (order-3 FD only 2nd-order accurate). M98's plateau signature again. **Confirmed to order 2;
 order 3 NOT MEASURED.**
 
-⇒ **NEXT: (a) the 30-lane FIXED basis is NOT BUILT — `zharmrec.sv` still emits a greedy
-per-body selection that M101 shows is not tick-covariant, so RTL and host disagree.
-(b) `T`'s cost is NOT MEASURED, and M100 is the warning: I priced Newton by registers and
-was wrong 3.3×. (c) The derivative weight sets are host FINITE DIFFERENCES — a finite
-difference is not a derivation, and the M=3 plateau is what that costs.**
+### ⚑⚑⚑ M102 — THE FIXED BASIS IS THE BUILD, AND λ₀-INDEPENDENCE COSTS 3.4%
+
+| build | CLB LUT | FF | CARRY8 |
+|---|---|---|---|
+| GREEDY Mercury, 23 lanes (M100) | 2,465 | 593 | 62 |
+| **FIXED Mercury, 30 lanes** | **2,549** | 677 | **63** |
+| FIXED Mars / EMB / Venus | 2,257 / 1,954 / 1,795 | 677 | 47 / 28 / 23 |
+
+⇒ **+3.4% LUT and ONE carry chain buys the epoch out of the build entirely.**
+⚑⚑ **ONE NETLIST SOURCE, ALL BODIES**: lanes/recurrences/registers identical (**FF constant
+677**); only the ARITHMETIC prunes as weights round to zero. Nonzero literals **10/11/16/22/28**
+(Venus→e=0.5), LUT tracking **1,795→2,549**. TB is **3,480 checks at every e** (was 1,200/
+2,040/2,640). `run_zharmrec.sh` rc=0, 0 mismatches, planted control 96 every run.
+
+⚑ **`T` IS A HOST-SIDE TRANSPORT, NOT SILICON — M101's "measure T's cost" was the wrong
+question.** The weights are elaboration literals; `T` only says the host gets one origin's
+weights from another by a matrix power (`w(λ₀+Δ)=Tᵀw(λ₀)`, 1.004e-15). **It costs 0 LUT
+because it is not instantiated.** It enters silicon only if a build must retarget its epoch
+ON-CHIP — M57's open architectural question, **his call.**
+
+⛔ **The debug-tap worry did NOT apply, and I checked rather than assumed:** 1,806 vs 1,795
+(Venus), and at **Mars the no-debug build was LARGER** (2,251 vs 2,222). Below tool variance
+⇒ **no "debug cost" to quote.** M58's effect is real but not here.
+
+⇒ **NEXT: (a) the sub-tick is NOT IN RTL AT ALL — no derivative lanes, no `δ` input.
+(b) The derivative weight sets are host FINITE DIFFERENCES and M=3 plateaued at p=3.00
+because my stencil is 2nd-order accurate — each derivative of `ρ^p` is the same harmonics
+and should be derived in CLOSED FORM. A finite difference is not a derivation.
+(c) Bench config E still runs `ρ⁻³`/`ρ⁻⁵`, so bench and RTL disagree on the canonical form.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
