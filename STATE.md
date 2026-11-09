@@ -275,10 +275,41 @@ the λ₀-fitted config. **rc=0, 11 of 11 gates.**
    ⚑ **A duplicated construction can be silently harmless until something indexes across
    it — every gate I had was internally consistent with whichever matrix it used.**
 
-⇒ **NEXT: (a) config G still routes through `integrate_abm`, which consumes `ρ⁻³` AND
-`ρ⁻⁵`, but M99 proved only `ρ⁻¹` is required — the RTL emits `ρ⁻¹` while the bench's
-canonical config does not. THAT DISAGREEMENT IS NOW THREE MILESTONES OLD. (b) The bench's
-`PAIRS` list is dead code, left in place deliberately. (c) ABM integrator still host-only.**
+### ⚑⚑⚑ M106 — THE CANONICAL BUILD. BENCH AND RTL FINALLY AGREE.
+
+**Config H = every result since M97 in ONE configuration:** M98's ABM order 8 on the
+carrier (`h` = 1 phase, bootstrap) · M99's reduced RHS (`ρ⁻¹` ONLY, verified 1.522e-15) ·
+M100's dense lanes not Newton (2,465 LUT/62 C8 vs 8,160/640) · M101/M102's fixed
+tick-covariant basis (+3.4% LUT) · M103/M104's closed-form sub-phase fold, order 4, **zero
+hardware** · M105's **one periapsis weight set per body**, carried by `Tⁿ`.
+
+| body-epoch | baseline | **H canonical** | H/E | H/A | H/`a` |
+|---|---|---|---|---|---|
+| Mercury 2020 | 705 km | **5,172 km** | 1.000 | 7.34 | 8.93e-05 |
+| Venus 2020 | 2,148 | **13,487** | 1.000 | 6.28 | 1.25e-04 |
+| EMB 2020 | 1,423 | **12,858** | 1.000 | 9.03 | 8.59e-05 |
+| Mars 2020 | 11,965 | **38,475** | 1.000 | 3.22 | 1.69e-04 |
+| Mercury 2010 | 2,696 | **5,302** | 1.000 | 1.97 | 9.16e-05 |
+| Venus 2010 | 2,146 | **5,338** | 1.000 | 2.49 | 4.93e-05 |
+| EMB 2010 | 4,393 | **15,544** | 1.000 | 3.54 | 1.04e-04 |
+| **Mars 2010** | 15,636 | **11,546** | 1.000 | **0.74 — BEATS the baseline** | 5.07e-05 |
+
+**`H/E = 1.000` everywhere, worst 0.0003. rc=0, 13 of 13 gates.** Beats bare Kepler on all
+8, min gain 4.55×. ⇒ **THE OLDEST OPEN ITEM IN THIS FILE IS CLOSED: the bench's canonical
+config and the RTL compute the same thing.**
+
+**THE NATIVE BUILD, END TO END:** state = 600-cell label + ℤ[φ] limbs, lanes never leaving
+the nine shells (`{0,±2,±4}`, **exact forever**) · advance = the tick, 74 adds, **0
+multipliers**, every coefficient a wire/shift/Fibonacci lane shift · epoch = `Tⁿ` + a
+literal, **no refit** · clock E, no transcendental solve · **2,549 LUT / 677 FF / 63 CARRY8
+/ 0 DSP**, ONE netlist source for every body, 3,480 integer checks 0 mismatches, planted
+control firing 96.
+
+⇒ **NEXT, AND THE LIST HAS NOT SHORTENED MUCH: (a) THE VARIATIONAL FORM IS STILL NOT IN
+RTL — only the inverse power is; the RHS assembly, the `û(û·dr)` product and the ABM state
+are ALL host-side. (b) The ABM integrator needs 8×6 words of past-force state the RTL does
+not carry — the largest unbuilt piece, and not small. (c) INPUT EPHEMERIS ERROR STILL NOT
+MEASURED, unit gain — it could dominate everything above and I have never bounded it.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 

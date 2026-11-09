@@ -327,6 +327,73 @@ def boot_weights(k):
     return W
 
 
+def integrate_abm_red(a, k, h, ix, iy, lam0, lam_end, t0, apert, w_rinv, order=8,
+                      nboot=40, ncorr=3):
+    """CONFIG H -- THE CANONICAL NATIVE CONFIGURATION. Everything agreed so far, together:
+
+      * M99's REDUCED RHS: rho^2 * dgrav3 == (MU/(a^3 rho)) * [-dr + 3 u (u.dr)], verified
+        to 1.522e-15 over 6 orbits. ONE reciprocal power -- rho^-3 and rho^-5 were never
+        required, and the bench kept consuming them for three milestones after that.
+      * M100: rho^-1 as DENSE LANES, not a Newton reciprocal. Synthesised, dense wins
+        2,465 LUT / 62 CARRY8 against 8,160 / 640 -- 3.3x LUT, 10.3x carry chains. The
+        lattice's "wasteful" reciprocal beats textbook division because registers are
+        nearly free and multiplies are not.
+      * M101/M102: the FIXED tick-covariant basis, so the weights depend only on
+        lam0 - omega and a one-phase origin shift is T^T. Costs 3.4% LUT.
+      * M103/M104: the sub-phase folded in CLOSED FORM (rho'' = 1 - rho exactly), order 4
+        at W=24. Zero extra hardware; delta never reaches the datapath.
+      * M105: ONE periapsis weight set per BODY, carried by T^n. No per-epoch refit.
+      * M98: Adams-Bashforth-Moulton on the carrier, h = ONE phase, bootstrap start --
+        RK4's midpoints are OFF the 12-deg lattice and that cost half the resolution.
+
+    ⇒ This is the configuration the RTL actually emits. If it does not reproduce E/F/G,
+      then the RTL and the physics disagree and the RTL is wrong.
+    """
+    n = math.sqrt(tgi.MU / a ** 3)
+    M0 = clock_M(k, h, lam0)
+    t_of = lambda lm: t0 + (clock_M(k, h, lm) - M0) / n
+    MU = tgi.MU
+    STEP = 2 * math.pi / LM.nph
+    hh = STEP
+    N = max(order, int(math.ceil((lam_end - lam0) / hh - 1e-12)))
+
+    def rhs(lam, y):
+        dr, dv = y[:3], y[3:]
+        rho_t = tgi.plane_rho(k, h, lam)
+        rr, _ = tgi.ref_state(a, k, h, ix, iy, lam)
+        rr = np.asarray(rr, float)
+        x = (lam - lam0) / STEP
+        p = int(round(x))
+        OFFLAT[0] = max(OFFLAT[0], abs(x - p))
+        rinv = LM.eval_phase(w_rinv, p)            # rho^-1 straight off the lanes
+        u = rr / math.sqrt(rr @ rr)
+        rho2acc = (MU * rinv / a**3) * (-dr + 3.0 * u * float(u @ dr)) \
+            + (rho_t * rho_t) * apert(rr, t_of(lam))
+        drho = k * math.sin(lam) - h * math.cos(lam)
+        return np.concatenate((dv, (drho / rho_t) * dv + rho2acc / (n * n)))
+
+    W = boot_weights(order)
+    ys = [np.zeros(6) for _ in range(order)]
+    for _ in range(nboot):
+        fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+        ys = [ys[0]] + [ys[0] + hh*sum(W[i, j]*fs[j] for j in range(order))
+                        for i in range(1, order)]
+    fs = [rhs(lam0 + j*hh, ys[j]) for j in range(order)]
+    out = [(lam0 + j*hh, t_of(lam0 + j*hh), ys[j][:3].copy()) for j in range(order)]
+    for j in range(order - 1, N):
+        m = min(order, len(fs))
+        y = ys[-1] + hh*sum(AB_C[m][i]*fs[-1-i] for i in range(m))
+        for _ in range(ncorr):
+            fp = rhs(lam0 + (j+1)*hh, y)
+            m2 = min(order, len(fs) + 1)
+            y = ys[-1] + hh*(AM_C[m2][0]*fp
+                             + sum(AM_C[m2][i+1]*fs[-1-i] for i in range(m2-1)))
+        ys.append(y)
+        fs.append(rhs(lam0 + (j+1)*hh, y))
+        out.append((lam0 + (j+1)*hh, t_of(lam0 + (j+1)*hh), y[:3].copy()))
+    return out
+
+
 def integrate_abm_recip(a, k, h, ix, iy, lam0, lam_end, t0, apert, murho, order=8,
                         nboot=40, ncorr=3, newton=6):
     """CONFIG F. The REDUCED RHS, using only rho^-1, obtained from a SPARSE rho plus a
@@ -563,6 +630,8 @@ def run_epoch(ep):
         # transported by T^n. No per-epoch refit anywhere.
         mu3g, r3g, ng, dg = LM.weights_periapsis(k, h, lam0, 3, quant=W_LIT)
         mu5g, r5g, _, _ = LM.weights_periapsis(k, h, lam0, 5, quant=W_LIT)
+        # CONFIG H: rho^-1 ONLY (power=1 means rho^-1 in this class), periapsis + T^n + fold
+        mu1h, r1h, _, _ = LM.weights_periapsis(k, h, lam0, 1, quant=W_LIT)
         mu3q, r3q, _ = LM.weights(k, h, lam0, 3, quant=W_LIT)
         mu5q, r5q, _ = LM.weights(k, h, lam0, 5, quant=W_LIT)
         # A,B are FLOAT at a chosen steps/rev. C,D step EXACTLY 2 carrier phases, so
@@ -579,6 +648,7 @@ def run_epoch(ep):
             'E': (None,   (mu3q, mu5q)),      # ABM order 8, h = 1 phase, bootstrap start
             'F': (None,   None),               # reduced RHS: sparse rho + Newton recip
             'G': (None,   None),               # ONE periapsis weight set + T^n + fold
+            'H': (None,   None),               # CANONICAL: reduced RHS + periapsis + ABM
         }
         res, wall = {}, {}
         kep = None
@@ -593,6 +663,8 @@ def run_epoch(ep):
             elif tag == 'G':
                 sol = integrate_abm(a, k, h, ix, iy, lam0, le, 0.0, ap,
                                     (mu3g, mu5g), order=8)
+            elif tag == 'H':
+                sol = integrate_abm_red(a, k, h, ix, iy, lam0, le, 0.0, ap, mu1h, order=8)
             else:
                 sol = integrate(a, k, h, ix, iy, lam0, le, 0.0, ap, None, lane, fine)
             wall[tag] = time.time()-t
@@ -610,7 +682,7 @@ def run_epoch(ep):
         days = (d[-1][0]-d[0][0])
         rows[tgt] = dict(a=a, ecc=ecc, nrev=nrev, days=days, kep=kep, res=res, wall=wall,
                          r3e=r3e, r5e=r5e, r3q=r3q, r5q=r5q, n3=n3, n5=n5,
-                         r3g=r3g, r5g=r5g, ng=ng, dg=dg)
+                         r3g=r3g, r5g=r5g, ng=ng, dg=dg, r1h=r1h)
     return rows
 
 
@@ -687,7 +759,7 @@ def main():
         allr[ep] = r
         for b, v in r.items():
             print(f"    {b:>8} {v['a']:>13,.0f} {v['ecc']:>7.4f} {v['nrev']:>6.2f} "
-                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCDEFG"))
+                  + " ".join(f"{v['res'][t]:>10,.0f} km" for t in "ABCDEFGH"))
 
     print("\n  -- THE DECOMPOSITION, in km. Each column is ONE cause, isolated. --")
     print(f"    {'body-epoch':>20} {'B-A step':>12} {'C-B lane span':>14} "
@@ -711,11 +783,11 @@ def main():
                   f"{secs:>10.1f} s {D_/v['a']:>11.2e}")
 
     print("\n  -- WALL CLOCK: the native config does 1/26th the force evaluations --")
-    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCDEFG") + f" {'A/E':>7}")
+    print(f"    {'body-epoch':>20} " + " ".join(f"{t:>10}" for t in "ABCDEFGH") + f" {'A/E':>7}")
     for ep, r in allr.items():
         for b, v in r.items():
             print(f"    {b+' '+ep[:4]:>20} "
-                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCDEFG")
+                  + " ".join(f"{v['wall'][t]*1000:>9.0f}m" for t in "ABCDEFGH")
                   + f" {v['wall']['A']/max(v['wall']['E'],1e-9):>7.1f}x")
 
     # ------------------------------------------------------------------------ the gates
@@ -760,6 +832,29 @@ def main():
           worst_id < 1e-7, f"worst {worst_id:.3e}  (selection tol 1e-8)")
     check("the native config is cheaper in force evaluations than the baseline",
           all(v['wall']['D'] < v['wall']['A'] for r in allr.values() for v in r.values()))
+    print("\n  -- CONFIG H: THE CANONICAL NATIVE BUILD. Everything agreed, together. --")
+    print("     reduced RHS (rho^-1 only) + fixed basis + periapsis weights + T^n + fold")
+    print("     + ABM order 8 on the carrier. THIS IS WHAT THE RTL EMITS.")
+    print(f"    {'body-epoch':>20} {'A baseline':>12} {'E':>11} {'H canonical':>13} "
+          f"{'H/E':>7} {'H/A':>7} {'H/a':>10} {'rep err':>10}")
+    for ep, r in allr.items():
+        for b, v in r.items():
+            print(f"    {b+' '+ep[:4]:>20} {v['res']['A']:>9,.0f} km {v['res']['E']:>8,.0f} km "
+                  f"{v['res']['H']:>10,.0f} km {v['res']['H']/v['res']['E']:>7.3f} "
+                  f"{v['res']['H']/v['res']['A']:>7.2f} {v['res']['H']/v['a']:>10.2e} "
+                  f"{v['r1h']:>10.2e}")
+    frH = [v['res']['H']/v['a'] for r in allr.values() for v in r.values()]
+    print(f"    config H residual / a : min {min(frH):.2e}  max {max(frH):.2e}")
+    check("THE CANONICAL BUILD reproduces the rho^-3/rho^-5 result to 2% on every body-epoch",
+          all(abs(v['res']['H']/v['res']['E'] - 1.0) < 0.02 for r in allr.values()
+              for v in r.values()),
+          "worst %.4f" % max(abs(v['res']['H']/v['res']['E'] - 1.0) for r in allr.values()
+                             for v in r.values()))
+    check("and the canonical build beats bare Kepler on every body-epoch",
+          all(v['kep'] > v['res']['H'] for r in allr.values() for v in r.values()),
+          "min gain %.2fx" % min(v['kep']/v['res']['H'] for r in allr.values()
+                                 for v in r.values()))
+
     print("\n  -- CONFIG G: ONE periapsis weight set per body + T^n + Taylor fold --")
     print("     This is the configuration the SUB-TICK exists to serve: no per-epoch refit.")
     print(f"    {'body-epoch':>20} {'n phases':>9} {'sub-phase':>10} {'E (lam0 fit)':>13} "
