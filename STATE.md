@@ -332,10 +332,46 @@ MEASURED · cross-track NOT MEASURED · DE441's error vs REALITY still NOT MEASU
 self-consistency test can reach it.** ⚑ The file's printed precision IS measured and is
 negligible: 16 significant digits ⇒ ~1e-7 km = 0.1 mm.
 
-⇒ **NEXT: (a) THE VARIATIONAL FORM IS STILL NOT IN RTL — only the inverse power is; RHS
-assembly, the `û(û·dr)` product and the ABM state are ALL host-side. (b) The ABM integrator
-needs 8×6 words of past-force state the RTL does not carry — the largest unbuilt piece.
-(c) The corrected-arc gain and Venus's gain are NOT MEASURED.**
+### ⚑⚑⚑ M108 — THE RHS IS IN RTL, AND IT IS WHERE THE BILL LANDS
+
+`zrhs.sv` builds M99's reduced form `rho2acc_i = KMU·rinv·(−dr_i + 3u_i(u·dr))`.
+**Sim ZRHS_PASS: 192 checks, 0 mismatches, planted control differs 192/192.**
+
+| | CLB LUT | CARRY8 | DSP |
+|---|---|---|---|
+| **`-max_dsp 0`** | **7,726** | **633** | 0 |
+| **DSPs allowed** | **238** | **18** | **12** |
+
+**32× fewer LUT with DSPs**, and 7,726 is **3.0× the whole harmonic source** (2,549).
+⇒ **THE SPLIT IS NOW MEASURED: the lattice part is adds and shifts (74 adds, 0 multipliers,
+63 C8); the RHS contraction is NOT.** Nine runtime×runtime products from two vector
+contractions — **no lattice trick removes a dot product between two runtime vectors.**
+⚑ First block in the stack that genuinely wants DSPs, and the order's point lands here:
+*0 DSP is not a nativity test.* **It did not stay in adds and shifts, and that is the
+physics, not my arithmetic.** ⛔ I refused the shortcut: `u_i` as 90 per-phase literals is
+a PHASE→VALUE TABLE. `u` stays a lane sum.
+
+⛔⛔⛔ **THE FAULT CLASS THAT COST THE BUILD — A QN VALUE REACHING 1 NEEDS MORE THAN N
+SIGNED BITS** (max is `2^(N−1)−1`, so `1.0` = `2^N` wraps NEGATIVE). **Three times in one
+module:** `u_i` ±1 → `−245220` became **`+16924`** · `KMU` = `1<<(W−1)` → **most-negative**
+· `rinv` ∈[0.83,1.26] → `13,490,247` became **`−3,286,969`**. And **W+1 was still short**
+for `rinv` (1.3 in Q24 = 21,810,380 > 2²⁴) — needs **W+2**. ⚑ **My own fit assert caught
+that on its FIRST run and the generator refused to emit.**
+
+⛔ **FOUR WRONG DIAGNOSES BEFORE PROBING:** the `automatic` initialiser (fixed —
+**byte-identical output**, which ruled it out) · the sign-extension replication idiom
+(removed wholesale — still byte-identical) · `KMU` overflow (**true and fixed**, still not
+the cause) · then the probe pinned it in ONE run. ⚑⚑ **THE TELL WAS A CONSTANT RATIO:
+`acc` wrong by exactly −4.104 on all three components, and a constant ratio means a SHARED
+SCALAR, not structure.** `rinv` is the only scalar shared by all three; I had that number
+for two rounds. ⛔ My own order says *probe before a negative leaves my mouth* — **the rule
+is probe FIRST, not probe when stuck.**
+
+⇒ **NEXT: (a) `u` is an INPUT to zrhs, not produced by it — generating `û` from the lanes
+is unbuilt, so "the `û(û·dr)` product" is HALF done. (b) The ABM register file (8 force
+vectors × 6 components) is the remaining unbuilt piece, cost NOT MEASURED. (c) `zrhs` is
+combinational and unpipelined — NO fmax quoted, and at 633 carry chains the path is long.
+(d) DSP-vs-LUT is HIS call: 7,726/0 DSP vs 238/12 DSP.**
 
 ### `zharmrec` — `cm[0:9]` IS CLOSED. The harmonics are a ℤ[φ] recurrence.
 
