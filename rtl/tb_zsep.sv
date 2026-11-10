@@ -28,7 +28,7 @@ module tb_zsep;
   wire  signed [W-1:0]  d2a, d2b, sq_a, sq_b, cr_a, cr_b;
   wire  signed [7:0]    esep;
   wire  [3:0]           shell;
-  wire                  ovf;
+  wire                  ovf, folded;
 
   // ⛔ THE PLANTED CONTROL RUNS ON THE SAME STIMULUS. zsep_bad is zsep with the geometry
   //   factor taken from a 9-entry table INDEXED BY `shell`, filled in the order I wrote in
@@ -43,12 +43,16 @@ module tb_zsep;
       .r1a(r1a), .r1b(r1b), .r2a(r2a), .r2b(r2b), .e1(e1), .e2(e2),
       .d2a(bd2a), .d2b(bd2b), .esep(besep), .shell(bshell),
       .sq_a(bsq_a), .sq_b(bsq_b), .cr_a(bcr_a), .cr_b(bcr_b), .ovf(bovf));
+  // ⛔ zsep_bad has NO `folded` port and that is correct: it is the planted control for
+  //   the INDEXED-TABLE bug, not for the fold. Keeping it frozen at the defect it was
+  //   built to demonstrate is the point -- a control that drifts with the DUT stops
+  //   being a control.
 
   zsep #(.WL(WL), .W(W)) dut (
       .n1a(n1a), .n1b(n1b), .n2a(n2a), .n2b(n2b),
       .r1a(r1a), .r1b(r1b), .r2a(r2a), .r2b(r2b), .e1(e1), .e2(e2),
       .d2a(d2a), .d2b(d2b), .esep(esep), .shell(shell),
-      .sq_a(sq_a), .sq_b(sq_b), .cr_a(cr_a), .cr_b(cr_b), .ovf(ovf));
+      .sq_a(sq_a), .sq_b(sq_b), .cr_a(cr_a), .cr_b(cr_b), .folded(folded), .ovf(ovf));
 
   // the identity node (+1): limb 0 = (2,0) over 2
   task automatic set_ident(output logic signed [WL-1:0] a [0:3], b [0:3]);
@@ -65,6 +69,7 @@ module tb_zsep;
   int fails = 0;
   int ctl_caught = 0;   // how many gates the planted control FAILS
   int ovf_first, ovf_norm, align_first;
+  int fold_lo_bad, fold_hi_bad;
   // ⛔ the Z[phi] product in the TB's own arithmetic, written out -- NOT read from the DUT.
   //   (x + y phi)(u + v phi) = (xu + yv) + (xv + yu + yv) phi
   function automatic void zmul(input longint x, y, u, v, output longint oa, ob);
@@ -209,26 +214,53 @@ module tb_zsep;
     //   the finer one DOWN would throw away the bits golden_norm just exposed." But
     //   shifting UP GROWS THE LIMBS. So upward alignment has its own overflow, and if I do
     //   not measure it I have simply moved the problem and written a comment about it.
+    // ⛔⛔⛔ THE FOLD, NOT A BOUND. CO: "it doesn't bound it folds."
+    //   M119 found upward alignment overflows at a mismatch of 12 and I called the spread
+    //   "the binding constraint". It is not a constraint -- past W/2 the far body is not
+    //   in the answer (measured: the dropped-term error falls as 2^(-2m), reaching
+    //   5.96e-08 at m=12, BELOW the amplitudes' own 1.2e-07 floor).
+    //   So the gates are: folded must be EXACTLY 0 below W/2 and EXACTLY 1 at or above,
+    //   ovf must NEVER fire from alignment any more, and the folded VALUE must be the
+    //   near body's square in closed form.
     e1 = 8'sd0; e2 = 8'sd0;
     r1a = 24'sd1; r1b = 24'sd0; r2a = 24'sd1; r2b = 24'sd0;
     align_first = -1;
+    fold_lo_bad  = 0;
+    fold_hi_bad  = 0;
     for (int k = 0; k < W; k++) begin
-      e1 = 8'sd0; e2 = 8'(k);                // mismatch of k => r1 shifts UP by k
+      e1 = 8'sd0; e2 = 8'(k);
       #1;
       if (ovf && align_first < 0) align_first = k;
+      if (k <  (W/2) && folded) fold_lo_bad++;    // folded too early
+      if (k >= (W/2) && !folded) fold_hi_bad++;   // failed to fold
     end
-    $display("ZSEP_ALGN  exponent MISMATCH of k with unit limbs: ovf first fires at k = %0d",
+    $display("ZSEP_FOLD  threshold W/2 = %0d: folded-too-early=%0d  failed-to-fold=%0d",
+             W/2, fold_lo_bad, fold_hi_bad);
+    if (fold_lo_bad != 0 || fold_hi_bad != 0) begin
+      $display("  [FAIL] the fold boundary is not exactly at W/2");
+      fails++;
+    end else
+      $display("  [PASS] folds at EXACTLY W/2, not one step early or late");
+    $display("ZSEP_FOVF  ovf from alignment now first fires at k = %0d (-1 = never)",
              align_first);
-    if (align_first < 0)
-      $display("  [NOTE] no overflow from alignment at unit limbs -- but see the comment:");
-    else
-      $display("  [NOTE] upward alignment overflows at a mismatch of %0d with UNIT limbs.",
+    if (align_first >= 0) begin
+      $display("  [FAIL] alignment still overflows at k=%0d -- the fold did not remove it",
                align_first);
-    $display("         ⛔ THIS IS A REAL LIMIT OF THE DESIGN, NOT A BUG IN THIS TEST:");
-    $display("         upward alignment trades precision loss for overflow. Neither is");
-    $display("         free. It is NOT a failure here because zsep REPORTS it via ovf");
-    $display("         rather than silently wrapping -- but the caller must bound the");
-    $display("         exponent spread, and nothing in the stack does that yet.");
+      fails++;
+    end else
+      $display("  [PASS] alignment NEVER overflows now: the fold removed it, not a bound");
+
+    // the folded VALUE must be the NEAR body's square, in closed form
+    e1 = 8'sd0; e2 = 8'sd20; r1a = 24'sd7; r1b = 24'sd3; r2a = 24'sd5; r2b = 24'sd2;
+    #1;
+    zmul(7, 3, 7, 3, xa, xb);
+    if (d2a !== W'(xa) || d2b !== W'(xb)) begin
+      $display("  [FAIL] FOLDED VALUE  rtl=(%0d,%0d) closed form rho_near^2=(%0d,%0d)",
+               d2a, d2b, xa, xb);
+      fails++;
+    end else
+      $display("  [PASS] FOLDED VALUE  |d|^2 == rho_near^2 = (%0d,%0d), esep=%0d, folded=%0b",
+               d2a, d2b, esep, folded);
 
     $display("ZSEP_%s  (%0d failures)", (fails == 0) ? "PASS" : "FAIL", fails);
     $finish;

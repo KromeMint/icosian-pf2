@@ -77,6 +77,31 @@ module zsep #(
     //   hazard), and "which term dominates" is the first question anyone asks here.
     output var logic signed [W-1:0]  sq_a, sq_b,    // (rho1 - rho2)^2
     output var logic signed [W-1:0]  cr_a, cr_b,    // rho1 * rho2
+    // ⚑⚑⚑ THE FOLD. CO: "it doesn't bound it folds."
+    //   M119 measured that upward alignment overflows at an exponent mismatch of 12 and I
+    //   called the spread "the binding constraint on the whole arithmetic". WRONG.
+    //   MEASURED, exact integers, |d|^2 full vs with the FAR body DROPPED ENTIRELY:
+    //     spread  4 -> 3.891e-03      spread 16 -> 2.328e-10
+    //     spread  8 -> 1.526e-05      spread 24 -> 3.553e-15
+    //     spread 12 -> 5.960e-08      spread 30 -> 0.000e+00 exactly
+    //   The difference falls as 2^(-2m). zsep OVERFLOWS at mismatch 12, and at mismatch 12
+    //   the far body contributes 5.96e-08 of the answer. THE TWO COINCIDE: the term I was
+    //   overflowing in order to represent is the term that has already left the result.
+    //   And 5.96e-08 is BELOW the amplitudes' own floor (s 1.2e-07..3.4e-07 M115;
+    //   a 3.1e-08..1.5e-07 M119), so the fold is not an approximation I chose.
+    // ⇒ THE THRESHOLD IS NOT A FREE PARAMETER. It is where the two MEASURED limits meet:
+    //   overflow begins at W/2 and the dropped term passes under the floor at W/2.
+    // ⚑ The MATH collapses to |d|^2 -> rho_near^2: one product instead of two.
+    // ⛔ BUT NOT THE NETLIST. Both golden_mul instances are still instantiated; the far
+    //   body is fed ZERO, so u_cr multiplies by zero rather than being removed. The
+    //   fold buys CORRECTNESS and removes the overflow -- it does NOT buy area, and I
+    //   am saying so rather than letting "one multiply instead of two" imply a LUT
+    //   saving I have not measured.
+    // ⛔ AND IT USES THE EXPONENT AS A MAGNITUDE PROXY. That is only valid if the limb
+    //   pairs are normalised to a comparable range -- golden_norm's job. If a caller
+    //   hands in a fine exponent with tiny limbs, the fold keeps the WRONG body. The
+    //   dependency is real and it is not enforced here.
+    output var logic                 folded,        // which path produced the answer
     output var logic                 ovf
 );
 
@@ -104,12 +129,31 @@ module zsep #(
   // the coarser amplitude UP, so no bits are discarded.
   // ⛔ shifting the FINER one DOWN would throw away exactly the bits golden_norm just
   //   worked to expose. Align upward or not at all.
-  logic signed [7:0]   ecommon;
+  // ⛔ THE FOLD THRESHOLD, DERIVED NOT CHOSEN: W/2. Above it the dropped term is under
+  //   the representation's own floor AND the alignment shift would overflow -- the same
+  //   number, which is why it is not a tunable.
+  localparam int FOLD = W / 2;
+
+  logic signed [7:0]   ecommon, espread;
   logic signed [W-1:0] a1, b1, a2, b2;
   always_comb begin
+    espread = (e1 > e2) ? (e1 - e2) : (e2 - e1);
+    folded  = (espread >= 8'(FOLD));
     ecommon = (e1 > e2) ? e1 : e2;
-    a1 = r1a <<< (ecommon - e1);  b1 = r1b <<< (ecommon - e1);
-    a2 = r2a <<< (ecommon - e2);  b2 = r2b <<< (ecommon - e2);
+    // ⚑ WHEN FOLDED, THE FAR BODY IS NOT ALIGNED AT ALL -- it is simply absent. That is
+    //   what removes the overflow: there is no wide shift to overflow.
+    if (folded) begin
+      // keep the NEARER body (the larger value = the finer exponent is NOT the larger
+      // value; compare at a common scale by comparing which has the SMALLER exponent).
+      if (e1 < e2) begin
+        a1 = r1a;        b1 = r1b;        a2 = '0; b2 = '0;
+      end else begin
+        a1 = r2a;        b1 = r2b;        a2 = '0; b2 = '0;
+      end
+    end else begin
+      a1 = r1a <<< (ecommon - e1);  b1 = r1b <<< (ecommon - e1);
+      a2 = r2a <<< (ecommon - e2);  b2 = r2b <<< (ecommon - e2);
+    end
   end
 
   logic signed [W-1:0] da, db;
@@ -162,7 +206,8 @@ module zsep #(
   always_comb begin
     d2a  = sq_a + ta;
     d2b  = sq_b + tb;
-    esep = 8'(2 * ecommon);
+    // ⚑ when folded the kept body sits at ITS OWN exponent, not the common one
+    esep = folded ? 8'(2 * ((e1 < e2) ? e1 : e2)) : 8'(2 * ecommon);
     ovf  = ovf_sq | ovf_cr | geo_odd;
   end
 
