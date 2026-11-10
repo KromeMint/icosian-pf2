@@ -1,0 +1,63 @@
+========================================================================================================
+HOST NATIVE FORM vs JPL HORIZONS (DE441) -- real states, ONE state in, rest withheld
+========================================================================================================
+  GM_sun = 1.32712440041e+11 km^3/s^2 (DE441's own)
+  ⛔ HOST measurement. NOT the RTL. The RTL link is a separate claim.
+
+--------------------------------------------------------------------------------------------------------
+ELEMENTS RECOVERED FROM ONE STATE (nothing fitted)
+--------------------------------------------------------------------------------------------------------
+          body          a (km)   a err (km)          e        P (d)    P err %
+       MERCURY      57908985.6        -64.4  0.2056503    87.968910    -0.0002
+         VENUS     108207621.1       -378.9  0.0067446   224.696626    -0.0019
+       EMB (3)     149599477.8      +1454.8  0.0167573   365.262229    +0.0016
+          MARS     227931379.7      -7986.3  0.0935005   686.936223    -0.0064
+       JUPITER     778290570.1    -188429.9  0.0487558  4332.272142    -0.0073
+         CERES     414279781.3    +589531.3  0.0768747  1683.258887    +0.0969
+   Earth(399)*     149653795.9     +55772.9  0.0171213   365.461188    +0.0561
+
+--------------------------------------------------------------------------------------------------------
+PROPAGATION RESIDUAL vs WITHHELD HORIZONS STATES
+--------------------------------------------------------------------------------------------------------
+          body    1st epoch          final     final/a    revs   quartile means (km)
+       MERCURY         18.5        32161.1   5.554e-04   16.60       1763.8     6682.4    14074.2    22547.8
+         VENUS         12.7        89786.0   8.298e-04    6.50      10781.9    27581.6    52510.1    74522.7
+       EMB (3)         23.2        61725.7   4.126e-04    4.00      11097.8    22005.0    40524.1    51455.8
+          MARS         30.1       126160.8   5.535e-04    2.13      41779.3    99884.1   157239.8   165917.3
+       JUPITER       1068.8       797360.2   1.025e-03    0.34      26565.5   118725.5   313228.6   624681.6
+         CERES        265.6      4714167.2   1.138e-02    0.87      88358.8   451115.5  2018558.1  4312136.7
+   Earth(399)*      10063.0      2136413.8   1.428e-02    3.99     230247.6   685377.5  1205880.2  1742017.4
+
+========================================================================================================
+⛔⛔⛔ THE BODY-SELECTION CONTROL -- WRONG BODY, RIGHT FRAME
+========================================================================================================
+  EMB (3)      a err    +1454.8 km   1st epoch       23.2 km   4-yr      61725.7 km  = 4.126e-04 of a
+  Earth (399)  a err   +55772.9 km   1st epoch    10063.0 km   4-yr    2136413.8 km  = 1.428e-02 of a
+  ⇒ ratio 34.6x WORSE for the Earth body centre, identical code path.
+  ⇒ THE TELL WAS THE FIRST EPOCH, NOT THE LAST. A perturbation GROWS; a bad
+    initial fit is already wrong at t=0. 399 is 300x worse at +10 d than Mercury.
+  ⛔ I had 'body 399 != 3' written in my own notes from M91 and the prior test
+    still used 399. Having the note is not the same as consulting it.
+
+========================================================================================================
+GATES
+========================================================================================================
+  [PASS] every real body's period recovered to 0.1% from ONE state   all within 0.1%
+  [PASS] inner-body residual/a agrees within 3x (one common cause, not a bug)   spread 2.01x: MERCURY 5.554e-04, VENUS 8.298e-04, EMB (3) 4.126e-04, MARS 5.535e-04
+  [PASS] the wrong-body control is MEASURABLY worse (>5x)   34.6x
+  [PASS] ZERO CONTROL: dt=0 returns the input state to < 1 m   worst over all bodies: 6.007e-08 km
+  [PASS] mu=G(M+m) FIXES Jupiter (>5x better)   +0.1825% -> -0.0073%  (25.0x)
+  [PASS] mu=G(M+m) does NOT move Mercury (mass negligible -- the fudge control)   -0.000192% -> -0.000216%  (delta -2.47e-05)
+
+========================================================================================================
+WHAT THE RESIDUAL IS, AND WHAT IT IS NOT
+========================================================================================================
+  IT IS NOT METHOD ERROR. The native form propagates a pure two-body arc about
+  the Sun's BODY CENTRE; Horizons integrates the full N-body system. M74 measured
+  a pure Kepler arc to 2.086e-14 (the double-precision floor), so the method
+  contributes nothing at this scale. The residual is THE PHYSICS THE MODEL OMITS:
+  planetary perturbations, and the Sun's own motion about the barycentre.
+  ⇒ That is why the inner bodies agree to within a factor of a few: same cause.
+  ⛔ NOT MEASURED HERE: anything about the RTL. See the milestone for that link.
+
+=== PASS  (0 failures)
