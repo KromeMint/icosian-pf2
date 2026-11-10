@@ -91,16 +91,20 @@ def expected(sa, sb, ws):
 
 
 def parse(path):
-    """ZPHYS <body> <phase> l0 .. l7"""
+    """ZPHYS <body> <phase> <nscale> l0 .. l7
+
+    ⛔ THE EXPONENT IS PART OF THE DATUM. A line without nscale is not a number -- the
+    limbs alone cannot be compared to anything, because golden_norm may have halved them.
+    """
     got = {}
     with open(path) as f:
         for line in f:
             if not line.startswith("ZPHYS "):
                 continue
             p = line.split()
-            if len(p) != 11:
+            if len(p) != 12:
                 continue
-            got[(int(p[1]), int(p[2]))] = [int(v) for v in p[3:11]]
+            got[(int(p[1]), int(p[2]))] = (int(p[3]), [int(v) for v in p[4:12]])
     return got
 
 
@@ -118,6 +122,9 @@ def main():
 
     print("=" * 92)
     print("RTL PAIR FORM vs HOST ORACLE -- INTEGER EXACT, six real eccentricities")
+    print("⚑ golden_norm IS WIRED. The check is VALUE INVARIANCE:")
+    print("    raw == num << ((WS+1) - nscale)   exactly, in integers.")
+    print("  The limbs alone are NOT comparable -- the exponent is half the number.")
     if control:
         print("⚑ PLANTED CONTROL ACTIVE: every SA perturbed by +1. The mismatch count MUST")
         print("  become large. A control that cannot fail is not a control.")
@@ -136,12 +143,26 @@ def main():
         for k in range(NC):
             if (b, k) not in got:
                 continue
+            # ⛔ NOT `limbs` -- that is the module-level FUNCTION expected() calls, and
+            #   shadowing it here would TypeError on the next body. Caught before running.
+            nsc, lb = got[(b, k)]
+            # ⚑ VALUE INVARIANCE, golden_norm's own promise, as an exact integer identity:
+            #   raw == num << ((WS+1) - nscale).  No tolerance, nothing to tune.
+            d_steps = (ws + 1) - nsc
+            if d_steps < 0:
+                m += 8
+                if not first:
+                    first = f"k={k} nscale={nsc} EXCEEDS WS+1={ws+1} -- exponent went UP"
+                n += 8
+                continue
             for i in range(8):
                 n += 1
-                if got[(b, k)][i] != exp[k][i]:
+                if (lb[i] << d_steps) != exp[k][i]:
                     m += 1
                     if not first:
-                        first = f"k={k} limb={i} rtl={got[(b,k)][i]} host={exp[k][i]}"
+                        first = (f"k={k} limb={i} nscale={nsc} "
+                                 f"rtl={lb[i]}<<{d_steps}={lb[i] << d_steps} "
+                                 f"host_raw={exp[k][i]}")
         total += n
         bad += m
         print(f"  {label:>9} {sa:>6} {sb:>6} {ws:>4} {n:>9} {m:>9}  {first}")

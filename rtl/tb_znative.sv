@@ -11,7 +11,7 @@
 //   · tick exactness and the seam fault must NEVER fire
 `timescale 1ns/1ps
 module tb_znative;
-  localparam int W = 20, NC = 30;
+  localparam int W = 20, NC = 30, NORM = 1;
   logic clk = 0, rst = 1;
   logic [3:0] adv = 4'b1111;
   logic pair_en = 0, harm_step = 0;
@@ -28,6 +28,9 @@ module tb_znative;
   wire rendezvous, seam_fault, pair_coincide, pair_exact_fail, harm_fault, exact_fail;
   wire [5:0] pair_meet;
   wire signed [17:0] znum [0:7];
+  wire signed [7:0]  znscale;      // the exponent -- half the number, always read
+  // NORM defaults to 1 now (priced: 195.25 LUT/stage, nothing consumes deeper yet).
+  wire [NORM-1:0]    znorm_did;
   wire signed [W-1:0] r_a, r_b;
   wire [$clog2(NC+1)-1:0] r_len;
   wire signed [33:0] inv3_a, inv3_b;   // the force magnitude as an Z[phi] PAIR
@@ -43,14 +46,15 @@ module tb_znative;
   wire signed [2:0] pu [0:7], pd [0:7];
   wire signed [3:0] psum [0:7], pdif [0:7];
 
-  znative_top #(.W(W), .NC(NC)) dut (
+  znative_top #(.W(W), .NC(NC), .NORM(NORM)) dut (
     .clk(clk), .rst(rst), .adv(adv), .pair_en(pair_en), .rop(rop),
     .seed_a(seed_a), .seed_b(seed_b), .pair_seed(pair_seed), .harm_step(harm_step),
     .q(q), .phase(phase), .shell(shell),
     .seam(seam), .trit_p(tp), .trit_m(tm), .trit_bal(tb_), .alimb(alimb),
     .n_seam(n_seam), .rendezvous(rendezvous), .pair_meet(pair_meet),
     .seam_fault(seam_fault), .sheet(sheet), .sheet_edge(sheet_edge),
-    .znum(znum), .pair_coincide(pair_coincide), .pair_exact_fail(pair_exact_fail),
+    .znum(znum), .znscale(znscale), .znorm_did(znorm_did),
+    .pair_coincide(pair_coincide), .pair_exact_fail(pair_exact_fail),
     .arm_u(pu), .arm_d(pd), .arm_sum(psum), .arm_dif(pdif),
     .r_a(r_a), .r_b(r_b), .r_len(r_len), .r_ovf(r_ovf),
     .inv3_a(inv3_a), .inv3_b(inv3_b), .harm_fault(harm_fault), .exact_fail(exact_fail));
@@ -67,6 +71,7 @@ module tb_znative;
   int n_above = 0, n_bal = 0, n_below = 0;
   int fold_cnt = 0, ex_fail = 0, sf_fail = 0, hf_fail = 0;
   int dif_zero_cnt = 0, witness_mismatch = 0;
+  int norm_fire_cnt = 0;
   logic signed [2:0] q0_first [0:7];
   int anti_ok = 0;
 
@@ -87,6 +92,7 @@ module tb_znative;
         if (tm[c]) n_below++;
       end
       if (pair_coincide) fold_cnt++;
+      if (|znorm_did) norm_fire_cnt++;
       // ⚑ INDEPENDENT WITNESS, and a REAL READER for psum/pdif so they cannot be pruned
       //   either: the fold means the two arms are the SAME NODE, i.e. diff == 0 on all
       //   eight limbs. This is computed from the limbs, NOT from the DUT's own coincide
@@ -132,13 +138,19 @@ module tb_znative;
              ex_fail, sf_fail, hf_fail, pair_exact_fail);
     // the pair is printed as TWO LIMBS and never summed -- forming a+b*phi here
     // would reintroduce in the testbench exactly what I removed from the RTL.
-    $display("ZNT_SAMPLE  inv3=(%0d,%0d)  znum0=%0d,%0d  r_len=%0d",
-             inv3_a, inv3_b, znum[0], znum[1], r_len);
+    $display("ZNT_SAMPLE  inv3=(%0d,%0d)  znum0=%0d,%0d  nscale=%0d  r_len=%0d",
+             inv3_a, inv3_b, znum[0], znum[1], znscale, r_len);
+    // ⚑ the normaliser must actually DO something over a revolution, or wiring it in is
+    //   decoration. MEASURED on the host first: 64.4% of phases fire. EXACT-count gates
+    //   have caught two defects this watch, so this is a count, not an inequality.
+    $display("ZNT_NORM    stages fired over %0d phases = %0d (host predicts >0)",
+             NC, norm_fire_cnt);
 
     if (seam_cnt[0]+seam_cnt[1]+seam_cnt[2]+seam_cnt[3] == 30
         && n_above == 45 && n_bal == 30 && n_below == 45
         && fold_cnt == 2 && anti_ok == 1
         && dif_zero_cnt == 2 && witness_mismatch == 0
+        && norm_fire_cnt > 0
         && ex_fail == 0 && sf_fail == 0 && hf_fail == 0)
       $display("ZNT_PASS");
     else

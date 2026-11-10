@@ -29,14 +29,47 @@
 //                              C^15 = -q; the 30 IS the spinor cover (M72). I called
 //                              this module dead once. It is not.
 //
-// ⛔ NOT YET NATIVE, STATED SO IT IS NOT MISTAKEN FOR FINISHED:
-//   · zharmrec's readout still accumulates into a 34-bit BINARY word (its 63 CARRY8)
-//   · fib_lane_shift carries W binary limbs, not (Z[phi] pair)/2^s with golden_norm
-//   golden_norm IS imported and available in this branch and is NOT yet wired into
-//   either readout. That is the next change, not this one.
+// ⚑⚑⚑ `golden_norm` IS NOW WIRED -- CO's order, "get my golden in there." zpairform emits
+//   (znum, znscale): the value is znum/2^znscale, so the amplitude is an EXPONENT and not a
+//   mantissa. s1*s2 becomes an exponent ADD, s^2 a shift, 1/s a negate. MEASURED on 1,440
+//   real num integers before building: the normaliser fires on 64.4% of phases and up to 13
+//   successive halvings are available -- the 18-bit numerator was carrying up to 13 bits of
+//   pure padding. EMB and Ceres fire at EVERY phase.
+// ⚑ zharmrec's readout is ALSO no longer one binary word: it emits (inv3_a, inv3_b), an
+//   ℤ[φ] pair, and the 29 round(MU_n*phi) literals are gone (M116).
+//
+// ⛔ WHAT IS STILL NOT NATIVE, STATED SO IT IS NOT MISTAKEN FOR FINISHED:
+//   · zharmrec's pair limbs are still FIXED-POINT 34-bit -- golden_norm is on the pair
+//     form, NOT yet on the magnitude. Different readout, separate change.
+//   · fib_lane_shift carries W binary limbs and its `len` is a COUNTER standing in for an
+//     exponent -- which is exactly the contamination znscale does NOT have.
+//   · zclock4 keeps a 5-bit phase counter where the sheet needs 1 bit.
+//   · the inter-body separation -- where amplitudes MULTIPLY and golden_norm earns its
+//     keep at fixed width -- is NOT BUILT.
 `default_nettype none
 
-module znative_top #(parameter int W = 20, parameter int NC = 30) (
+module znative_top #(parameter int W = 20, parameter int NC = 30,
+                     // ⛔⛔ NORM IS A PRICED CHOICE AND THE PRICE IS LINEAR: MEASURED
+                     //   195.25 LUT and 6.9 CARRY8 PER STAGE, timing dead flat at
+                     //   +0.070 ns (the critical path is in u_harm, not here).
+                     //     NORM  topLUT  topC8   u_pairLUT
+                     //        0    3793    154         796
+                     //        1    3983    160         986
+                     //        2    4174    166        1177
+                     //        4    4560    180        1563
+                     //        8    5346    208        2349
+                     //       13    6326    243        3329
+                     // ⇒ DEFAULT 1, NOT 4. One stage is the MINIMUM that makes the
+                     //   exponent LIVE -- at NORM=0 nscale is a constant, i.e. a LABEL
+                     //   and not an exponent. Deeper reclaims more bits, but the raw
+                     //   numerator is computed at full W BEFORE normalising, so W
+                     //   cannot shrink and NOTHING CONSUMES THE RECLAIMED RANGE YET.
+                     // ⇒ Paying 767 LUT for NORM=4 would be buying headroom no module
+                     //   reads -- the same error class as the precision the physics
+                     //   could not use (M56). RE-PRICE THIS when the inter-body
+                     //   separation lands, because THAT is where amplitudes multiply
+                     //   and golden_norm's own header warns C^30 needs 61 bits.
+                     parameter int NORM = 1) (
     input  var logic clk, rst,
     input  var logic [3:0] adv,                      // advance each clock
     input  var logic       pair_en,                  // advance the pair-form arms
@@ -62,7 +95,12 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
     output var logic [3:0] sheet, sheet_edge,
 
     // ---- the pair form
+    // ⚑⚑⚑ THE PAIR WITH ITS EXPONENT. znum/2^znscale is the value; the exponent is
+    //   HALF THE NUMBER, not metadata. golden_norm (the CO's module, unmodified) reclaims
+    //   the padding -- MEASURED 64.4% of phases fire, up to 13 halvings available.
     output var logic signed [17:0] znum [0:7],       // z as 8 golden limbs
+    output var logic signed [7:0]  znscale,          // ... over 2^znscale
+    output var logic [NORM-1:0]    znorm_did,        // which chain stages fired
     output var logic       pair_coincide,            // the FOLD: k=0 and k=15 only
     output var logic       pair_exact_fail,
 
@@ -110,9 +148,10 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
                    .anomaly_ok(/* UNCONNECTED ON PURPOSE -- cannot fire */));
 
   // --------------------------------------- the pair form, with the GOLDEN arithmetic
-  zpairform #(.LW(3), .W(18), .SA(867), .SB(97), .WS(10)) u_pair (
+  zpairform #(.LW(3), .W(18), .SA(867), .SB(97), .WS(10), .NORM(NORM)) u_pair (
       .clk(clk), .rst(rst), .en(pair_en), .seed(pair_seed),
-      .num(znum), .exact_fail(pair_exact_fail));
+      .num(znum), .nscale(znscale), .norm_did(znorm_did),
+      .exact_fail(pair_exact_fail));
 
   // the FOLD is a property of the two arms coinciding -- tapped from zpair8 directly so
   // it is observable, because "the arms coincide only at k=0 and k=15" is a claim the
