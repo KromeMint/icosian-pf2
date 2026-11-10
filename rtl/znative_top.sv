@@ -39,8 +39,9 @@
 //   ℤ[φ] pair, and the 29 round(MU_n*phi) literals are gone (M116).
 //
 // ⛔ WHAT IS STILL NOT NATIVE, STATED SO IT IS NOT MISTAKEN FOR FINISHED:
-//   · zharmrec's pair limbs are still FIXED-POINT 34-bit -- golden_norm is on the pair
-//     form, NOT yet on the magnitude. Different readout, separate change.
+//   · zharmrec's magnitude now carries its SCALE as a port (inv3_e, a literal). ⛔ And
+//     golden_norm is deliberately NOT wired there -- MEASURED 26.7% firing, max 4
+//     halvings, vs the pair form's 64.4% and 13. NECESSITY fails; do not rebuild it.
 //   · fib_lane_shift carries W binary limbs and its `len` is a COUNTER standing in for an
 //     exponent -- which is exactly the contamination znscale does NOT have.
 //   · zclock4 keeps a 5-bit phase counter where the sheet needs 1 bit.
@@ -125,6 +126,12 @@ module znative_top #(parameter int W = 20, parameter int NC = 30,
     //   rounding cost 1.3968e-07 relative, the SAME ORDER as the eccentricity quantisation.
     //   In ℤ[φ] the phi multiply is (a,b)->(b,a+b), so for (MU_n,0) it is a RELABEL.
     output var logic signed [33:0] inv3_a, inv3_b,
+    // ⚑ the SCALE as a port. The value is (inv3_a, inv3_b)/2^inv3_e. A literal => 0 LUT.
+    //   ⛔ golden_norm is deliberately NOT on this readout: MEASURED 26.7% firing over
+    //   30 ticks with max 4 halvings, against the pair form's 64.4% and 13. At 195+ LUT
+    //   a stage that is decoration. The EXPONENT is what makes s1*s2 an add, not the
+    //   normaliser -- I conflated those for five milestones.
+    output var logic signed [7:0]  inv3_e,
     output var logic       harm_fault,
 
     // ---- health
@@ -175,7 +182,7 @@ module znative_top #(parameter int W = 20, parameter int NC = 30,
   logic signed [4:0] hla [0:28], hlb [0:28];
   zharmrec u_harm (.clk(clk), .rst(rst), .step(harm_step),
                    .lane_a(hla), .lane_b(hlb),
-                   .val_a(inv3_a), .val_b(inv3_b), .fault(harm_fault));
+                   .val_a(inv3_a), .val_b(inv3_b), .val_e(inv3_e), .fault(harm_fault));
 
 endmodule
 `default_nettype wire

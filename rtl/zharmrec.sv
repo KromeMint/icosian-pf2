@@ -73,6 +73,23 @@ module zharmrec #(
     //   eccentricity quantisation, so it was not under the floor -- it WAS the floor.
     output var logic signed [33:0] val_a,    // a-limb  of rho**power
     output var logic signed [33:0] val_b,    // phi-limb of rho**power
+    // ⚑⚑⚑ THE SCALE AS A PORT, NOT A COMMENT. The value is (val_a, val_b)/2^val_e.
+    //   Until now the scale lived ONLY in the header prose "rho**power, Q24" -- a NAME
+    //   standing in for a PLACE, and a pair without its scale is not a number (M117).
+    //   VERIFIED, not assumed: tick 0 reads (13931883, 1637384) = 16581226, and
+    //     /2^20 = 15.813   /2^22 = 3.953   /2^24 = 0.988   /2^26 = 0.247
+    //   rho**power for rho near 1 must be near 1 => Q24, exactly as the header said.
+    // ⚑ IT IS A LITERAL, SO IT IS FREE -- "a constant is free only as a literal in the
+    //   source" cuts in my favour here for once. 0 LUT, measured.
+    // ⛔ AND golden_norm IS DELIBERATELY *NOT* WIRED HERE. MEASURED over 30 ticks on the
+    //   real magnitude pair: it would fire on 8 of 30 ticks (26.7%) with at most 4
+    //   successive halvings, against the pair form's 64.4% and 13 (M117) -- and it is an
+    //   EIGHT-lane module, so a two-lane value wastes six lanes at W=34. At 195+ LUT per
+    //   stage that is decoration, not nativity. NECESSITY fails; I am saying so and
+    //   stopping rather than building it.
+    // ⇒ The normaliser was never what made `s1*s2` an exponent add. THE EXPONENT WAS.
+    //   I conflated the two for five milestones.
+    output var logic signed [7:0]  val_e,    // ... all over 2^val_e
     output var logic fault
 );
 
@@ -967,6 +984,7 @@ module zharmrec #(
   always_comb begin
     val_a = MU_DC;
     val_b = '0;
+    val_e = 8'(W);            // the Q-scale, a literal: 0 LUT
     for (int n = 0; n < 29; n++) begin
       val_a = val_a + term[2*n];
       val_b = val_b + term[2*n + 1];

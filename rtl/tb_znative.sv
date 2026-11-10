@@ -34,6 +34,8 @@ module tb_znative;
   wire signed [W-1:0] r_a, r_b;
   wire [$clog2(NC+1)-1:0] r_len;
   wire signed [33:0] inv3_a, inv3_b;   // the force magnitude as an Z[phi] PAIR
+  wire signed [7:0]  inv3_e;           // ... over 2^inv3_e. A pair without its scale
+                                       // is not a number, so the TB reads it.
   // ⛔⛔⛔ THE HIERARCHICAL PROBE IS DELETED AND THAT IS THE POINT.
   //   I had written here: "probe them hierarchically rather than adding ports I would
   //   then have to justify." MEASURED CONSEQUENCE: with no reader, `xelab -debug off`
@@ -57,7 +59,7 @@ module tb_znative;
     .pair_coincide(pair_coincide), .pair_exact_fail(pair_exact_fail),
     .arm_u(pu), .arm_d(pd), .arm_sum(psum), .arm_dif(pdif),
     .r_a(r_a), .r_b(r_b), .r_len(r_len), .r_ovf(r_ovf),
-    .inv3_a(inv3_a), .inv3_b(inv3_b), .harm_fault(harm_fault), .exact_fail(exact_fail));
+    .inv3_a(inv3_a), .inv3_b(inv3_b), .inv3_e(inv3_e), .harm_fault(harm_fault), .exact_fail(exact_fail));
 
   always #5 clk = ~clk;
 
@@ -72,6 +74,7 @@ module tb_znative;
   int fold_cnt = 0, ex_fail = 0, sf_fail = 0, hf_fail = 0;
   int dif_zero_cnt = 0, witness_mismatch = 0;
   int norm_fire_cnt = 0;
+  int scale_bad = 0;
   logic signed [2:0] q0_first [0:7];
   int anti_ok = 0;
 
@@ -138,8 +141,15 @@ module tb_znative;
              ex_fail, sf_fail, hf_fail, pair_exact_fail);
     // the pair is printed as TWO LIMBS and never summed -- forming a+b*phi here
     // would reintroduce in the testbench exactly what I removed from the RTL.
-    $display("ZNT_SAMPLE  inv3=(%0d,%0d)  znum0=%0d,%0d  nscale=%0d  r_len=%0d",
-             inv3_a, inv3_b, znum[0], znum[1], znscale, r_len);
+    $display("ZNT_SAMPLE  inv3=(%0d,%0d)/2^%0d  znum0=%0d,%0d/2^%0d  r_len=%0d",
+             inv3_a, inv3_b, inv3_e, znum[0], znum[1], znscale, r_len);
+    // ⛔ EXACT gate on the scale: it is a literal, so it must read exactly 24 and never
+    //   move. If it ever varies, something has turned a constant into logic.
+    if (inv3_e !== 8'sd24) begin
+      $display("ZNT_SCALE  [FAIL] inv3_e = %0d, expected the Q24 literal 24", inv3_e);
+      scale_bad = 1;
+    end else
+      $display("ZNT_SCALE  inv3_e = %0d (the Q24 literal, exact)", inv3_e);
     // ⚑ the normaliser must actually DO something over a revolution, or wiring it in is
     //   decoration. MEASURED on the host first: 64.4% of phases fire. EXACT-count gates
     //   have caught two defects this watch, so this is a count, not an inequality.
@@ -150,7 +160,7 @@ module tb_znative;
         && n_above == 45 && n_bal == 30 && n_below == 45
         && fold_cnt == 2 && anti_ok == 1
         && dif_zero_cnt == 2 && witness_mismatch == 0
-        && norm_fire_cnt > 0
+        && norm_fire_cnt > 0 && scale_bad == 0
         && ex_fail == 0 && sf_fail == 0 && hf_fail == 0)
       $display("ZNT_PASS");
     else

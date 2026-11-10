@@ -10,9 +10,10 @@ module tb_zharmrec;
   // forming a+b*phi in a testbench reintroduces exactly what I removed from the RTL,
   // and in float -- M54's print read 0.000e+00 where the truth was ~1e-10.
   wire signed [33:0] val_a, val_b;
+  wire signed [7:0]  val_e;   // the scale -- a pair without it is not a number
   wire fault;
   zharmrec dut (.clk(clk), .rst(rst), .step(step), .lane_a(lane_a),
-                .lane_b(lane_b), .val_a(val_a), .val_b(val_b), .fault(fault));
+                .lane_b(lane_b), .val_a(val_a), .val_b(val_b), .val_e(val_e), .fault(fault));
   always #5 clk = ~clk;
 
   localparam logic signed [LA-1:0] EA [0:NL-1][0:NT-1] = '{
