@@ -1,0 +1,27 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 05:51:40 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/roff/xsim_script.tcl
+# xsim {roff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_zforce4 : all four sectors vs the DIRECT Z[phi] bracket ===
+  SECTOR 3 strong/colour+gravity  limbs 120/120   b_zero 6 (predict 6)
+  SECTOR 4 Clifford/spinor        limbs 120/120   b_zero 4 (predict 4)
+  SECTOR 5 weak su(2)_L/Dirac     limbs 120/120   b_zero 10 (predict 10)
+  SECTOR 6 EM su(2)_R charge      limbs 120/120   b_zero 6 (predict 6)
+  PLANTED FAULT (wrong sector): sector-6 output vs sector-5 expectation
+    mismatches 114/120                 FIRES
+  IDENTITY GATE: sector 3 == sector 6 (g6 = g3 + 2.1, a SCALAR)
+    agree on 120/120 nodes           HOLDS
+ZF4_PASS
+$finish called at time : 120 ns : File "/tmp/zf4/tb_zforce4.sv" Line 108
+exit
+INFO: xsimkernel Simulation Memory Usage: 147868 KB (Peak: 209304 KB), Simulation CPU Usage: 780 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 05:51:42 2026...
