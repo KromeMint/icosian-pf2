@@ -1,0 +1,74 @@
+=== R40 C1: GAP-MODE OWNERSHIP ===
+  spectrum matches R40's {12, 6phi, 4phi, 3, 0, -2, -6/phi, -4/phi, -3}: True
+  multiplicities d^2 = [1, 4, 4, 9, 9, 16, 16, 25, 36]  match: True
+  gap eigenvalue phi/2 owned by ['2'], dim [2], mult [4] -- spinor-2 alone: True
+
+=== R40 C2: THE COUPLING IDENTITY -- G_nat IS DERIVED ===
+  tau_2 = 1/(1 - phi/2) = 5.236067977   2phi^2 = 5.236067977   equal: True
+  G_nat four ways: [5.741991062, 5.741991062, 5.741991062, 5.741991062]
+  ALL MACHINE-IDENTICAL: True
+  ⇒ 1/(1-r) is a GEOMETRIC SERIES with r = phi/2: the coupling is the
+    INTEGRATED PERSISTENCE of the gap mode, not a definition by fiat.
+
+=== R40 C3/C4/C6: STRESS TRIAGE, TRANSPARENCY, RETENTION ===
+   irrep     d      lambda_d          tau_d
+       1     1     12.000000            inf
+       2     2      9.708204       5.236068
+      2p     2     -3.708204       0.763932
+       3     3      6.472136       2.170820
+      3p     3     -2.472136       0.829180
+       4     4     -3.000000       0.800000
+      4p     4      3.000000       1.333333
+       5     5      0.000000       1.000000
+       6     6     -2.000000       0.857143
+  tau_1 = inf (conserved register)                         True
+  tau_2 = 2phi^2                                           True
+  tau_3 = 3phi/sqrt5                                       True
+  Clifford tau = 4/3                                       True
+  tau_5 = 1 EXACTLY (transparent)                          True
+  C4: chi_5(C) = 0 gives BOTH lambda_5 = 0 AND tau_5 = 1   True
+  C6: 1 - 1/tau_d == lambda_d/12 for all finite tau        True
+  C6 mass spectrum 12*sqrt|retention . retention^gal| = [12.0, 6.0, 4.0, 3.0, 2.0, 0.0]
+
+=== R40 C5: GOLDEN PAIR LAW, ON THE MEASURED GALOIS PAIRING ===
+  Galois partners measured from FULL characters: {'1': '1', '2': '2p', '2p': '2', '3': '3p', '3p': '3', '4': '4', '4p': '4p', '5': '5', '6': '6'}
+  irreps with a DISTINCT partner: ['2', '2p', '3', '3p']  (the rest are Galois-FIXED)
+    d=2: tau.tau^gal = 4.000000000  vs d^2/(d^2-d-1) = 4.000000000  True
+    d=2: tau.tau^gal = 4.000000000  vs d^2/(d^2-d-1) = 4.000000000  True
+    d=3: tau.tau^gal = 1.800000000  vs d^2/(d^2-d-1) = 1.800000000  True
+    d=3: tau.tau^gal = 1.800000000  vs d^2/(d^2-d-1) = 1.800000000  True
+  ⚑ HOLDS ON EVERY GALOIS PAIR: True
+    mechanisms: phi^3 = 2phi+1 : True ; (3-phi)(3phi+1) = 5phi : True
+  ⛔ I first tested this as UNIVERSAL over all nine and reported 4/8. The
+     Galois-FIXED irreps are self-paired so tau.tau^gal = tau^2 and the
+     formula does not apply. My reading was wider than R40's claim.
+
+=== R40 C7: THE SAG PROFILE -- THE SOURCE TERM ===
+  defect     +1.174921   R40 states +1.174921   match: True
+  antipode   -0.094921   R40 states -0.094921   match: True
+  sum over all 120 (mean-subtracted, must be ~0): +5.773e-15
+  class totals (9 classes):
+    size  30 orders [4]       total -1.000000  per vertex -0.033333
+    size  20 orders [6]       total +0.811111  per vertex +0.040556
+    size  20 orders [3]       total -1.411111  per vertex -0.070556
+    size  12 orders [10]      total +2.199048  per vertex +0.183254
+    size  12 orders [5]       total -1.039048  per vertex -0.086587
+    size  12 orders [5]       total +0.060952  per vertex +0.005079
+    size  12 orders [10]      total -0.700952  per vertex -0.058413
+    size   1 orders [1]       total +1.174921  per vertex +1.174921
+    size   1 orders [2]       total -0.094921  per vertex -0.094921
+  ⛔ Clifford total -1 EXACT and per vertex -1/30: True
+  ⛔ walls -127/90 and +73/90: True   (measured [-1.411111, 0.811111])
+  ⛔ mirror-wall PAIR sums to -3/5 EXACT: True   (measured -0.600000)
+
+=== R40 C8, CARRIED VERBATIM -- THE LIMIT OF THE CLAIM ===
+  'the IMPRINT step -- one kappa per retained unit -- is ASSERTED; the
+   teleparallel/gravity reading remains CONJECTURE. G9 is NARROWED ... and
+   NOT discharged.'
+  ⇒ a DERIVED coupling and a DERIVED source, with the step joining them to
+    gravity still ASSERTED. No gravity law is claimed here.
+  ⚠ AND C7 IS A GLOBAL LINEAR SOLVE, not holonomic. RTL would carry its
+    RESULT, not the solve. Whether iterating the tick reaches the same
+    stationary state is OPEN and NOT MEASURED.
+
+  R40_FORCE_LAW_VERIFIED
