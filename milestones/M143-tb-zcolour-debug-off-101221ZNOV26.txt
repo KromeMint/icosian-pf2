@@ -1,0 +1,29 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 06:18:23 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/soff/xsim_script.tcl
+# xsim {soff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_zcolour : the Z[omega] colour lane vs the DEFINING RELATION ===
+  swept limb pairs                      361
+  x omega == FULL Z[omega] product       361/361
+  sigma_3 correct AND an involution      361/361
+  norm N = a^2-ab+b^2, is_unit tracks it 361/361
+  norm MULTIPLICATIVE N(uv)=N(u)N(v)     2401/2401
+  units of Z[omega] found (expect 6)     6
+  omega^3 = 1 and gauge wraps mod 3      2/2
+  PLANTED FAULTS -- the CARRIER's rules in the COLOUR field:
+    carrier relabel (b,a+b) matched      19/361                 FIRES
+    carrier sigma   (a+b,-b) matched     19/361                 FIRES
+ZC_PASS
+$finish called at time : 7321 ns : File "/tmp/zc/tb_zcolour.sv" Line 147
+exit
+INFO: xsimkernel Simulation Memory Usage: 143576 KB (Peak: 209112 KB), Simulation CPU Usage: 770 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 06:18:26 2026...
