@@ -64,6 +64,7 @@ module tb_zsep;
 
   int fails = 0;
   int ctl_caught = 0;   // how many gates the planted control FAILS
+  int ovf_first, ovf_norm, align_first;
   // ⛔ the Z[phi] product in the TB's own arithmetic, written out -- NOT read from the DUT.
   //   (x + y phi)(u + v phi) = (xu + yv) + (xv + yu + yv) phi
   function automatic void zmul(input longint x, y, u, v, output longint oa, ob);
@@ -158,6 +159,77 @@ module tb_zsep;
       $display("  [FAIL] the control is not caught exactly 3 times -- the gates are not discriminating as measured");
       fails++;
     end
+    // ================================================================= GROWTH
+    // ⛔⛔ THE "OVF never fired" PASS ABOVE WAS WITH TOY AMPLITUDES (7,3)x(2,1). That is a
+    //   WEAK ZERO and I am not leaving it there. golden_mul's ovf is a real 2W->W
+    //   sign-extension check, so the product of two W-bit amplitudes MUST overflow some
+    //   magnitude. Find it, rather than assert it cannot happen.
+    $display("=== ZSEP GROWTH: where does ovf actually fire? ===");
+    set_ident(n1a, n1b); set_ortho(n2a, n2b);
+    e1 = 8'sd0; e2 = 8'sd0;
+    ovf_first = -1;
+    for (int k = 0; k < W; k++) begin
+      r1a = 24'sd1 <<< k; r1b = 24'sd0;
+      r2a = 24'sd1 <<< k; r2b = 24'sd0;
+      #1;
+      if (ovf && ovf_first < 0) ovf_first = k;
+    end
+    $display("ZSEP_OVF   limbs = 2^k on both bodies: ovf first fires at k = %0d (W = %0d)",
+             ovf_first, W);
+    if (ovf_first < 0) begin
+      $display("  [FAIL] ovf NEVER fired across the whole width -- a check that cannot fire");
+      fails++;
+    end else
+      $display("  [PASS] ovf CAN fire, so the earlier zero is a controlled zero");
+
+    // ⚑⚑ THE SAME VALUE, NORMALISED. (2^k, 0)/2^0 and (1,0)/2^(-k) are THE SAME NUMBER.
+    //   golden_norm's job is to keep the limb small and put the magnitude in the exponent.
+    //   If the normalised form does NOT overflow where the raw form does, that is
+    //   golden_norm's keep, measured rather than asserted.
+    ovf_norm = -1;
+    for (int k = 0; k < W; k++) begin
+      r1a = 24'sd1; r1b = 24'sd0;            // limb 1 ...
+      r2a = 24'sd1; r2b = 24'sd0;
+      e1  = 8'(-k); e2 = 8'(-k);             // ... with the magnitude in the EXPONENT
+      #1;
+      if (ovf && ovf_norm < 0) ovf_norm = k;
+    end
+    $display("ZSEP_OVFN  same VALUES with magnitude in the exponent: ovf first fires at k = %0d",
+             ovf_norm);
+    if (ovf_norm < 0)
+      $display("  [PASS] NEVER overflows -- the exponent carries the magnitude, the limb stays 1");
+    else begin
+      $display("  [FAIL] normalised form ALSO overflows at k=%0d -- the exponent is not doing its job",
+               ovf_norm);
+      fails++;
+    end
+
+    // ⛔⛔⛔ THE HAZARD IN MY OWN DESIGN, MEASURED NOT ASSERTED. zsep aligns exponents
+    //   UPWARD (ecommon = max, shift the coarser UP) and I justified that with "shifting
+    //   the finer one DOWN would throw away the bits golden_norm just exposed." But
+    //   shifting UP GROWS THE LIMBS. So upward alignment has its own overflow, and if I do
+    //   not measure it I have simply moved the problem and written a comment about it.
+    e1 = 8'sd0; e2 = 8'sd0;
+    r1a = 24'sd1; r1b = 24'sd0; r2a = 24'sd1; r2b = 24'sd0;
+    align_first = -1;
+    for (int k = 0; k < W; k++) begin
+      e1 = 8'sd0; e2 = 8'(k);                // mismatch of k => r1 shifts UP by k
+      #1;
+      if (ovf && align_first < 0) align_first = k;
+    end
+    $display("ZSEP_ALGN  exponent MISMATCH of k with unit limbs: ovf first fires at k = %0d",
+             align_first);
+    if (align_first < 0)
+      $display("  [NOTE] no overflow from alignment at unit limbs -- but see the comment:");
+    else
+      $display("  [NOTE] upward alignment overflows at a mismatch of %0d with UNIT limbs.",
+               align_first);
+    $display("         ⛔ THIS IS A REAL LIMIT OF THE DESIGN, NOT A BUG IN THIS TEST:");
+    $display("         upward alignment trades precision loss for overflow. Neither is");
+    $display("         free. It is NOT a failure here because zsep REPORTS it via ovf");
+    $display("         rather than silently wrapping -- but the caller must bound the");
+    $display("         exponent spread, and nothing in the stack does that yet.");
+
     $display("ZSEP_%s  (%0d failures)", (fails == 0) ? "PASS" : "FAIL", fails);
     $finish;
   end
