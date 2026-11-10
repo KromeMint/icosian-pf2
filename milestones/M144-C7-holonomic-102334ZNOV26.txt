@@ -1,0 +1,110 @@
+=== C7 SAG PROFILE: SOLVE vs ITERATION ===================================
+
+  self 4<q,q>          = (4, 0)   (= 4, unit quaternions)
+  nearest shell 4<p,q> = (0, 2)   size 12
+  second shell  4<p,q> = (2, 0)   size 20
+  self-dot is exactly (4,0)                                      PASS
+  nearest shell 4<p,q> == (0,2), i.e. <p,q> = phi/2 EXACTLY      PASS
+  nearest shell has exactly 12 members (valence 12)              PASS
+  every node has valence exactly 12                              PASS
+  adjacency symmetric over all 120x12                            PASS
+
+--- IS THE HOP A WIRE? the Cayley test -----------------------------------
+  identity is node 0 ; S = its 12 neighbours
+  each of the 12 right-translations R(s) permutes all 120        PASS
+  adj[i] == { i.s : s in S } for 120 of 120 nodes
+  THE EDGE GRAPH IS A RIGHT-CAYLEY GRAPH, 120/120                PASS
+  ⇒ P = (1/12) SUM_s R(s): TWELVE FIXED WIRE PERMUTATIONS, TWELVE ADDS.
+    The tick's own cost model. No inverse, no index, no table.
+
+--- POSITIVE CONTROL: the global solve, EXACT RATIONALS -------------------
+  defect   x[0]  = 3701/3150    = +1.174921   R40 states +1.174921
+  antipode x[ap] = -299/3150    = -0.094921   R40 states -0.094921
+  solve reproduces R40's printed defect  +1.174921               PASS
+  solve reproduces R40's printed antipode -0.094921              PASS
+  solve is mean-zero EXACTLY in rationals (sum == 0, not ~0)     PASS
+  ⚑ The sum is EXACTLY 0 as a rational. My reported 5.77e-15 was a FLOAT
+    RESIDUE, not a property of C7 -- M133's two kinds of zero, again.
+
+--- ZERO CONTROL: no defect, answer known EXACTLY ------------------------
+  e-u = 0  ⇒  every iterate EXACTLY 0 after 40 hops              PASS
+  ⇒ the iteration has no source but the one I put in it.
+
+--- THE ITERATION: x_{n+1} = P x_n + (e - u), ONE HOP PER TICK ------------
+   n   max|x_n - x_solve|   ratio to previous
+    1   1.915873e-01         --
+    2   1.915873e-01         1.000000000
+    3   1.165873e-01         0.608533554
+    4   9.019841e-02         0.773655548
+    5   6.786045e-02         0.752346385
+    6   5.304563e-02         0.781687052
+   20   2.518597e-03         0.808903568
+   40   3.632368e-05         0.809016960
+   60   5.240138e-07         0.809016994
+   80   7.559544e-09         0.809016994
+  100   1.090557e-10         0.809016994
+  120   1.573263e-12         0.809016994
+  predicted contraction = |lambda_2| = phi/2 = 0.809016994
+    (F3's rate, NAMED BEFORE THE MEASUREMENT, not read off the curve)
+  ⚑ transient contamination falls as (phi/3 ÷ phi/2)^n = (2/3)^n -- THE phi
+    CANCELS, so the burn-in is the RATIONAL 2/3 and 1e-6 needs n >= 35.
+  ratio == phi/2 to 6 digits on 86 of 86 eligible iterates (n >= 35)
+  convergence is MONOTONE (a V-shape is a bug, not a result)     PASS
+  ratio == phi/2 for EVERY iterate past the DERIVED burn-in (exact count) PASS
+  after 120 hops the iterate matches the solve to < 1e-9         PASS
+  ⇒⇒ THE SAG PROFILE IS SUM_k P^k (e-u): A GEOMETRIC SERIES IN THE WALK,
+     CONTRACTING AT phi/2 -- THE SAME MECHANISM AS C2's 1/(1-phi/2).
+     THE COUPLING AND THE SOURCE ARE BOTH INTEGRATED PERSISTENCE.
+
+--- THE HARDWARE FORM: PURE INTEGERS, NO DIVIDER -------------------------
+  integer iterate stays INTEGER for 24 hops (no divider)         PASS
+  integer form == rational form EXACTLY at hop 24, 120/120       PASS
+  ⇒ 12 wire permutations + 12 adds per hop; the /12 is a SCALE CHOICE
+    carried in the exponent, never an operation performed.
+
+--- LINEARITY IN THE DEFECT ----------------------------------------------
+  superposition EXACT: run(b1+3.b2) == run(b1)+3.run(b2), 120/120 PASS
+
+--- PLANTED FAULTS ------------------------------------------------------
+  (a) WRONG SHELL (size 20, 4<p,q> = (2, 0)): defect reads +1.041389  FIRES
+  fault (a) the WRONG SHELL fires                                PASS
+  (b) NO MEAN-SUBTRACTION, mean of iterate: n=30: 1/4, n=60: 1/2, n=90: 3/4, n=120: 1
+      mean(w_n) == n/N EXACTLY on 120 of 120 hops -- P preserves the mean,
+      so the trivial component ACCUMULATES WITHOUT BOUND, linearly, forever.
+      FIRES
+  fault (b) NO MEAN-SUBTRACTION: mean == n/N exactly, 120/120, strictly rising PASS
+  ⚑ (b) IS THE PHYSICS, not merely a control: tau_1 = inf means the
+    trivial mode NEVER decays, so a source with a net component cannot
+    reach a stationary state AT ALL. THAT is why C7 subtracts the mean --
+    and the divergence is not merely unbounded, it is EXACTLY n/N.
+
+--- R40's OTHER PRINTED VALUES ------------------------------------------
+  order : count : EXACT sum over the class (from the solve) : iterate err
+      1 :     1 : 3701/3150      : 6.814e-20
+      2 :     1 : -299/3150      : 6.814e-20
+      3 :    20 : -127/90        : 6.814e-19
+      4 :    30 : -1             : 3.846e-54
+      5 :    24 : -1027/1050     : 4.089e-19
+      6 :    20 : 73/90          : 6.814e-19
+     10 :    24 : 1573/1050      : 4.089e-19
+  WALL (order 3) is EXACTLY -127/90, as R40 states               PASS
+  WALL (order 6) is EXACTLY +73/90, as R40 states                PASS
+  WALL PAIR sums to EXACTLY -3/5, as R40 states                  PASS
+  Clifford class (order 4) sum is EXACTLY -1 as a rational       PASS
+  all seven class sums total EXACTLY 0 (mean-subtraction, in rationals) PASS
+  ⚑ COMMON DENOMINATOR OF ALL SEVEN CLASS SUMS = 3150
+    = 2.3^2.5^2.7 -- so the order-3/6 WALLS are the only classes on /90,
+    and a 7 enters through the order-5/10 classes (/1050). R40 printed the
+    two that are on /90; I generalised that to all seven and was wrong.
+  common denominator is exactly 3150 = 2.3^2.5^2.7               PASS
+  the ITERATE reproduces every exact class sum to < 1e-9, all classes PASS
+
+=== WHAT THIS DISPROVES =================================================
+  MY OWN CAVEAT: "C7 is a GLOBAL LINEAR SOLVE, not holonomic."
+  ⇒ THE SOLVE IS AN OPTIMISATION, NOT THE DEFINITION. The source is
+    SUM_k P^k (e-u): twelve wire permutations and twelve adds per hop,
+    contracting at phi/2, landing on the same EXACT RATIONALS.
+  ⇒ THE INVERSE WAS NEVER IN THE PHYSICS. IT WAS IN MY METHOD.
+
+  gates: 26/26
+C7_ITERATION_VERIFIED
