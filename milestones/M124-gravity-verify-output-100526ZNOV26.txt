@@ -1,0 +1,20 @@
+EDGE-LINK DEVELOPMENT over EVERY edge of the 600-cell
+doc: 5 cyclically-ordered common neighbours, Re(P) = -1/2, tr R = 0, theta = 120 deg
+
+  edges found = 720   (doc says 720)
+  link SIZE census      = {5: 720}   (doc says 5)
+  links not a single cycle = 0
+  Re(P) census          = {-0.5: 720}      (doc says -0.5)
+  theta_dev census      = {120.0: 720}   (doc says 120.0)
+
+  [PASS] Re(P) = -1/2 on every edge
+  [PASS] theta_dev = 120 deg = 2pi/3 on every edge
+
+  CONTROL index-order (NOT cyclic) on edge (0, 1): Re = +0.809017  theta = 72.0000 deg   (must NOT be 120)
+
+  => Lambda = 2pi/3 REGENERATED FROM MY OWN 120 VERTICES.
+     kappa = 1/4*(2pi/3)^2 = 1.096622711   (doc: 1.096623)
+     (pi/3)^2              = 1.096622711
+     gap = 1/(2 phi^2) = 0.190983006
+     G_nat = kappa/gap = 5.741991062   (doc: 5.741991 = 2 phi^2 pi^2/9)
+     2 phi^2 pi^2 / 9  = 5.741991062
