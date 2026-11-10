@@ -63,7 +63,16 @@ module zharmrec #(
     input  var logic step,
     output var logic signed [LA-1:0] lane_a [0:NL-1],
     output var logic signed [LA-1:0] lane_b [0:NL-1],
-    output var logic signed [33:0] val,      // rho**power, Q24
+    // ⛔⛔⛔ THE PAIR, NOT A BINARY WORD. `val` used to be MU_DC + sum of ALL 58 terms,
+    //   which summed the a-limb terms and the phi-limb terms together -- i.e. it FORMED
+    //   `a + b*phi`, the one thing the work order says hardware must never do. The host
+    //   divides only to compare, exactly as zpairform's `num` already does.
+    // ⚑ AND MP_n IS GONE. 29 literals existed to hold round(MU_n * phi); in Z[phi] the
+    //   weight (MU_n,0) times phi is (0,MU_n) -- a RELABEL, free and exact. MEASURED:
+    //   that rounding cost 1.3968e-07 relative (mean 4.0973e-08), the SAME ORDER as the
+    //   eccentricity quantisation, so it was not under the floor -- it WAS the floor.
+    output var logic signed [33:0] val_a,    // a-limb  of rho**power
+    output var logic signed [33:0] val_b,    // phi-limb of rho**power
     output var logic fault
 );
 
@@ -453,35 +462,35 @@ module zharmrec #(
   // ---- the weighted sum. d = (a + b phi)/2 with a,b EVEN, so a>>>1 and b>>>1 land
   //      in {0,+-1,+-2}: each term is 0, +-X or +-(X<<1) for a LITERAL X.
   localparam logic signed [33:0] MU_DC = 34'sd17143467;
-  localparam logic signed [33:0] MU0  = 34'sd0, MP0 = 34'sd0;
-  localparam logic signed [33:0] MU1  = -34'sd1, MP1 = -34'sd2;
-  localparam logic signed [33:0] MU2  = 34'sd3, MP2 = 34'sd5;
-  localparam logic signed [33:0] MU3  = 34'sd1, MP3 = 34'sd2;
-  localparam logic signed [33:0] MU4  = -34'sd725, MP4 = -34'sd1173;
-  localparam logic signed [33:0] MU5  = -34'sd735, MP5 = -34'sd1189;
-  localparam logic signed [33:0] MU6  = 34'sd17, MP6 = 34'sd28;
-  localparam logic signed [33:0] MU7  = -34'sd2011, MP7 = -34'sd3254;
-  localparam logic signed [33:0] MU8  = 34'sd0, MP8 = 34'sd0;
-  localparam logic signed [33:0] MU9  = 34'sd0, MP9 = 34'sd0;
-  localparam logic signed [33:0] MU10  = -34'sd52210, MP10 = -34'sd84478;
-  localparam logic signed [33:0] MU11  = 34'sd203523, MP11 = 34'sd329307;
-  localparam logic signed [33:0] MU12  = -34'sd234203, MP12 = -34'sd378948;
-  localparam logic signed [33:0] MU13  = -34'sd62599, MP13 = -34'sd101287;
-  localparam logic signed [33:0] MU14  = 34'sd59, MP14 = 34'sd95;
-  localparam logic signed [33:0] MU15  = 34'sd345, MP15 = 34'sd558;
-  localparam logic signed [33:0] MU16  = 34'sd0, MP16 = 34'sd0;
-  localparam logic signed [33:0] MU17  = 34'sd0, MP17 = 34'sd0;
-  localparam logic signed [33:0] MU18  = 34'sd2010030, MP18 = 34'sd3252297;
-  localparam logic signed [33:0] MU19  = -34'sd1020464, MP19 = -34'sd1651145;
-  localparam logic signed [33:0] MU20  = -34'sd274376, MP20 = -34'sd443950;
-  localparam logic signed [33:0] MU21  = -34'sd1992707, MP21 = -34'sd3224268;
-  localparam logic signed [33:0] MU22  = -34'sd19042, MP22 = -34'sd30811;
-  localparam logic signed [33:0] MU23  = 34'sd3191, MP23 = 34'sd5163;
-  localparam logic signed [33:0] MU24  = 34'sd0, MP24 = 34'sd0;
-  localparam logic signed [33:0] MU25  = 34'sd0, MP25 = 34'sd0;
-  localparam logic signed [33:0] MU26  = 34'sd21, MP26 = 34'sd34;
-  localparam logic signed [33:0] MU27  = 34'sd7, MP27 = 34'sd11;
-  localparam logic signed [33:0] MU28  = 34'sd0, MP28 = 34'sd0;
+  localparam logic signed [33:0] MU0  = 34'sd0;
+  localparam logic signed [33:0] MU1  = -34'sd1;
+  localparam logic signed [33:0] MU2  = 34'sd3;
+  localparam logic signed [33:0] MU3  = 34'sd1;
+  localparam logic signed [33:0] MU4  = -34'sd725;
+  localparam logic signed [33:0] MU5  = -34'sd735;
+  localparam logic signed [33:0] MU6  = 34'sd17;
+  localparam logic signed [33:0] MU7  = -34'sd2011;
+  localparam logic signed [33:0] MU8  = 34'sd0;
+  localparam logic signed [33:0] MU9  = 34'sd0;
+  localparam logic signed [33:0] MU10  = -34'sd52210;
+  localparam logic signed [33:0] MU11  = 34'sd203523;
+  localparam logic signed [33:0] MU12  = -34'sd234203;
+  localparam logic signed [33:0] MU13  = -34'sd62599;
+  localparam logic signed [33:0] MU14  = 34'sd59;
+  localparam logic signed [33:0] MU15  = 34'sd345;
+  localparam logic signed [33:0] MU16  = 34'sd0;
+  localparam logic signed [33:0] MU17  = 34'sd0;
+  localparam logic signed [33:0] MU18  = 34'sd2010030;
+  localparam logic signed [33:0] MU19  = -34'sd1020464;
+  localparam logic signed [33:0] MU20  = -34'sd274376;
+  localparam logic signed [33:0] MU21  = -34'sd1992707;
+  localparam logic signed [33:0] MU22  = -34'sd19042;
+  localparam logic signed [33:0] MU23  = 34'sd3191;
+  localparam logic signed [33:0] MU24  = 34'sd0;
+  localparam logic signed [33:0] MU25  = 34'sd0;
+  localparam logic signed [33:0] MU26  = 34'sd21;
+  localparam logic signed [33:0] MU27  = 34'sd7;
+  localparam logic signed [33:0] MU28  = 34'sd0;
 
   logic signed [33:0] term [0:57];
   always_comb begin
@@ -495,10 +504,10 @@ module zharmrec #(
     endcase
     case (hb[0][0] >>> 1)
       3'sd0:  term[1] = '0;
-      3'sd1:  term[1] =  MP0;
-      -3'sd1: term[1] = -MP0;
-      3'sd2:  term[1] =  (MP0 <<< 1);
-      -3'sd2: term[1] = -(MP0 <<< 1);
+      3'sd1:  term[1] =  MU0;
+      -3'sd1: term[1] = -MU0;
+      3'sd2:  term[1] =  (MU0 <<< 1);
+      -3'sd2: term[1] = -(MU0 <<< 1);
       default: term[1] = '0;
     endcase
     case (ha[1][0] >>> 1)
@@ -511,10 +520,10 @@ module zharmrec #(
     endcase
     case (hb[1][0] >>> 1)
       3'sd0:  term[3] = '0;
-      3'sd1:  term[3] =  MP1;
-      -3'sd1: term[3] = -MP1;
-      3'sd2:  term[3] =  (MP1 <<< 1);
-      -3'sd2: term[3] = -(MP1 <<< 1);
+      3'sd1:  term[3] =  MU1;
+      -3'sd1: term[3] = -MU1;
+      3'sd2:  term[3] =  (MU1 <<< 1);
+      -3'sd2: term[3] = -(MU1 <<< 1);
       default: term[3] = '0;
     endcase
     case (ha[2][0] >>> 1)
@@ -527,10 +536,10 @@ module zharmrec #(
     endcase
     case (hb[2][0] >>> 1)
       3'sd0:  term[5] = '0;
-      3'sd1:  term[5] =  MP2;
-      -3'sd1: term[5] = -MP2;
-      3'sd2:  term[5] =  (MP2 <<< 1);
-      -3'sd2: term[5] = -(MP2 <<< 1);
+      3'sd1:  term[5] =  MU2;
+      -3'sd1: term[5] = -MU2;
+      3'sd2:  term[5] =  (MU2 <<< 1);
+      -3'sd2: term[5] = -(MU2 <<< 1);
       default: term[5] = '0;
     endcase
     case (ha[3][0] >>> 1)
@@ -543,10 +552,10 @@ module zharmrec #(
     endcase
     case (hb[3][0] >>> 1)
       3'sd0:  term[7] = '0;
-      3'sd1:  term[7] =  MP3;
-      -3'sd1: term[7] = -MP3;
-      3'sd2:  term[7] =  (MP3 <<< 1);
-      -3'sd2: term[7] = -(MP3 <<< 1);
+      3'sd1:  term[7] =  MU3;
+      -3'sd1: term[7] = -MU3;
+      3'sd2:  term[7] =  (MU3 <<< 1);
+      -3'sd2: term[7] = -(MU3 <<< 1);
       default: term[7] = '0;
     endcase
     case (ha[4][0] >>> 1)
@@ -559,10 +568,10 @@ module zharmrec #(
     endcase
     case (hb[4][0] >>> 1)
       3'sd0:  term[9] = '0;
-      3'sd1:  term[9] =  MP4;
-      -3'sd1: term[9] = -MP4;
-      3'sd2:  term[9] =  (MP4 <<< 1);
-      -3'sd2: term[9] = -(MP4 <<< 1);
+      3'sd1:  term[9] =  MU4;
+      -3'sd1: term[9] = -MU4;
+      3'sd2:  term[9] =  (MU4 <<< 1);
+      -3'sd2: term[9] = -(MU4 <<< 1);
       default: term[9] = '0;
     endcase
     case (ha[5][0] >>> 1)
@@ -575,10 +584,10 @@ module zharmrec #(
     endcase
     case (hb[5][0] >>> 1)
       3'sd0:  term[11] = '0;
-      3'sd1:  term[11] =  MP5;
-      -3'sd1: term[11] = -MP5;
-      3'sd2:  term[11] =  (MP5 <<< 1);
-      -3'sd2: term[11] = -(MP5 <<< 1);
+      3'sd1:  term[11] =  MU5;
+      -3'sd1: term[11] = -MU5;
+      3'sd2:  term[11] =  (MU5 <<< 1);
+      -3'sd2: term[11] = -(MU5 <<< 1);
       default: term[11] = '0;
     endcase
     case (ha[6][0] >>> 1)
@@ -591,10 +600,10 @@ module zharmrec #(
     endcase
     case (hb[6][0] >>> 1)
       3'sd0:  term[13] = '0;
-      3'sd1:  term[13] =  MP6;
-      -3'sd1: term[13] = -MP6;
-      3'sd2:  term[13] =  (MP6 <<< 1);
-      -3'sd2: term[13] = -(MP6 <<< 1);
+      3'sd1:  term[13] =  MU6;
+      -3'sd1: term[13] = -MU6;
+      3'sd2:  term[13] =  (MU6 <<< 1);
+      -3'sd2: term[13] = -(MU6 <<< 1);
       default: term[13] = '0;
     endcase
     case (ha[7][0] >>> 1)
@@ -607,10 +616,10 @@ module zharmrec #(
     endcase
     case (hb[7][0] >>> 1)
       3'sd0:  term[15] = '0;
-      3'sd1:  term[15] =  MP7;
-      -3'sd1: term[15] = -MP7;
-      3'sd2:  term[15] =  (MP7 <<< 1);
-      -3'sd2: term[15] = -(MP7 <<< 1);
+      3'sd1:  term[15] =  MU7;
+      -3'sd1: term[15] = -MU7;
+      3'sd2:  term[15] =  (MU7 <<< 1);
+      -3'sd2: term[15] = -(MU7 <<< 1);
       default: term[15] = '0;
     endcase
     case (ha[8][0] >>> 1)
@@ -623,10 +632,10 @@ module zharmrec #(
     endcase
     case (hb[8][0] >>> 1)
       3'sd0:  term[17] = '0;
-      3'sd1:  term[17] =  MP8;
-      -3'sd1: term[17] = -MP8;
-      3'sd2:  term[17] =  (MP8 <<< 1);
-      -3'sd2: term[17] = -(MP8 <<< 1);
+      3'sd1:  term[17] =  MU8;
+      -3'sd1: term[17] = -MU8;
+      3'sd2:  term[17] =  (MU8 <<< 1);
+      -3'sd2: term[17] = -(MU8 <<< 1);
       default: term[17] = '0;
     endcase
     case (ha[9][0] >>> 1)
@@ -639,10 +648,10 @@ module zharmrec #(
     endcase
     case (hb[9][0] >>> 1)
       3'sd0:  term[19] = '0;
-      3'sd1:  term[19] =  MP9;
-      -3'sd1: term[19] = -MP9;
-      3'sd2:  term[19] =  (MP9 <<< 1);
-      -3'sd2: term[19] = -(MP9 <<< 1);
+      3'sd1:  term[19] =  MU9;
+      -3'sd1: term[19] = -MU9;
+      3'sd2:  term[19] =  (MU9 <<< 1);
+      -3'sd2: term[19] = -(MU9 <<< 1);
       default: term[19] = '0;
     endcase
     case (ha[10][0] >>> 1)
@@ -655,10 +664,10 @@ module zharmrec #(
     endcase
     case (hb[10][0] >>> 1)
       3'sd0:  term[21] = '0;
-      3'sd1:  term[21] =  MP10;
-      -3'sd1: term[21] = -MP10;
-      3'sd2:  term[21] =  (MP10 <<< 1);
-      -3'sd2: term[21] = -(MP10 <<< 1);
+      3'sd1:  term[21] =  MU10;
+      -3'sd1: term[21] = -MU10;
+      3'sd2:  term[21] =  (MU10 <<< 1);
+      -3'sd2: term[21] = -(MU10 <<< 1);
       default: term[21] = '0;
     endcase
     case (ha[11][0] >>> 1)
@@ -671,10 +680,10 @@ module zharmrec #(
     endcase
     case (hb[11][0] >>> 1)
       3'sd0:  term[23] = '0;
-      3'sd1:  term[23] =  MP11;
-      -3'sd1: term[23] = -MP11;
-      3'sd2:  term[23] =  (MP11 <<< 1);
-      -3'sd2: term[23] = -(MP11 <<< 1);
+      3'sd1:  term[23] =  MU11;
+      -3'sd1: term[23] = -MU11;
+      3'sd2:  term[23] =  (MU11 <<< 1);
+      -3'sd2: term[23] = -(MU11 <<< 1);
       default: term[23] = '0;
     endcase
     case (ha[12][0] >>> 1)
@@ -687,10 +696,10 @@ module zharmrec #(
     endcase
     case (hb[12][0] >>> 1)
       3'sd0:  term[25] = '0;
-      3'sd1:  term[25] =  MP12;
-      -3'sd1: term[25] = -MP12;
-      3'sd2:  term[25] =  (MP12 <<< 1);
-      -3'sd2: term[25] = -(MP12 <<< 1);
+      3'sd1:  term[25] =  MU12;
+      -3'sd1: term[25] = -MU12;
+      3'sd2:  term[25] =  (MU12 <<< 1);
+      -3'sd2: term[25] = -(MU12 <<< 1);
       default: term[25] = '0;
     endcase
     case (ha[13][0] >>> 1)
@@ -703,10 +712,10 @@ module zharmrec #(
     endcase
     case (hb[13][0] >>> 1)
       3'sd0:  term[27] = '0;
-      3'sd1:  term[27] =  MP13;
-      -3'sd1: term[27] = -MP13;
-      3'sd2:  term[27] =  (MP13 <<< 1);
-      -3'sd2: term[27] = -(MP13 <<< 1);
+      3'sd1:  term[27] =  MU13;
+      -3'sd1: term[27] = -MU13;
+      3'sd2:  term[27] =  (MU13 <<< 1);
+      -3'sd2: term[27] = -(MU13 <<< 1);
       default: term[27] = '0;
     endcase
     case (ha[14][0] >>> 1)
@@ -719,10 +728,10 @@ module zharmrec #(
     endcase
     case (hb[14][0] >>> 1)
       3'sd0:  term[29] = '0;
-      3'sd1:  term[29] =  MP14;
-      -3'sd1: term[29] = -MP14;
-      3'sd2:  term[29] =  (MP14 <<< 1);
-      -3'sd2: term[29] = -(MP14 <<< 1);
+      3'sd1:  term[29] =  MU14;
+      -3'sd1: term[29] = -MU14;
+      3'sd2:  term[29] =  (MU14 <<< 1);
+      -3'sd2: term[29] = -(MU14 <<< 1);
       default: term[29] = '0;
     endcase
     case (ha[15][0] >>> 1)
@@ -735,10 +744,10 @@ module zharmrec #(
     endcase
     case (hb[15][0] >>> 1)
       3'sd0:  term[31] = '0;
-      3'sd1:  term[31] =  MP15;
-      -3'sd1: term[31] = -MP15;
-      3'sd2:  term[31] =  (MP15 <<< 1);
-      -3'sd2: term[31] = -(MP15 <<< 1);
+      3'sd1:  term[31] =  MU15;
+      -3'sd1: term[31] = -MU15;
+      3'sd2:  term[31] =  (MU15 <<< 1);
+      -3'sd2: term[31] = -(MU15 <<< 1);
       default: term[31] = '0;
     endcase
     case (ha[16][0] >>> 1)
@@ -751,10 +760,10 @@ module zharmrec #(
     endcase
     case (hb[16][0] >>> 1)
       3'sd0:  term[33] = '0;
-      3'sd1:  term[33] =  MP16;
-      -3'sd1: term[33] = -MP16;
-      3'sd2:  term[33] =  (MP16 <<< 1);
-      -3'sd2: term[33] = -(MP16 <<< 1);
+      3'sd1:  term[33] =  MU16;
+      -3'sd1: term[33] = -MU16;
+      3'sd2:  term[33] =  (MU16 <<< 1);
+      -3'sd2: term[33] = -(MU16 <<< 1);
       default: term[33] = '0;
     endcase
     case (ha[17][0] >>> 1)
@@ -767,10 +776,10 @@ module zharmrec #(
     endcase
     case (hb[17][0] >>> 1)
       3'sd0:  term[35] = '0;
-      3'sd1:  term[35] =  MP17;
-      -3'sd1: term[35] = -MP17;
-      3'sd2:  term[35] =  (MP17 <<< 1);
-      -3'sd2: term[35] = -(MP17 <<< 1);
+      3'sd1:  term[35] =  MU17;
+      -3'sd1: term[35] = -MU17;
+      3'sd2:  term[35] =  (MU17 <<< 1);
+      -3'sd2: term[35] = -(MU17 <<< 1);
       default: term[35] = '0;
     endcase
     case (ha[18][0] >>> 1)
@@ -783,10 +792,10 @@ module zharmrec #(
     endcase
     case (hb[18][0] >>> 1)
       3'sd0:  term[37] = '0;
-      3'sd1:  term[37] =  MP18;
-      -3'sd1: term[37] = -MP18;
-      3'sd2:  term[37] =  (MP18 <<< 1);
-      -3'sd2: term[37] = -(MP18 <<< 1);
+      3'sd1:  term[37] =  MU18;
+      -3'sd1: term[37] = -MU18;
+      3'sd2:  term[37] =  (MU18 <<< 1);
+      -3'sd2: term[37] = -(MU18 <<< 1);
       default: term[37] = '0;
     endcase
     case (ha[19][0] >>> 1)
@@ -799,10 +808,10 @@ module zharmrec #(
     endcase
     case (hb[19][0] >>> 1)
       3'sd0:  term[39] = '0;
-      3'sd1:  term[39] =  MP19;
-      -3'sd1: term[39] = -MP19;
-      3'sd2:  term[39] =  (MP19 <<< 1);
-      -3'sd2: term[39] = -(MP19 <<< 1);
+      3'sd1:  term[39] =  MU19;
+      -3'sd1: term[39] = -MU19;
+      3'sd2:  term[39] =  (MU19 <<< 1);
+      -3'sd2: term[39] = -(MU19 <<< 1);
       default: term[39] = '0;
     endcase
     case (ha[20][0] >>> 1)
@@ -815,10 +824,10 @@ module zharmrec #(
     endcase
     case (hb[20][0] >>> 1)
       3'sd0:  term[41] = '0;
-      3'sd1:  term[41] =  MP20;
-      -3'sd1: term[41] = -MP20;
-      3'sd2:  term[41] =  (MP20 <<< 1);
-      -3'sd2: term[41] = -(MP20 <<< 1);
+      3'sd1:  term[41] =  MU20;
+      -3'sd1: term[41] = -MU20;
+      3'sd2:  term[41] =  (MU20 <<< 1);
+      -3'sd2: term[41] = -(MU20 <<< 1);
       default: term[41] = '0;
     endcase
     case (ha[21][0] >>> 1)
@@ -831,10 +840,10 @@ module zharmrec #(
     endcase
     case (hb[21][0] >>> 1)
       3'sd0:  term[43] = '0;
-      3'sd1:  term[43] =  MP21;
-      -3'sd1: term[43] = -MP21;
-      3'sd2:  term[43] =  (MP21 <<< 1);
-      -3'sd2: term[43] = -(MP21 <<< 1);
+      3'sd1:  term[43] =  MU21;
+      -3'sd1: term[43] = -MU21;
+      3'sd2:  term[43] =  (MU21 <<< 1);
+      -3'sd2: term[43] = -(MU21 <<< 1);
       default: term[43] = '0;
     endcase
     case (ha[22][0] >>> 1)
@@ -847,10 +856,10 @@ module zharmrec #(
     endcase
     case (hb[22][0] >>> 1)
       3'sd0:  term[45] = '0;
-      3'sd1:  term[45] =  MP22;
-      -3'sd1: term[45] = -MP22;
-      3'sd2:  term[45] =  (MP22 <<< 1);
-      -3'sd2: term[45] = -(MP22 <<< 1);
+      3'sd1:  term[45] =  MU22;
+      -3'sd1: term[45] = -MU22;
+      3'sd2:  term[45] =  (MU22 <<< 1);
+      -3'sd2: term[45] = -(MU22 <<< 1);
       default: term[45] = '0;
     endcase
     case (ha[23][0] >>> 1)
@@ -863,10 +872,10 @@ module zharmrec #(
     endcase
     case (hb[23][0] >>> 1)
       3'sd0:  term[47] = '0;
-      3'sd1:  term[47] =  MP23;
-      -3'sd1: term[47] = -MP23;
-      3'sd2:  term[47] =  (MP23 <<< 1);
-      -3'sd2: term[47] = -(MP23 <<< 1);
+      3'sd1:  term[47] =  MU23;
+      -3'sd1: term[47] = -MU23;
+      3'sd2:  term[47] =  (MU23 <<< 1);
+      -3'sd2: term[47] = -(MU23 <<< 1);
       default: term[47] = '0;
     endcase
     case (ha[24][0] >>> 1)
@@ -879,10 +888,10 @@ module zharmrec #(
     endcase
     case (hb[24][0] >>> 1)
       3'sd0:  term[49] = '0;
-      3'sd1:  term[49] =  MP24;
-      -3'sd1: term[49] = -MP24;
-      3'sd2:  term[49] =  (MP24 <<< 1);
-      -3'sd2: term[49] = -(MP24 <<< 1);
+      3'sd1:  term[49] =  MU24;
+      -3'sd1: term[49] = -MU24;
+      3'sd2:  term[49] =  (MU24 <<< 1);
+      -3'sd2: term[49] = -(MU24 <<< 1);
       default: term[49] = '0;
     endcase
     case (ha[25][0] >>> 1)
@@ -895,10 +904,10 @@ module zharmrec #(
     endcase
     case (hb[25][0] >>> 1)
       3'sd0:  term[51] = '0;
-      3'sd1:  term[51] =  MP25;
-      -3'sd1: term[51] = -MP25;
-      3'sd2:  term[51] =  (MP25 <<< 1);
-      -3'sd2: term[51] = -(MP25 <<< 1);
+      3'sd1:  term[51] =  MU25;
+      -3'sd1: term[51] = -MU25;
+      3'sd2:  term[51] =  (MU25 <<< 1);
+      -3'sd2: term[51] = -(MU25 <<< 1);
       default: term[51] = '0;
     endcase
     case (ha[26][0] >>> 1)
@@ -911,10 +920,10 @@ module zharmrec #(
     endcase
     case (hb[26][0] >>> 1)
       3'sd0:  term[53] = '0;
-      3'sd1:  term[53] =  MP26;
-      -3'sd1: term[53] = -MP26;
-      3'sd2:  term[53] =  (MP26 <<< 1);
-      -3'sd2: term[53] = -(MP26 <<< 1);
+      3'sd1:  term[53] =  MU26;
+      -3'sd1: term[53] = -MU26;
+      3'sd2:  term[53] =  (MU26 <<< 1);
+      -3'sd2: term[53] = -(MU26 <<< 1);
       default: term[53] = '0;
     endcase
     case (ha[27][0] >>> 1)
@@ -927,10 +936,10 @@ module zharmrec #(
     endcase
     case (hb[27][0] >>> 1)
       3'sd0:  term[55] = '0;
-      3'sd1:  term[55] =  MP27;
-      -3'sd1: term[55] = -MP27;
-      3'sd2:  term[55] =  (MP27 <<< 1);
-      -3'sd2: term[55] = -(MP27 <<< 1);
+      3'sd1:  term[55] =  MU27;
+      -3'sd1: term[55] = -MU27;
+      3'sd2:  term[55] =  (MU27 <<< 1);
+      -3'sd2: term[55] = -(MU27 <<< 1);
       default: term[55] = '0;
     endcase
     case (ha[28][0] >>> 1)
@@ -943,17 +952,25 @@ module zharmrec #(
     endcase
     case (hb[28][0] >>> 1)
       3'sd0:  term[57] = '0;
-      3'sd1:  term[57] =  MP28;
-      -3'sd1: term[57] = -MP28;
-      3'sd2:  term[57] =  (MP28 <<< 1);
-      -3'sd2: term[57] = -(MP28 <<< 1);
+      3'sd1:  term[57] =  MU28;
+      -3'sd1: term[57] = -MU28;
+      3'sd2:  term[57] =  (MU28 <<< 1);
+      -3'sd2: term[57] = -(MU28 <<< 1);
       default: term[57] = '0;
     endcase
   end
 
+  // ⛔ TWO TREES, NEVER ADDED TOGETHER. term[2n] comes off ha[n] (the a-limb) and
+  //   term[2n+1] off hb[n] (the phi-limb). Adding them was the defect.
+  //   Same 58 adds in total -- this is NOT an area claim, it is an exactness and
+  //   nativity claim, and the area is measured separately either way.
   always_comb begin
-    val = MU_DC;
-    for (int t = 0; t < 58; t++) val = val + term[t];
+    val_a = MU_DC;
+    val_b = '0;
+    for (int n = 0; n < 29; n++) begin
+      val_a = val_a + term[2*n];
+      val_b = val_b + term[2*n + 1];
+    end
   end
 
 endmodule

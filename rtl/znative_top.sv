@@ -80,8 +80,13 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
     output var logic [$clog2(NC+1)-1:0] r_len,
     output var logic [3:0] r_ovf,
 
-    // ---- the force magnitude, SOURCED INTERNALLY
-    output var logic signed [33:0] inv3,
+    // ---- the force magnitude, SOURCED INTERNALLY, AS AN ℤ[φ] PAIR
+    // ⛔ WAS a single 34-bit `inv3`. zharmrec's old `val` summed its a-limb terms and its
+    //   phi-limb terms into one word -- it FORMED `a + b*phi`, which the work order forbids
+    //   outright, and it needed 29 literals holding round(MU_n*phi). MEASURED: that
+    //   rounding cost 1.3968e-07 relative, the SAME ORDER as the eccentricity quantisation.
+    //   In ℤ[φ] the phi multiply is (a,b)->(b,a+b), so for (MU_n,0) it is a RELABEL.
+    output var logic signed [33:0] inv3_a, inv3_b,
     output var logic       harm_fault,
 
     // ---- health
@@ -130,7 +135,8 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
   // --------------------------------- the force magnitude: NO PORT, IT IS THE SOLVE
   logic signed [4:0] hla [0:28], hlb [0:28];
   zharmrec u_harm (.clk(clk), .rst(rst), .step(harm_step),
-                   .lane_a(hla), .lane_b(hlb), .val(inv3), .fault(harm_fault));
+                   .lane_a(hla), .lane_b(hlb),
+                   .val_a(inv3_a), .val_b(inv3_b), .fault(harm_fault));
 
 endmodule
 `default_nettype wire

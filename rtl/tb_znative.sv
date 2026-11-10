@@ -30,7 +30,7 @@ module tb_znative;
   wire signed [17:0] znum [0:7];
   wire signed [W-1:0] r_a, r_b;
   wire [$clog2(NC+1)-1:0] r_len;
-  wire signed [33:0] inv3;
+  wire signed [33:0] inv3_a, inv3_b;   // the force magnitude as an Z[phi] PAIR
   // ⛔⛔⛔ THE HIERARCHICAL PROBE IS DELETED AND THAT IS THE POINT.
   //   I had written here: "probe them hierarchically rather than adding ports I would
   //   then have to justify." MEASURED CONSEQUENCE: with no reader, `xelab -debug off`
@@ -53,7 +53,7 @@ module tb_znative;
     .znum(znum), .pair_coincide(pair_coincide), .pair_exact_fail(pair_exact_fail),
     .arm_u(pu), .arm_d(pd), .arm_sum(psum), .arm_dif(pdif),
     .r_a(r_a), .r_b(r_b), .r_len(r_len), .r_ovf(r_ovf),
-    .inv3(inv3), .harm_fault(harm_fault), .exact_fail(exact_fail));
+    .inv3_a(inv3_a), .inv3_b(inv3_b), .harm_fault(harm_fault), .exact_fail(exact_fail));
 
   always #5 clk = ~clk;
 
@@ -130,7 +130,10 @@ module tb_znative;
     $display("ZNT_ANTI    C^15 == antipode of the start on clock 0 : %0d", anti_ok);
     $display("ZNT_HEALTH  exact_fail=%0d seam_fault=%0d harm_fault=%0d pair_exact_fail=%0b",
              ex_fail, sf_fail, hf_fail, pair_exact_fail);
-    $display("ZNT_SAMPLE  inv3=%0d  znum0=%0d,%0d  r_len=%0d", inv3, znum[0], znum[1], r_len);
+    // the pair is printed as TWO LIMBS and never summed -- forming a+b*phi here
+    // would reintroduce in the testbench exactly what I removed from the RTL.
+    $display("ZNT_SAMPLE  inv3=(%0d,%0d)  znum0=%0d,%0d  r_len=%0d",
+             inv3_a, inv3_b, znum[0], znum[1], r_len);
 
     if (seam_cnt[0]+seam_cnt[1]+seam_cnt[2]+seam_cnt[3] == 30
         && n_above == 45 && n_bal == 30 && n_below == 45
