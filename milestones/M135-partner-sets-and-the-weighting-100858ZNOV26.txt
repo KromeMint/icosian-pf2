@@ -1,0 +1,64 @@
+=== PARTNER SET 1: THE EDGE-LINK 5-CYCLE (metric / gravity) ===
+  shell dot 0.809016994 == phi/2 ? True   edges 720
+  common neighbours per edge: {5: 720}   R12 says EXACTLY 5: True
+  5 common neighbours form a CLOSED 5-cycle: 720/720
+  Re(P) census {-0.5: 720}
+  ⛔ GATE R12a -- Re(P) = -1/2 on ALL 720: True
+     theta_dev = fold(2*arccos(-1/2)) = 120.0000 deg;  Lambda = 120.0000 deg
+  element order of P: {3: 720}   R12 'order-3 for the metric sector': True
+  PROPER holonomy Re {1.0: 720}  (must be 1.0 = FLAT): True
+  shell descent [0.809016994, 0.5, 0.309016994, 0.0, -0.5]
+  ⛔ GATE R12b -- R12's stated phi/2 -> 1/2 -> 1/(2phi) -> 0 -> -1/2: True
+
+=== PARTNER SET 2: THE TRIANGLE (Dirac) ===
+  oriented triangles counted: 7200  (R12 prints 3600; mine is 2x that, an
+    apex/orientation counting convention, not a conflict)
+  Re(P) census {0.809016994: 7200}
+  ⛔ GATE R12c -- Re(P) = cos36 = phi/2 on all: True   theta_dev = 72.0000 deg
+  element order of P: {10: 7200}   R12 'order-5/10 for Dirac': True
+
+=== THE WEIGHTING, PART 1: R9's SHELL SPREADING ===
+  hop-shell sizes from the identity, shells 1..5: [12, 32, 42, 32, 1]
+  ⛔ GATE R9 -- R9's stated {12, 32, 42, 32, 1}: True   diameter 5
+    shell 0 ( 1 nodes): element orders {1: 1}
+    shell 1 (12 nodes): element orders {10: 12}
+    shell 2 (32 nodes): element orders {5: 12, 6: 20}
+    shell 3 (42 nodes): element orders {4: 30, 10: 12}
+    shell 4 (32 nodes): element orders {3: 20, 5: 12}
+    shell 5 ( 1 nodes): element orders {2: 1}
+  ⚑ R15: 'in vacuum the deficit field takes its uniform value Lambda' --
+    so theta_dev = 120 deg on EVERY edge-link IS THE VACUUM. rho_hat is a
+    SOURCE term; it was never going to fall out of vacuum geometry alone.
+
+=== THE WEIGHTING, PART 2: rho_hat IS THE TRACE, UP TO SIGN AND GALOIS ===
+  the 9 class traces (w limb, numerator over 2): [(2, 0), (0, 1), (1, 0), (1, -1), (0, 0), (-1, 1), (-1, 0), (0, -1), (-2, 0)]
+  sigma(0,1) = (1, -1) -- which identifies the two order-5/10 trace pairs that
+    sit in DIFFERENT shells and that the table nonetheless gives one value.
+  ORBITS under <negation, Galois>: 4
+    [(0, 1), (1, -1), (-1, 1), (0, -1)]         48 nodes   table value(s) [-12239]  = -10.7001 deg
+    [(1, 0), (-1, 0)]                           40 nodes   table value(s) [5833]  = +5.0996 deg
+    [(0, 0)]                                    30 nodes   table value(s) [16128]  = +14.1001 deg
+    [(2, 0), (-2, 0)]                            2 nodes   table value(s) [-64855]  = -56.7004 deg
+  orbit sizes [2, 30, 40, 48]   the table's partition [2, 30, 40, 48]
+  ⛔ GATE -- partition matches AND each orbit carries exactly ONE value: True
+  ⇒⇒ rho_hat IS A FUNCTION OF THE TRACE, invariant under NEGATION (the
+     antipode) and GALOIS. Nine traces -> five up to sign -> FOUR up to
+     Galois. That IS zforce_class's cls = (b != 0) ? 3 : 2 - |a|, so the
+     w-limb decode is rho_hat's own invariance group, not just a cheap
+     encoding of it.
+
+=== THE CONSTANTS, TWO READINGS OF THE SAME NUMBER ===
+  kappa = (pi/3)^2 = 1.096622711      gap = 1/(2phi^2) = 0.190983006
+  G_nat = kappa/gap        = 5.741991062
+  G_nat = kappa*tau_2      = 5.741991062   with tau_2 = (1/2)(2phi)^2 = 5.236067977
+  ⛔ GATE -- the two readings agree: True
+    (R15's grade line: tau_2 = integrated persistence of the uniquely-owned
+     spinor-2 gap mode, multiplicity 4 = 2^2.)
+
+=== STILL OPEN ===
+  The four MAGNITUDES (-56.7 / +5.1 / +14.1 / -10.7 deg). CLOSED: the
+  partition, its invariance group, both partner sets, both sector angles,
+  Lambda, kappa, gap, G_nat. NOT CLOSED: the scalar map from a trace-orbit
+  to its deficit value. tg_force.py has never existed in git.
+
+  R12_PARTNER_SETS_PASS
