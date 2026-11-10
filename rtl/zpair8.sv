@@ -31,14 +31,35 @@ module zpair8 #(parameter int LW = 3) (
       if (!oku || !okd) exact_fail <= 1'b1;
     end
   end
+  // ⛔⛔⛔ DO NOT READ BACK A VARIABLE THIS BLOCK WRITES. The original line was
+  //     if (diff[k] != '0) coincide = 1'b0;
+  //   which put `diff` in BOTH the read set and the write set of this always_comb, making
+  //   its inferred sensitivity self-referential. MEASURED CONSEQUENCE: `coincide` read
+  //   literally X under `xelab -debug off` and 1 under `-debug typical` -- SAME RTL, SAME
+  //   TB, OPPOSITE VERDICTS. And `if (X)` is false, so an X output reads exactly like a
+  //   clean FAIL. I first blamed signal PRUNING; exporting the arms as ports did not fix
+  //   it, which is what proved the diagnosis wrong.
+  // ⇒ Test THE SOURCES, which this block does not write. Same condition, no
+  //   self-reference, and cheaper: two 3-bit limb compares, not a 4-bit subtract result.
+  //   sum/diff remain exported for downstream -- they were never the defect.
   always_comb begin
-    coincide = 1'b1;
     for (int k = 0; k < 8; k++) begin
       sum[k]  = (LW+1)'(qu[k]) + (LW+1)'(qd[k]);
       diff[k] = (LW+1)'(qu[k]) - (LW+1)'(qd[k]);
-      if (diff[k] != '0) coincide = 1'b0;
     end
   end
+
+  // ⛔ THE SCALAR GETS ITS OWN BLOCK. Writing two unpacked arrays AND a scalar from one
+  //   always_comb is what the `-debug off` NonSizing Optimizer mishandled -- `coincide`
+  //   came out literally X while sum/diff from the SAME block were correct.
+  // ⛔ `!=`, NOT `!==`: case-inequality is NOT SYNTHESISABLE. Both arms load `seed` at
+  //   reset so neither limb is X afterwards.
+  logic meet;
+  always_comb begin
+    meet = 1'b1;
+    for (int k = 0; k < 8; k++) if (qu[k] != qd[k]) meet = 1'b0;
+  end
+  assign coincide = meet;
 endmodule
 
 // ⛔ RESTORE THE DEFAULT. M57: this file's `default_nettype none` LEAKED ACROSS

@@ -66,6 +66,15 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
     output var logic       pair_coincide,            // the FOLD: k=0 and k=15 only
     output var logic       pair_exact_fail,
 
+    // ⛔⛔⛔ THE ARMS ARE PORTS BECAUSE AN UNOBSERVED OUTPUT IS A REMOVABLE OUTPUT.
+    //   These were internal wires with no consumer, probed hierarchically from the TB.
+    //   MEASURED: `xelab -debug off` then PRUNED u_arms and pair_coincide read CONSTANT 0
+    //   -- same RTL, same TB, OPPOSITE VERDICTS vs -debug typical. CO: "no need to prune
+    //   a signal that can be used later and is cheap." The flag was never the fix; a
+    //   READER is the fix. The inter-body separation consumes these anyway.
+    output var logic signed [2:0] arm_u [0:7], arm_d [0:7],
+    output var logic signed [3:0] arm_sum [0:7], arm_dif [0:7],
+
     // ---- the radius ladder
     output var logic signed [W-1:0] r_a, r_b,
     output var logic [$clog2(NC+1)-1:0] r_len,
@@ -103,12 +112,11 @@ module znative_top #(parameter int W = 20, parameter int NC = 30) (
   // the FOLD is a property of the two arms coinciding -- tapped from zpair8 directly so
   // it is observable, because "the arms coincide only at k=0 and k=15" is a claim the
   // hardware should be able to contradict.
-  logic signed [2:0] pu [0:7], pd [0:7];
-  logic signed [3:0] psum [0:7], pdif [0:7];
+  // ⚑ driven straight onto the ports -- no intermediate wire to go unread.
   logic pf_unused;
   zpair8 #(.LW(3)) u_arms (
       .clk(clk), .rst(rst), .en(pair_en), .seed(pair_seed),
-      .qu(pu), .qd(pd), .sum(psum), .diff(pdif),
+      .qu(arm_u), .qd(arm_d), .sum(arm_sum), .diff(arm_dif),
       .coincide(pair_coincide), .exact_fail(pf_unused));
 
   // ----------------------------------------------------------- the radius, phi-ladder

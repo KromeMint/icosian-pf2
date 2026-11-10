@@ -283,10 +283,32 @@ module zharmrec #(
 
   // ---- the fault: a limb outside {0,+-2,+-4} is structurally impossible.
   logic [NL-1:0] bad;
+  // ⚑ EXACT REWRITE, NOT A WEAKENING. {0,2,-2,4,-4} IS PRECISELY "even and in [-4,4]":
+  //   the even integers of [-4,4] are {-4,-2,0,2,4}, the same five values and no others.
+  //   So this is one bit test plus two constant compares instead of five 6-bit equality
+  //   compares -- same predicate, shorter tree. The nine shells put limbs in {0,+-2,+-4},
+  //   which is why those five and not some other set.
+  // ⛔ If this ever has to admit +-6, the magnitude bound changes AND so does the shell
+  //   census it is derived from -- change them together or the check stops meaning anything.
   always_comb
     for (int n = 0; n < NL; n++)
-      bad[n] = !((na[n] inside {0, 2, -2, 4, -4}) && (nb[n] inside {0, 2, -2, 4, -4}));
+      bad[n] = (na[n][0] != 1'b0) || (nb[n][0] != 1'b0)
+             || (na[n] > 6'sd4) || (na[n] < -6'sd4)
+             || (nb[n] > 6'sd4) || (nb[n] < -6'sd4);
 
+  // ⛔⛔ THIS CHECK IS LOAD-BEARING AND I NEARLY REMOVED IT. MEASURED: all 400 worst
+  //   paths in znative_top end at fault_r_reg/D (-0.686 ns, 8 levels) while the worst
+  //   NON-fault path is +0.262 ns -- the arithmetic meets 500 MHz and only the diagnostic
+  //   fails. That is M58's shape, where tying off `ovf` was correct BECAUSE IT COULD NOT
+  //   FIRE. THIS ONE CAN: `ha[n][0] <= na[n][LA-1:0]` TRUNCATES 6 bits to LA=5, and
+  //   bad[n] tests na/nb BEFORE the truncation. It guards the truncation. Test the
+  //   registered value instead and it would hide the exact failure it exists to catch.
+  // ⇒ RETIME, DO NOT REMOVE. bad[n] stays put; only the 30-wide OR-REDUCTION is deferred
+  //   one cycle. `fault` is sticky -- nothing acts on it within the cycle.
+  // ⚑ Deferring a reduction is not pruning a signal: bad_r is a REGISTER now, i.e. MORE
+  //   observable than the wire was. CO: "no need to prune a signal that can be used
+  //   later and is cheap."
+  logic [NL-1:0] bad_r;
   logic fault_r;
   always_ff @(posedge clk) begin
     if (rst) begin
@@ -407,6 +429,7 @@ module zharmrec #(
       ha[28][2] <= S28A2; hb[28][2] <= S28B2;
       ha[28][3] <= S28A3; hb[28][3] <= S28B3;
       fault_r <= 1'b0;
+      bad_r   <= '0;
     end else if (step) begin
       for (int n = 0; n < NL; n++) begin
         for (int j = 3; j > 0; j--) begin
@@ -414,7 +437,10 @@ module zharmrec #(
         end
         ha[n][0] <= na[n][LA-1:0]; hb[n][0] <= nb[n][LA-1:0];
       end
-      if (|bad) fault_r <= 1'b1;
+      // ⚑ the per-lane verdict is captured HERE, pre-truncation, exactly as before.
+      //   Only the reduction to one bit happens next cycle.
+      bad_r <= bad;
+      if (|bad_r) fault_r <= 1'b1;
     end
   end
   assign fault = fault_r;

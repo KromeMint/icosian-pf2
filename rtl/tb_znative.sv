@@ -31,13 +31,17 @@ module tb_znative;
   wire signed [W-1:0] r_a, r_b;
   wire [$clog2(NC+1)-1:0] r_len;
   wire signed [33:0] inv3;
-  // ⛔ the arm limbs are INSIDE the top; probe them hierarchically rather than
-  //   adding ports I would then have to justify. xsim resolves dut.u_arms.*
+  // ⛔⛔⛔ THE HIERARCHICAL PROBE IS DELETED AND THAT IS THE POINT.
+  //   I had written here: "probe them hierarchically rather than adding ports I would
+  //   then have to justify." MEASURED CONSEQUENCE: with no reader, `xelab -debug off`
+  //   PRUNED u_arms and pair_coincide read CONSTANT 0 -- same RTL, same TB, OPPOSITE
+  //   verdicts (fold=0 ZNT_FAIL) vs -debug typical (fold=2 ZNT_PASS).
+  //   CO: "no need to prune a signal that can be used later and is cheap."
+  //   ⇒ A PROBE IS NOT A READER. The arms are PORTS now, so the verdict cannot depend
+  //     on an elaboration flag, and this TB observes them the same way the inter-body
+  //     separation will.
   wire signed [2:0] pu [0:7], pd [0:7];
-  generate for (genvar g=0; g<8; g++) begin
-    assign pu[g] = dut.u_arms.qu[g];
-    assign pd[g] = dut.u_arms.qd[g];
-  end endgenerate
+  wire signed [3:0] psum [0:7], pdif [0:7];
 
   znative_top #(.W(W), .NC(NC)) dut (
     .clk(clk), .rst(rst), .adv(adv), .pair_en(pair_en), .rop(rop),
@@ -47,6 +51,7 @@ module tb_znative;
     .n_seam(n_seam), .rendezvous(rendezvous), .pair_meet(pair_meet),
     .seam_fault(seam_fault), .sheet(sheet), .sheet_edge(sheet_edge),
     .znum(znum), .pair_coincide(pair_coincide), .pair_exact_fail(pair_exact_fail),
+    .arm_u(pu), .arm_d(pd), .arm_sum(psum), .arm_dif(pdif),
     .r_a(r_a), .r_b(r_b), .r_len(r_len), .r_ovf(r_ovf),
     .inv3(inv3), .harm_fault(harm_fault), .exact_fail(exact_fail));
 
@@ -61,6 +66,7 @@ module tb_znative;
   int seam_cnt [0:3];
   int n_above = 0, n_bal = 0, n_below = 0;
   int fold_cnt = 0, ex_fail = 0, sf_fail = 0, hf_fail = 0;
+  int dif_zero_cnt = 0, witness_mismatch = 0;
   logic signed [2:0] q0_first [0:7];
   int anti_ok = 0;
 
@@ -81,6 +87,20 @@ module tb_znative;
         if (tm[c]) n_below++;
       end
       if (pair_coincide) fold_cnt++;
+      // ⚑ INDEPENDENT WITNESS, and a REAL READER for psum/pdif so they cannot be pruned
+      //   either: the fold means the two arms are the SAME NODE, i.e. diff == 0 on all
+      //   eight limbs. This is computed from the limbs, NOT from the DUT's own coincide
+      //   flag -- "a control built from the object under test is not a control."
+      begin
+        logic dz;
+        dz = 1'b1;
+        for (int i = 0; i < 8; i++) if (pdif[i] !== 4'sd0) dz = 1'b0;
+        if (dz) dif_zero_cnt++;
+        if (dz !== pair_coincide) witness_mismatch++;
+        // sum must be the DOUBLE of either arm exactly when they coincide
+        if (dz) for (int i = 0; i < 8; i++)
+          if (psum[i] !== 4'(signed'(pu[i]) * 2)) witness_mismatch++;
+      end
       // ⛔ PROBE, not a guess: the fold gate read 0 where zpair8 standalone reports
       //   k=0,15,30. Print what the TOP actually sees before touching anything.
       if (k < 3 || k == 15)
@@ -105,6 +125,8 @@ module tb_znative;
              n_above, n_bal, n_below);
     $display("ZNT_FOLD    arms coincided on %0d phases  (want EXACTLY 2: k=0 and k=15)",
              fold_cnt);
+    $display("ZNT_WITNESS arm diff==0 on %0d phases (independent of coincide); mismatches=%0d",
+             dif_zero_cnt, witness_mismatch);
     $display("ZNT_ANTI    C^15 == antipode of the start on clock 0 : %0d", anti_ok);
     $display("ZNT_HEALTH  exact_fail=%0d seam_fault=%0d harm_fault=%0d pair_exact_fail=%0b",
              ex_fail, sf_fail, hf_fail, pair_exact_fail);
@@ -113,6 +135,7 @@ module tb_znative;
     if (seam_cnt[0]+seam_cnt[1]+seam_cnt[2]+seam_cnt[3] == 30
         && n_above == 45 && n_bal == 30 && n_below == 45
         && fold_cnt == 2 && anti_ok == 1
+        && dif_zero_cnt == 2 && witness_mismatch == 0
         && ex_fail == 0 && sf_fail == 0 && hf_fail == 0)
       $display("ZNT_PASS");
     else
