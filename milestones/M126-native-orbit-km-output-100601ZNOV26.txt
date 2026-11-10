@@ -1,0 +1,29 @@
+================================================================================================
+THE ORBIT IN EXACT NATIVE ARITHMETIC -> KM
+================================================================================================
+  Psi30(t) residual                      = 7.936e-168
+  phi from the ring (2cos36 = p3(t))     = 1.618033988749895
+  (1+sqrt5)/2                            = 1.618033988749895   diff 0.000e+00   ⇒ Z[phi] SUBSET Z[t]
+  projected carrier radius               = 0.320425910085, spread over 30 phases 5.551e-17   ⇒ an EXACT circle
+  plane advance per tick                 = forward +84.000000 deg, inverse -84.000000 deg   ⇒ COUNTER-rotating
+  schedule k = 13m mod 30                = 13*84 = 12.000000 deg/step
+  FOLD AXIS (arms coincide, k=0 and 15)  = 126.000000 deg = omega
+    ⚑ 126/12 = 10.5, NOT an integer -- a 12-deg offset sweep CANNOT reach it.
+
+       body         a (km)          e  worst |dr| km  worst |dr|/a  mean |dr| km
+  ------------------------------------------------------------------------------
+    MERCURY     57908985.6  0.2056503       0.000000     2.573e-16      0.000000
+      VENUS    108207621.1  0.0067446       0.000000     4.131e-16      0.000000
+        EMB    149599477.8  0.0167573       0.000000     3.984e-16      0.000000
+       MARS    227931379.7  0.0935005       0.000000     2.615e-16      0.000000
+    JUPITER    778290570.1  0.0487558       0.000000     3.063e-16      0.000000
+      CERES    414279781.3  0.0768747       0.000000     4.316e-16      0.000000
+
+  worst over all six bodies = 4.316e-16 of a
+
+  ZERO CONTROL e=0: worst |r/a - 1| = 2.220e-16   (r must be a exactly)
+
+  ⛔ THIS IS THE NATIVE ARITHMETIC vs THE CLOSED FORM ON THE SAME CLOCK.
+    It is NOT the DE441 residual, which is a SEPARATE measurement
+    (4.1e-04 .. 8.3e-04 of a for the inner bodies, M123). The two are reported
+    separately and must never be multiplied in prose.
