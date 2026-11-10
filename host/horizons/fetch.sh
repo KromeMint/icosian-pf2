@@ -20,7 +20,7 @@ curl -s -G "https://ssd.jpl.nasa.gov/api/horizons.api" \
   --data-urlencode "REF_SYSTEM='ICRF'" \
   --data-urlencode "OUT_UNITS='KM-S'" \
   --data-urlencode "VEC_TABLE='2'" \
-  --data-urlencode "CSV_FORMAT='YES'" \
+  --data-urlencode "CSV_FORMAT='NO'" \
   --data-urlencode "START_TIME='${START}'" \
   --data-urlencode "STOP_TIME='${STOP}'" \
   --data-urlencode "STEP_SIZE='${STEP}'" > "$OUT"
