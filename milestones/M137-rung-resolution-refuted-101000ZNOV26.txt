@@ -1,0 +1,58 @@
+=== CONTROL 1: THE ZERO CONTROL, FIRST ===
+  e = 0 -> rho == 1 at every phase, so any representation is exact.
+  max |rho - 1| over 30 phases = 0.000e+00   PASS: True
+
+=== THE THRESHOLD, IN CLOSED FORM ===
+  rho in [1-e, 1+e] spans ONE rung iff (1+e)/(1-e) < phi, i.e.
+  e_crit = (phi-1)/(phi+1) = 0.236067977
+  closed form: sqrt(5) - 2 = 0.236067977   EQUAL: True
+  ⚑ a native constant in Q(sqrt5), not a fitted threshold.
+
+=== PER BODY: does the exponent lane carry anything? ===
+        body          e   (1+e)/(1-e)     rungs exponent
+     MERCURY   0.205650      1.517782    0.8671 CONSTANT -- carries nothing
+       VENUS   0.006745      1.013582    0.0280 CONSTANT -- carries nothing
+         EMB   0.016757      1.034085    0.0697 CONSTANT -- carries nothing
+        MARS   0.093500      1.206288    0.3897 CONSTANT -- carries nothing
+       CERES   0.076875      1.166554    0.3201 CONSTANT -- carries nothing
+     JUPITER   0.048756      1.102510    0.2028 CONSTANT -- carries nothing
+      SATURN   0.051009      1.107502    0.2122 CONSTANT -- carries nothing
+     NEPTUNE   0.009915      1.020029    0.0412 CONSTANT -- carries nothing
+      ICARUS   0.826980     10.559357    4.8981 live
+    PHAETHON   0.889866     17.159696    5.9071 live
+  ⇒ 8 of 10 bodies have a DEAD exponent lane.
+
+=== WHAT RUNG-ONLY COSTS, IN KILOMETRES ===
+        body  worst dr (km)    worst rel x theory floor
+     MERCURY   11,908,982.9     25.8891%     11,721,440
+       VENUS      729,860.4      0.6791%        718,367
+         EMB    2,506,838.4      1.7043%      2,467,361
+        MARS   21,311,584.0     10.3144%     20,975,969
+       CERES   31,847,758.2      8.3277%     31,346,219
+     JUPITER   37,946,335.0      5.1255%     37,348,755
+      SATURN   73,107,332.4      5.3751%     71,956,036
+     NEPTUNE   44,781,370.4      1.0014%     44,076,152
+      ICARUS   41,216,553.7     23.5366%     40,567,474
+    PHAETHON   65,245,086.0     26.9062%     64,217,604
+  THE THEORY FLOOR (M44, measured): ~1,016 m on 118,774 m = 0.855%
+  ⛔ worst relative over all ten bodies = 26.906%, against a 0.855% floor.
+
+=== CONTROL 2: a FINER ladder must do strictly better ===
+  rung ratio        phi = 1.618034 -> worst rel 0.25889
+  rung ratio  sqrt(phi) = 1.272020 -> worst rel 0.11815
+  rung ratio    2^(1/4) = 1.189207 -> worst rel 0.07833
+  rung ratio       1.01 = 1.010000 -> worst rel 0.00463
+  monotone in the rung ratio: True  (it must be; the control discriminates)
+
+=== CONTROL 3: a body ABOVE e_crit must span more than one rung ===
+      ICARUS rho in [0.1730, 1.8270] -> rungs -4..1 = 6
+    PHAETHON rho in [0.1101, 1.8899] -> rungs -5..1 = 7
+
+=== VERDICT ===
+  MY PROPOSAL IS REFUTED. Carrying the radius as a phi-EXPONENT so that 1/r
+  becomes a sign flip does not work, and not because of precision: for
+  e < sqrt(5) - 2 the exponent lane NEVER MOVES. 1/r cannot be a sign flip on
+  a constant. The radius is a MANTISSA problem, so the readout cost is
+  STRUCTURAL and zharm3n's 1,962 LUT is not an accident of implementation.
+
+  RUNG_RESOLUTION_MEASURED

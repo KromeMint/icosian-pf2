@@ -1,0 +1,860 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 03:16:25 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source m.tcl
+# proc hier {top insts} {
+#   set lut 0; set c8 0; set ff 0; set dsp 0; set bram 0; set tot 0
+#   foreach c [get_cells -hier -filter {IS_PRIMITIVE==1}] {
+#     incr tot
+#     set r [get_property REF_NAME $c]
+#     if {[string match "LUT?" $r]} { incr lut }
+#     if {$r eq "CARRY8"} { incr c8 }
+#     if {[string match "FD*" $r]} { incr ff }
+#     if {$r eq "DSP48E2"} { incr dsp }
+#     if {[string match "RAMB*" $r]} { incr bram }
+#   }
+#   set w [get_property SLACK [get_timing_paths -delay_type max]]
+#   puts "@@@ TOP $top : LUT $lut CARRY8 $c8 FF $ff DSP $dsp BRAM $bram cells $tot WNS $w"
+#   foreach inst $insts {
+#     set l 0; set f 0; set k 0; set n 0
+#     foreach c [get_cells -hier -filter {IS_PRIMITIVE==1}] {
+#       if {[string first "$inst/" [get_property NAME $c]] == 0} {
+#         incr n
+#         set r [get_property REF_NAME $c]
+#         if {[string match "LUT?" $r]} { incr l }
+#         if {[string match "FD*" $r]}  { incr f }
+#         if {$r eq "CARRY8"}           { incr k }
+#       }
+#     }
+#     puts "@@@    $inst : cells $n LUT $l FF $f CARRY8 $k"
+#   }
+# }
+# foreach f [glob /tmp/mstk/*.sv] { read_verilog -sv $f }
+# read_xdc /tmp/mstk/clk.xdc
+# synth_design -top zmanip_top -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top zmanip_top -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1743897
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2925.477 ; gain = 169.766 ; free physical = 2117 ; free virtual = 48582
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-9873] overwriting previous definition of module 'zuvec' [/tmp/mstk/zuvec.sv:21]
+INFO: [Synth 8-13127] previous definition of module 'zuvec' is here [/tmp/mstk/zrhsa.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'zmanip_top' [/tmp/mstk/zmanip_top.sv:32]
+INFO: [Synth 8-6157] synthesizing module 'zclock4' [/tmp/mstk/zclock4.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'ztick8' [/tmp/mstk/ztick8.sv:27]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6155] done synthesizing module 'ztick8' (0#1) [/tmp/mstk/ztick8.sv:27]
+INFO: [Synth 8-6155] done synthesizing module 'zclock4' (0#1) [/tmp/mstk/zclock4.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'zband' [/tmp/mstk/zband.sv:46]
+INFO: [Synth 8-6155] done synthesizing module 'zband' (0#1) [/tmp/mstk/zband.sv:46]
+INFO: [Synth 8-6157] synthesizing module 'zparity' [/tmp/mstk/zparity.sv:26]
+INFO: [Synth 8-6155] done synthesizing module 'zparity' (0#1) [/tmp/mstk/zparity.sv:26]
+INFO: [Synth 8-6157] synthesizing module 'ztrit' [/tmp/mstk/ztrit.sv:29]
+INFO: [Synth 8-6155] done synthesizing module 'ztrit' (0#1) [/tmp/mstk/ztrit.sv:29]
+INFO: [Synth 8-6157] synthesizing module 'fib_lane_shift' [/tmp/mstk/fib_lane_shift.sv:42]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter NL bound to: 32'sb00000000000000000000000000000100 
+	Parameter NC bound to: 32'sb00000000000000000000000000011110 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/mstk/fib_lane_shift.sv:104]
+INFO: [Synth 8-6155] done synthesizing module 'fib_lane_shift' (0#1) [/tmp/mstk/fib_lane_shift.sv:42]
+INFO: [Synth 8-6157] synthesizing module 'zharm3n' [/tmp/mstk/zharm3n.sv:13]
+	Parameter W bound to: 32'sb00000000000000000000000000011100 
+	Parameter S bound to: 32'sb00000000000000000000000000011000 
+INFO: [Synth 8-6155] done synthesizing module 'zharm3n' (0#1) [/tmp/mstk/zharm3n.sv:13]
+INFO: [Synth 8-6155] done synthesizing module 'zmanip_top' (0#1) [/tmp/mstk/zmanip_top.sv:32]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[1] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[2] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[3] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[1] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[2] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[3] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3022.414 ; gain = 266.703 ; free physical = 1972 ; free virtual = 48438
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3025.383 ; gain = 269.672 ; free physical = 1974 ; free virtual = 48440
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3025.383 ; gain = 269.672 ; free physical = 1974 ; free virtual = 48440
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3025.383 ; gain = 0.000 ; free physical = 1974 ; free virtual = 48440
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/mstk/clk.xdc]
+Finished Parsing XDC File [/tmp/mstk/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3124.215 ; gain = 0.000 ; free physical = 1941 ; free virtual = 48407
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3124.250 ; gain = 0.000 ; free physical = 1941 ; free virtual = 48407
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3124.250 ; gain = 368.539 ; free physical = 1949 ; free virtual = 48415
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3132.219 ; gain = 376.508 ; free physical = 1942 ; free virtual = 48408
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3132.219 ; gain = 376.508 ; free physical = 1942 ; free virtual = 48408
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 3132.219 ; gain = 376.508 ; free physical = 1937 ; free virtual = 48405
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	  55 Input   64 Bit       Adders := 1     
+	   2 Input   21 Bit       Adders := 1     
+	   3 Input   20 Bit       Adders := 1     
+	   5 Input    6 Bit       Adders := 24    
+	   2 Input    5 Bit       Adders := 5     
+	   4 Input    3 Bit       Adders := 1     
++---Registers : 
+	               20 Bit    Registers := 10    
+	                5 Bit    Registers := 8     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 32    
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   4 Input   20 Bit        Muxes := 4     
+	   2 Input    5 Bit        Muxes := 4     
+	   4 Input    5 Bit        Muxes := 2     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 16    
+	   4 Input    1 Bit        Muxes := 9     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3140.227 ; gain = 384.516 ; free physical = 1843 ; free virtual = 48310
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 3765.262 ; gain = 1009.551 ; free physical = 1113 ; free virtual = 47581
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:29 ; elapsed = 00:00:29 . Memory (MB): peak = 3798.309 ; gain = 1042.598 ; free physical = 1099 ; free virtual = 47567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:29 ; elapsed = 00:00:30 . Memory (MB): peak = 3798.309 ; gain = 1042.598 ; free physical = 1101 ; free virtual = 47568
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3993.121 ; gain = 1237.410 ; free physical = 942 ; free virtual = 47410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3993.121 ; gain = 1237.410 ; free physical = 942 ; free virtual = 47410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3993.121 ; gain = 1237.410 ; free physical = 942 ; free virtual = 47410
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |   140|
+|2     |LUT1   |    50|
+|3     |LUT2   |   209|
+|4     |LUT3   |   759|
+|5     |LUT4   |   771|
+|6     |LUT5   |   349|
+|7     |LUT6   |   200|
+|8     |FDRE   |   135|
+|9     |FDSE   |    28|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:32 ; elapsed = 00:00:33 . Memory (MB): peak = 3993.121 ; gain = 1237.410 ; free physical = 934 ; free virtual = 47402
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:28 ; elapsed = 00:00:29 . Memory (MB): peak = 3993.121 ; gain = 1138.543 ; free physical = 952 ; free virtual = 47419
+Synthesis Optimization Complete : Time (s): cpu = 00:00:33 ; elapsed = 00:00:33 . Memory (MB): peak = 3993.121 ; gain = 1237.410 ; free physical = 952 ; free virtual = 47419
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3993.121 ; gain = 0.000 ; free physical = 1029 ; free virtual = 47496
+INFO: [Netlist 29-17] Analyzing 140 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/mstk/clk.xdc]
+Finished Parsing XDC File [/tmp/mstk/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3993.121 ; gain = 0.000 ; free physical = 1074 ; free virtual = 47541
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 7b0845b2
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+36 Infos, 6 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:44 ; elapsed = 00:00:44 . Memory (MB): peak = 3993.121 ; gain = 2275.590 ; free physical = 1091 ; free virtual = 47559
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3255.779; main = 3250.262; forked = 338.122
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4840.633; main = 3967.164; forked = 1038.320
+# hier zmanip_top {u_clocks u_band u_par u_trit u_rad u_inv}
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4307.812 ; gain = 314.691 ; free physical = 931 ; free virtual = 47398
+@@@ TOP zmanip_top : LUT 2338 CARRY8 140 FF 163 DSP 0 BRAM 0 cells 2657 WNS 0.777
+@@@    u_clocks : cells 375 LUT 252 FF 117 CARRY8 0
+@@@    u_band : cells 9 LUT 8 FF 0 CARRY8 0
+@@@    u_par : cells 13 LUT 13 FF 0 CARRY8 0
+@@@    u_trit : cells 13 LUT 12 FF 0 CARRY8 0
+@@@    u_rad : cells 146 LUT 91 FF 46 CARRY8 6
+@@@    u_inv : cells 2099 LUT 1962 FF 0 CARRY8 134
+# close_design
+# foreach f [glob /tmp/mstk/*.sv] { read_verilog -sv $f }
+WARNING: [filemgmt 56-12] File '/tmp/mstk/golden_mul_cp.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/ztick8.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/golden_norm.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/ztick8_inv.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zdot.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zseam.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zband.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zharmrec.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/fib_lane_shift.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/znative_top.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/ztrit.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zforce_class.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zconjoin.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrhs2.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zclock4.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrhsa.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/golden_add.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zharm3z.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/perturb_unit.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zuvec.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrhsa_reg.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zsep.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zcasc3.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/ztap_dot.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrhs.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zmanip_top.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zsigma.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zshadow.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zpair8.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zparity.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zpairform.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zharm3n.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/orbit_engine.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrhs_probe.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/golden_mul.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/orbit_engine_z.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zharm3.sv' cannot be added to the project because it already exists in the project, skipping this file
+WARNING: [filemgmt 56-12] File '/tmp/mstk/zrecip.sv' cannot be added to the project because it already exists in the project, skipping this file
+# read_xdc /tmp/mstk/clk.xdc
+WARNING: [filemgmt 56-128] File '/tmp/mstk/clk.xdc' is already in the project and will not be added again
+# synth_design -top znative_top -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top znative_top -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 785 ; free virtual = 47251
+---------------------------------------------------------------------------------
+CRITICAL WARNING: [Synth 8-9873] overwriting previous definition of module 'zuvec' [/tmp/mstk/zuvec.sv:21]
+INFO: [Synth 8-13127] previous definition of module 'zuvec' is here [/tmp/mstk/zrhsa.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'znative_top' [/tmp/mstk/znative_top.sv:64]
+INFO: [Synth 8-6157] synthesizing module 'zclock4' [/tmp/mstk/zclock4.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'ztick8' [/tmp/mstk/ztick8.sv:27]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6155] done synthesizing module 'ztick8' (0#1) [/tmp/mstk/ztick8.sv:27]
+INFO: [Synth 8-6155] done synthesizing module 'zclock4' (0#1) [/tmp/mstk/zclock4.sv:31]
+INFO: [Synth 8-6157] synthesizing module 'zseam' [/tmp/mstk/zseam.sv:25]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6155] done synthesizing module 'zseam' (0#1) [/tmp/mstk/zseam.sv:25]
+INFO: [Synth 8-6157] synthesizing module 'zparity' [/tmp/mstk/zparity.sv:26]
+INFO: [Synth 8-6155] done synthesizing module 'zparity' (0#1) [/tmp/mstk/zparity.sv:26]
+INFO: [Synth 8-6157] synthesizing module 'zpairform' [/tmp/mstk/zpairform.sv:13]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+	Parameter W bound to: 32'sb00000000000000000000000000010010 
+	Parameter SA bound to: 32'sb00000000000000000000001101100011 
+	Parameter SB bound to: 32'sb00000000000000000000000001100001 
+	Parameter WS bound to: 32'sb00000000000000000000000000001010 
+	Parameter NORM bound to: 32'sb00000000000000000000000000000001 
+INFO: [Synth 8-6157] synthesizing module 'golden_mul_cp' [/tmp/mstk/golden_mul_cp.sv:5]
+	Parameter W bound to: 32'sb00000000000000000000000000010010 
+	Parameter CA bound to: 32'sb00000000000000000000001101100011 
+	Parameter CB bound to: 32'sb00000000000000000000000001100001 
+INFO: [Synth 8-6155] done synthesizing module 'golden_mul_cp' (0#1) [/tmp/mstk/golden_mul_cp.sv:5]
+INFO: [Synth 8-6157] synthesizing module 'golden_norm' [/tmp/mstk/golden_norm.sv:4]
+	Parameter W bound to: 32'sb00000000000000000000000000010010 
+INFO: [Synth 8-6155] done synthesizing module 'golden_norm' (0#1) [/tmp/mstk/golden_norm.sv:4]
+INFO: [Synth 8-6157] synthesizing module 'zpair8' [/tmp/mstk/zpair8.sv:11]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6157] synthesizing module 'ztick8_inv' [/tmp/mstk/ztick8_inv.sv:8]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6155] done synthesizing module 'ztick8_inv' (0#1) [/tmp/mstk/ztick8_inv.sv:8]
+INFO: [Synth 8-6155] done synthesizing module 'zpair8' (0#1) [/tmp/mstk/zpair8.sv:11]
+INFO: [Synth 8-6155] done synthesizing module 'zpairform' (0#1) [/tmp/mstk/zpairform.sv:13]
+INFO: [Synth 8-6157] synthesizing module 'fib_lane_shift' [/tmp/mstk/fib_lane_shift.sv:42]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter NL bound to: 32'sb00000000000000000000000000000100 
+	Parameter NC bound to: 32'sb00000000000000000000000000011110 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/mstk/fib_lane_shift.sv:104]
+INFO: [Synth 8-6155] done synthesizing module 'fib_lane_shift' (0#1) [/tmp/mstk/fib_lane_shift.sv:42]
+INFO: [Synth 8-6157] synthesizing module 'zharmrec' [/tmp/mstk/zharmrec.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'zharmrec' (0#1) [/tmp/mstk/zharmrec.sv:56]
+INFO: [Synth 8-6155] done synthesizing module 'znative_top' (0#1) [/tmp/mstk/znative_top.sv:64]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[1] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[2] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[3] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[1] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[2] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[3] was removed.  [/tmp/mstk/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[8][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[8][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[9][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[9][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[14][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[14][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[15][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[15][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[16][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[16][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[17][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[17][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[22][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[22][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[23][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[23][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[24][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[24][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[25][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[25][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[26][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[26][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[27][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[27][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[28][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element ha_reg[28][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[8][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[8][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[9][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[9][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[14][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[14][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[15][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[15][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[16][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[16][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[17][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[17][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[22][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[22][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[23][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[23][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[24][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[24][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[25][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[25][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[26][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[26][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[27][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[27][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[28][2] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-6014] Unused sequential element hb_reg[28][3] was removed.  [/tmp/mstk/zharmrec.sv:341]
+WARNING: [Synth 8-7129] Port q[0][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][5][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][5][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][5][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][6][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][6][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][6][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][7][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][7][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][7][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][5][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][5][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][5][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][6][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][6][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][6][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][7][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][7][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[2][7][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][5][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][5][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][5][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][6][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][6][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][6][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][7][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][7][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[3][7][0] in module zseam is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 764 ; free virtual = 47231
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 766 ; free virtual = 47233
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 766 ; free virtual = 47233
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00.02 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 766 ; free virtual = 47233
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/mstk/clk.xdc]
+Finished Parsing XDC File [/tmp/mstk/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 734 ; free virtual = 47200
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:00.02 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 738 ; free virtual = 47205
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 743 ; free virtual = 47210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 743 ; free virtual = 47210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 743 ; free virtual = 47210
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 746 ; free virtual = 47214
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	  22 Input   34 Bit       Adders := 1     
+	  21 Input   34 Bit       Adders := 1     
+	   2 Input   21 Bit       Adders := 1     
+	   3 Input   20 Bit       Adders := 1     
+	   2 Input   18 Bit       Adders := 9     
+	   5 Input    6 Bit       Adders := 56    
+	   7 Input    6 Bit       Adders := 4     
+	   4 Input    6 Bit       Adders := 10    
+	  11 Input    6 Bit       Adders := 8     
+	   8 Input    6 Bit       Adders := 12    
+	   3 Input    6 Bit       Adders := 8     
+	   2 Input    6 Bit       Adders := 8     
+	   2 Input    5 Bit       Adders := 5     
+	   2 Input    4 Bit       Adders := 16    
+	   3 Input    4 Bit       Adders := 16    
+	   4 Input    3 Bit       Adders := 1     
++---XORs : 
+	   2 Input      4 Bit         XORs := 1     
++---Registers : 
+	               29 Bit    Registers := 1     
+	               20 Bit    Registers := 10    
+	                5 Bit    Registers := 188   
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 64    
+	                1 Bit    Registers := 5     
++---Muxes : 
+	   4 Input   20 Bit        Muxes := 4     
+	   2 Input   18 Bit        Muxes := 9     
+	   6 Input    7 Bit        Muxes := 10    
+	   6 Input    6 Bit        Muxes := 20    
+	   2 Input    5 Bit        Muxes := 4     
+	   4 Input    5 Bit        Muxes := 2     
+	   6 Input    5 Bit        Muxes := 6     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   6 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 32    
+	   6 Input    3 Bit        Muxes := 4     
+	   2 Input    2 Bit        Muxes := 4     
+	   2 Input    1 Bit        Muxes := 18    
+	   4 Input    1 Bit        Muxes := 9     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+DSP Debug: swapped A/B pins for adder 0x9fd78ea0
+DSP Report: Generating DSP pa0, operation Mode is: A*(B:0x61).
+DSP Report: operator pa0 is absorbed into DSP pa0.
+DSP Report: Generating DSP pa, operation Mode is: PCIN+A*(B:0x363).
+DSP Report: operator pa is absorbed into DSP pa.
+DSP Report: operator pa0 is absorbed into DSP pa.
+DSP Report: Generating DSP pb, operation Mode is: C+A*(B:0x363).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pb, operation Mode is: PCIN+A*(B:0x61).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pa0, operation Mode is: A*(B:0x61).
+DSP Report: operator pa0 is absorbed into DSP pa0.
+DSP Report: Generating DSP pa, operation Mode is: PCIN+A*(B:0x363).
+DSP Report: operator pa is absorbed into DSP pa.
+DSP Report: operator pa0 is absorbed into DSP pa.
+DSP Report: Generating DSP pb, operation Mode is: C+A*(B:0x363).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pb, operation Mode is: PCIN+A*(B:0x61).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pa0, operation Mode is: A*(B:0x61).
+DSP Report: operator pa0 is absorbed into DSP pa0.
+DSP Report: Generating DSP pa, operation Mode is: PCIN+A*(B:0x363).
+DSP Report: operator pa is absorbed into DSP pa.
+DSP Report: operator pa0 is absorbed into DSP pa.
+DSP Report: Generating DSP pb, operation Mode is: C+A*(B:0x363).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pb, operation Mode is: PCIN+A*(B:0x61).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pa0, operation Mode is: A*(B:0x61).
+DSP Report: operator pa0 is absorbed into DSP pa0.
+DSP Report: Generating DSP pa, operation Mode is: PCIN+A*(B:0x363).
+DSP Report: operator pa is absorbed into DSP pa.
+DSP Report: operator pa0 is absorbed into DSP pa.
+DSP Report: Generating DSP pb, operation Mode is: C+A*(B:0x363).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+DSP Report: Generating DSP pb, operation Mode is: PCIN+A*(B:0x61).
+DSP Report: operator pb is absorbed into DSP pb.
+DSP Report: operator pb1 is absorbed into DSP pb.
+WARNING: [Synth 8-7129] Port q[0][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][5][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][6][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[0][7][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][2][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][3][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][2] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][1] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][4][0] in module zseam is either unconnected or has no load
+WARNING: [Synth 8-7129] Port q[1][5][2] in module zseam is either unconnected or has no load
+INFO: [Common 17-14] Message 'Synth 8-7129' appears 100 times and further instances of the messages will be disabled. Use the Tcl command set_msg_config to change the current settings.
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:27 ; elapsed = 00:00:28 . Memory (MB): peak = 4307.812 ; gain = 0.000 ; free physical = 723 ; free virtual = 47191
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3323] Resources of type DSP have been overutilized. Used = 16, Available = 0. Use report_utilization command for details.
+ Sort Area is  pb_3 : 0 0 : 861 1432 : Used 1 time 0
+ Sort Area is  pb_3 : 0 1 : 571 1432 : Used 1 time 0
+ Sort Area is  pb_7 : 0 0 : 861 1432 : Used 1 time 0
+ Sort Area is  pb_7 : 0 1 : 571 1432 : Used 1 time 0
+ Sort Area is  pb_9 : 0 0 : 861 1432 : Used 1 time 0
+ Sort Area is  pb_9 : 0 1 : 571 1432 : Used 1 time 0
+ Sort Area is  pb_b : 0 0 : 861 1432 : Used 1 time 0
+ Sort Area is  pb_b : 0 1 : 571 1432 : Used 1 time 0
+ Sort Area is  pa0_0 : 0 0 : 453 1288 : Used 1 time 0
+ Sort Area is  pa0_0 : 0 1 : 835 1288 : Used 1 time 0
+ Sort Area is  pa0_6 : 0 0 : 453 1288 : Used 1 time 0
+ Sort Area is  pa0_6 : 0 1 : 835 1288 : Used 1 time 0
+ Sort Area is  pa0_8 : 0 0 : 453 1288 : Used 1 time 0
+ Sort Area is  pa0_8 : 0 1 : 835 1288 : Used 1 time 0
+ Sort Area is  pa0_a : 0 0 : 453 1288 : Used 1 time 0
+ Sort Area is  pa0_a : 0 1 : 835 1288 : Used 1 time 0
+ DSP resource Status: pa0_a 0 1288 453: Used 1 time : Rejected (15 > 0) uniquify 0 
+ DSP resource Status: pa0_a 1 1288 835: Used 1 time : Rejected (16 > 0) uniquify 0 
+ DSP resource Status: pb_b 0 1432 861: Used 1 time : Rejected (7 > 0) uniquify 0 
+ DSP resource Status: pb_b 1 1432 571: Used 1 time : Rejected (8 > 0) uniquify 0 
+ DSP resource Status: pa0_a 0 1288 453: Used 1 time : Rejected (15 > 0) uniquify 0 
+ DSP resource Status: pa0_a 1 1288 835: Used 1 time : Rejected (16 > 0) uniquify 0 
+ DSP resource Status: pb_b 0 1432 861: Used 1 time : Rejected (7 > 0) uniquify 0 
+ DSP resource Status: pb_b 1 1432 571: Used 1 time : Rejected (8 > 0) uniquify 0 
+ DSP resource Status: pa0_a 0 1288 453: Used 1 time : Rejected (15 > 0) uniquify 0 
+ DSP resource Status: pa0_a 1 1288 835: Used 1 time : Rejected (16 > 0) uniquify 0 
+ DSP resource Status: pb_b 0 1432 861: Used 1 time : Rejected (7 > 0) uniquify 0 
+ DSP resource Status: pb_b 1 1432 571: Used 1 time : Rejected (8 > 0) uniquify 0 
+ DSP resource Status: pa0_a 0 1288 453: Used 1 time : Rejected (15 > 0) uniquify 0 
+ DSP resource Status: pa0_a 1 1288 835: Used 1 time : Rejected (16 > 0) uniquify 0 
+ DSP resource Status: pb_b 0 1432 861: Used 1 time : Rejected (7 > 0) uniquify 0 
+ DSP resource Status: pb_b 1 1432 571: Used 1 time : Rejected (8 > 0) uniquify 0 
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+DSP: Preliminary Mapping Report (see note below. The ' indicates corresponding REG is set)
++--------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|Module Name   | DSP Mapping      | A Size | B Size | C Size | D Size | P Size | AREG | BREG | CREG | DREG | ADREG | MREG | PREG | 
++--------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+|golden_mul_cp | A*(B:0x61)       | 18     | 8      | -      | -      | 27     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x363) | 18     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | C+A*(B:0x363)    | 18     | 11     | 27     | -      | 36     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x61)  | 18     | 8      | -      | -      | 36     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | A*(B:0x61)       | 18     | 8      | -      | -      | 27     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x363) | 18     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | C+A*(B:0x363)    | 18     | 11     | 27     | -      | 36     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x61)  | 18     | 8      | -      | -      | 36     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | A*(B:0x61)       | 18     | 8      | -      | -      | 27     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x363) | 18     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | C+A*(B:0x363)    | 18     | 11     | 27     | -      | 36     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x61)  | 18     | 8      | -      | -      | 36     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | A*(B:0x61)       | 18     | 8      | -      | -      | 27     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x363) | 18     | 11     | -      | -      | 28     | 0    | 0    | -    | -    | -     | 0    | 0    | 
+|golden_mul_cp | C+A*(B:0x363)    | 18     | 11     | 27     | -      | 36     | 0    | 0    | 0    | -    | -     | 0    | 0    | 
+|golden_mul_cp | PCIN+A*(B:0x61)  | 18     | 8      | -      | -      | 36     | 0    | 0    | -    | -    | -     | 0    | 0    | 
++--------------+------------------+--------+--------+--------+--------+--------+------+------+------+------+-------+------+------+
+
+Note: The table above is a preliminary report that shows the DSPs inferred at the current stage of the synthesis flow. Some DSP may be reimplemented as non DSP primitives later in the synthesis flow. Multiple instantiated DSPs are reported only once.
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:34 ; elapsed = 00:00:34 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1085 ; free virtual = 47553
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:40 ; elapsed = 00:00:40 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1083 ; free virtual = 47551
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:42 ; elapsed = 00:00:42 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1039 ; free virtual = 47507
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1078 ; free virtual = 47547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:45 ; elapsed = 00:00:45 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1078 ; free virtual = 47547
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1074 ; free virtual = 47543
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |   160|
+|2     |LUT1   |   130|
+|3     |LUT2   |   463|
+|4     |LUT3   |   842|
+|5     |LUT4   |   693|
+|6     |LUT5   |   681|
+|7     |LUT6   |  1174|
+|8     |FDRE   |   751|
+|9     |FDSE   |   216|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:45 ; elapsed = 00:00:46 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1070 ; free virtual = 47539
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 73 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:41 ; elapsed = 00:00:41 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1060 ; free virtual = 47528
+Synthesis Optimization Complete : Time (s): cpu = 00:00:46 ; elapsed = 00:00:46 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1060 ; free virtual = 47528
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4317.816 ; gain = 0.000 ; free physical = 1220 ; free virtual = 47688
+INFO: [Netlist 29-17] Analyzing 160 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/mstk/clk.xdc]
+Finished Parsing XDC File [/tmp/mstk/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4317.816 ; gain = 0.000 ; free physical = 1215 ; free virtual = 47683
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: a8a69610
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+42 Infos, 159 Warnings, 1 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:53 ; elapsed = 00:00:51 . Memory (MB): peak = 4317.816 ; gain = 10.004 ; free physical = 1219 ; free virtual = 47687
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3648.859; main = 3474.770; forked = 337.790
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5354.141; main = 4315.820; forked = 1038.320
+# hier znative_top {u_clocks u_seam u_sheet u_pair u_arms u_harm}
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:17 ; elapsed = 00:00:16 . Memory (MB): peak = 4547.324 ; gain = 229.508 ; free physical = 907 ; free virtual = 47375
+@@@ TOP znative_top : LUT 3983 CARRY8 160 FF 967 DSP 0 BRAM 0 cells 5151 WNS 0.070
+@@@    u_clocks : cells 375 LUT 252 FF 117 CARRY8 0
+@@@    u_seam : cells 27 LUT 26 FF 0 CARRY8 0
+@@@    u_sheet : cells 9 LUT 8 FF 0 CARRY8 0
+@@@    u_pair : cells 1148 LUT 986 FF 50 CARRY8 90
+@@@    u_arms : cells 275 LUT 224 FF 48 CARRY8 0
+@@@    u_harm : cells 3169 LUT 2396 FF 706 CARRY8 64
+# puts "@@@ DONE"
+@@@ DONE
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 10 03:18:38 2026...
