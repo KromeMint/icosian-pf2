@@ -1,0 +1,40 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 05:27:57 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/soff/xsim_script.tcl
+# xsim {soff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_zeweak : F14's grading over one tick revolution ===
+   k  y6  F14  t  w  spinor  valid
+   0   0    0  0  0     0  00001
+   1   1    1  1  1     1  00001
+   2   2    2  2  0     0  00001
+   3   3    3  0  1     1  00001
+   4   4    4  1  0     0  00001
+   5   5    5  2  1     1  00001
+   6   0    0  0  0     0  00001
+   7   1    1  1  1     1  00001
+  ...
+  y6 == F14 formula      30/30
+  t  == y6 mod 3         30/30
+  w  == y6 mod 2         30/30
+  y6_valid high          30/30
+  residue census         {0:5,1:5,2:5,3:5,4:5,5:5}  expect 5 each
+  PERIOD: y6 at start 0, after 6 ticks 0, after 30 ticks 0
+  PLANTED FAULTS (mismatches vs F14; 0 would mean a dead test):
+    mod-4 counter   18/30                 FIRES
+    mod-5 counter   25/30                 FIRES
+    mod-7 counter   23/30                 FIRES
+    mod-30 counter  0/30  VACUOUS BY CONSTRUCTION (mod-30 is also correct, at 5 bits)
+ZEW_PASS
+$finish called at time : 641 ns : File "/tmp/zew/tb_zeweak.sv" Line 114
+exit
+INFO: xsimkernel Simulation Memory Usage: 143552 KB (Peak: 209088 KB), Simulation CPU Usage: 760 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 05:28:00 2026...
