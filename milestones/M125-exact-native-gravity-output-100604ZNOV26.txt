@@ -1,0 +1,66 @@
+============================================================================================
+THE CORPUS GRAVITY SECTOR, IN EXACT Z[phi] -- NO FLOAT IN THE PRODUCT CHAIN
+============================================================================================
+Carrier limbs are numerators over 2. An element is a pair (a,b) = a + b*phi.
+Products via plate/zphi qmul, whose zhalf ASSERTS divisibility by 2 every time.
+
+THE TWO GENERATORS AS EXACT LIMBS
+  g5 = [ (+0,-1)  (-1,+0)  (+1,-1)  (+0,+0) ] / 2
+     Re limb = (+0,-1)  ->  Re = (0 + -1*phi)/2
+     numerator norm |q|^2 = (+4,+0)   (unit <=> (4,0))
+     quaternion order = 5   (exact, by repeated qmul; None = did not close)
+  g6 = [ (+1,+0)  (+0,-1)  (+0,+0)  (+1,-1) ] / 2
+     Re limb = (+1,+0)  ->  Re = (1 + 0*phi)/2
+     numerator norm |q|^2 = (+4,+0)   (unit <=> (4,0))
+     quaternion order = 6   (exact, by repeated qmul; None = did not close)
+
+EDGE-LINK DEVELOPMENT, EXACT, OVER ALL 720 EDGES
+  corpus construction: FORWARD index-ordered product P = prod q(L_i, L_{i+1})
+  around the codim-2 edge-link of 5 CYCLICALLY-ORDERED common neighbours.
+
+  links not a single cycle : 0
+  EXACT w-limb census      : (-1,+0) x 720
+  EXACT tr R census        : (+0,+0) x 720
+
+  [PASS] w-limb == (-1,0) on every edge   =>  Re(P) = -1/2 EXACTLY, as an integer pair
+  [PASS] tr R  == ( 0,0) on every edge   =>  the trace is EXACTLY ZERO in Z[phi]
+
+  ⚑ THE NATIVE NUMBER IS (-1,0) AND (0,0). Not -0.5 and not 0.0 -- integer pairs.
+    theta_dev = arccos((trR-1)/2) = arccos(-1/2) = 2pi/3 is the TRANSCENDENTAL
+    INTERPRETATION of the exact trace (0,0), and is reported as DERIVED:
+      arccos(-1/2) = 120.000000 deg = 2.094395102 rad = Lambda
+
+  CONTROL index-order (NOT cyclic) on edge (0, 1):
+    w-limb = (+0,+1)   tr R = (+0,+1)   (must DIFFER from (-1,0)/(0,0))
+
+THE NINE SHELLS, EXACT LIMBS (the dot is a class function on 14,400 pairs)
+  dot =      (-4,+0)  count   120   ->  (4-dot)/2 = (+4,+0)
+  dot =      (+0,-2)  count  1440   ->  (4-dot)/2 = (+2,+1)
+  dot =      (-2,+0)  count  2400   ->  (4-dot)/2 = (+3,+0)
+  dot =      (+2,-2)  count  1440   ->  (4-dot)/2 = (+1,+1)
+  dot =      (+0,+0)  count  3600   ->  (4-dot)/2 = (+2,+0)
+  dot =      (-2,+2)  count  1440   ->  (4-dot)/2 = (+3,-1)
+  dot =      (+2,+0)  count  2400   ->  (4-dot)/2 = (+1,+0)
+  dot =      (+0,+2)  count  1440   ->  (4-dot)/2 = (+2,-1)
+  dot =      (+4,+0)  count   120   ->  (4-dot)/2 = (+0,+0)
+  distinct values = 9  (want 9);  limbs seen = [-4, -2, 0, 2, 4]
+
+  ⚑ (4-dot)/2 is zsep's geometry factor and EVERY ONE IS AN EXACT SMALL PAIR.
+    zhalf asserts the division by 2, so 'every dot limb is even' is PROVED here,
+    not assumed -- it would raise rather than round.
+
+THE PHI LADDER, EXACT: phi^m as a limb pair must be (F(m-1), F(m))
+  m = 1..30 compared against Fibonacci: 0 mismatches   <- EXACT
+  phi^30 = (+514229,+832040)   (F(29), F(30)) = (514229, 832040)
+  phi * phi^-1 = (+1,+0)   (must be (1,0))
+  phi^2 - phi - 1 = (+0,+0)   (must be (0,0))
+
+THE TICK IN EXACT Z[phi]: C(q) = g5 q g6
+  C^15 == -q  on 120 of 120 nodes      (the SPINOR COVER, exact)
+  C^30 != q   on 0 of 120 nodes            (must be 0)
+  max |limb| over all 120 vertices = 2
+
+============================================================================================
+EVERY NUMBER ABOVE IS AN INTEGER PAIR IN Z[phi]. The only floats are the two
+transcendental ANGLES, each labelled as derived from an exact trace.
+============================================================================================
