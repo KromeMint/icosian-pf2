@@ -1,0 +1,35 @@
+=== WHERE rho_hat IS CARRIED ===
+  NN shell dot = 0.809016994   == phi/2 ? True   -> 36.0000 deg
+  valence {12: 120}   UNDIRECTED EDGES 720   DIRECTED 1440
+  F11 indexes rho_hat by e = EDGE, the codim-2 torsion locus.
+  orbit_engine indexes by NODE; bridge = sum over a node's 12 incident edges.
+
+  RHO_SCALE = 1024 = 2^10  (a dyadic SHIFT, not a fit)
+    class 0: (   705, -1062)/1024 = -0.989601656 rad = -56.7000 deg
+    class 1: ( -2865,  1827)/1024 = +0.089011814 rad = +5.1000 deg
+    class 2: (  -968,   754)/1024 = +0.246091433 rad = +14.1000 deg
+    class 3: (  -942,   464)/1024 = -0.186750224 rad = -10.7000 deg
+
+=== IS NODE_CLASS IN MY NUMBERING? ===
+  partition sizes  MINE   {0: 2, 1: 40, 2: 30, 3: 48}
+  partition sizes  THEIRS {0: 2, 1: 40, 2: 30, 3: 48}
+  INDEX AGREEMENT 39/120   CHANCE EXPECTATION 40.07/120
+  ⛔⛔ SIZES MATCH, INDICES DO NOT. NODE_CLASS is in the CORPUS's node
+     order, not mine. Driving orbit_engine with host labels reads the
+     WRONG CLASS for ~81 of 120 nodes. A MAP IS REQUIRED.
+
+=== MULTIPOLE CONTENT (the 'no monopole' claim, as a measurement) ===
+  rho_hat, MY derived class order      ell=0 +1.244057e-08  ell=1 0.000000e+00  ell=2 5.139098e+00  antipodal-sym True
+  rho_hat, force_class.vh as-indexed   ell=0 +1.244057e-08  ell=1 1.222876e+00  ell=2 2.081299e+00  antipodal-sym False
+  CONTROLS:
+  f = 1 everywhere (TRUE MONOPOLE)     ell=0 +1.000000e+00  ell=1 0.000000e+00  ell=2 2.473207e-15   <- ISOTROPIC, as a monopole must be
+  sign(w): antipodally ASYMMETRIC      ell=0 +2.500000e-01  ell=1 4.883282e+01  ell=2 8.660254e+00   <- the gate's LIVE end
+
+=== VERDICT ===
+  ell=0 = +1.244057e-08  (= 1.257e-08 of max|rho_hat|) -- the QUANTISATION of the 18-bit
+        limbs, not the identity; F11's braiding sum is mean-zero analytically.
+  ell=1 = 0.000000e+00  -- EXACTLY ZERO, killed by the antipodal (+-q) fold.
+  ell=2 = 5.139098e+00  -- NONZERO. The quadrupole is the LOWEST SURVIVING moment,
+        so the leading native term is TIDAL, not central.
+
+  RHO_MOMENTS_FAIL

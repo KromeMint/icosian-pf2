@@ -1,0 +1,27 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 01:51:22 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/soff/xsim_script.tcl
+# xsim {soff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_zforce_class : oracle = element order from the GROUP ===
+  class match        120/120
+  class_valid high   120/120
+  census             {0:2, 1:40, 2:30, 3:48}  expected {0:2, 1:40, 2:30, 3:48}
+  PLANTED FAULTS (disagreements with the oracle; 0 would mean a dead test):
+    guard inverted           120/120                 FIRES
+    |a| for 2-|a|            32/120                 FIRES
+    b ignored entirely       48/120                 FIRES
+  OUT-OF-PLATE limb (a,b)=(2,1): class_valid=0  (must be 0)
+ZFC_PASS
+$finish called at time : 121 ns : File "/tmp/zfc/tb_zforce_class.sv" Line 102
+exit
+INFO: xsimkernel Simulation Memory Usage: 143564 KB (Peak: 209100 KB), Simulation CPU Usage: 760 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 01:51:25 2026...
