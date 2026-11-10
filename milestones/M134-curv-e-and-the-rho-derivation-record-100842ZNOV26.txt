@@ -1,0 +1,47 @@
+=== curv_e ON THE 600-CELL EDGE GRAPH (work-order item 1) ===
+  shell dot = 0.809016994 == phi/2 ? True   valence 12   undirected edges 720
+  (tg_curvature.py measured the TICK ORBIT, a 30-cycle -- A DIFFERENT GRAPH.)
+
+  curv_e distinct values 2   degenerate 0   pairs 7920
+         curv_e   count    curv_e-Lambda    implied rho_hat
+    0.000000000     720     -2.094395102       -0.364750673
+    0.800000000    7200     -1.294395102       -0.225426179
+
+  ⛔ GATE 1 -- F11 REQUIRES mean rho_hat == 0 (it is a deviation from its own
+     mean; this criterion is the SOURCE's, not mine).
+     measured mean = -0.238092042   MEAN-ZERO: False
+  ⛔ GATE 2 -- rho_hat must be a CLASS FUNCTION for a 4-valued table to exist.
+     class 0: 2 distinct curv_e value(s)
+     class 1: 2 distinct curv_e value(s)
+     class 2: 2 distinct curv_e value(s)
+     class 3: 2 distinct curv_e value(s)
+     varies WITHIN a class ⇒ NOT a class function: True
+
+  ⚑ STRUCTURE WORTH KEEPING: 720 pairs give curv_e = 0, and the edge count is
+    720. ONE PER UNDIRECTED EDGE -- the antipodal neighbour, whose tangent is
+    antiparallel so the commutator vanishes. equal: True
+
+  ⚑ WHAT *IS* DERIVED (same breath, so the negative is not the whole story):
+    edge Regge deficit = 2pi - 5*arccos(1/3) = 7.356103 deg, UNIFORM on all 720
+      == corpus epsilon 7.356103: True
+      ⛔ but UNIFORM, so it cannot source a 4-valued class function either.
+    Lambda = 2pi/3 = 2.094395102   kappa = (pi/3)^2 = 1.096622711
+    gap = 1/(2phi^2) = 0.190983006   G_nat = kappa/gap = 5.741991062
+
+  ⛔ VERDICT, NARROWED: the MILNOR curvature 1/4|[X,Y]|^2 is NOT F11's curv_e.
+     TICK ORBIT       -- fails mean-zero (tg_curvature.py, on disk).
+     600-CELL EDGES   -- mean -0.238092, and NOT a class function.
+     ⇒ that rules out ONE CANDIDATE QUANTITY. It does NOT mean the four
+       rho_hat values are underived -- I drew that conclusion once and it
+       was WRONG. See the module docstring: the force TABLE's own header
+       documents the derivation (per-node braiding sum of theta_dev of the
+       commutator, R12/R14/R15, [4,3] braid), and the two encodings agree
+       to 7e-06..8e-05 relative. ⛔ R12's theta_dev is the ADJOINT rotation
+       angle arccos((trR-1)/2), NOT a squared norm and NOT arccos(Re P).
+
+  ⚑ R12's CHECKABLE NUMBER: 1200 triangles, commutator P = [u1^-1, u2^-1]
+    tr R census {1.618034: 1200}
+      tr R = +1.618034 -> theta_dev = 72.0000 deg  x1200
+    R12 says tr R = 1.618 = phi => 72 deg.  EXACT ON ALL TRIANGLES: True
+
+  CURV_E_DERIVATION_DOES_NOT_CLOSE
