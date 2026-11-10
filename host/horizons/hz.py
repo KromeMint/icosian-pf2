@@ -1,10 +1,24 @@
 #!/usr/bin/env python3
 """hz.py -- parse JPL Horizons VECTORS CSV. Frame is CHECKED, not assumed."""
 import re, sys
-def load(path):
+def load(path, centre="Center body name: Sun (10)"):
+    """Parse a Horizons VECTORS CSV with the frame VERIFIED, not assumed.
+
+    ⛔ `centre` DEFAULTS TO THE SUN'S BODY CENTRE, so every pre-existing caller is
+       byte-identical. A different centre must be NAMED AT THE CALL SITE -- there is
+       deliberately NO way to skip the check.
+    ⚑ This argument exists because the guard FIRED ON ME (100430Z): I tried to load
+       ssb_199.txt to test whether the Sun's barycentric motion explains the residuals and
+       got "FRAME CHECK FAILED ... missing 'centre'". That is the guard doing its job --
+       barycentric-vs-body-centre has already cost this project 68-3701x (M91), and a frame
+       difference masquerading as an orbital error is the M22 error class.
+    ⛔ WHAT I DID NOT DO: add a skip flag or drop the centre from the required list. Either
+       turns a guard into a suggestion. An allowlist of what is EXPECTED is auditable; an
+       escape hatch is not.
+    """
     txt = open(path).read()
     # ⛔ VERIFY THE FRAME. A silent frame change is the M22 error class.
-    need = [("Center body name: Sun (10)", "centre"),
+    need = [(centre, "centre"),
             ("Center-site name: BODY CENTER", "site"),
             ("Ecliptic of J2000.0", "plane"),
             ("Output units    : KM-S", "units"),
