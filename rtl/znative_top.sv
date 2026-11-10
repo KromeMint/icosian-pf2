@@ -42,8 +42,20 @@
 //   · zharmrec's magnitude now carries its SCALE as a port (inv3_e, a literal). ⛔ And
 //     golden_norm is deliberately NOT wired there -- MEASURED 26.7% firing, max 4
 //     halvings, vs the pair form's 64.4% and 13. NECESSITY fails; do not rebuild it.
-//   · fib_lane_shift carries W binary limbs and its `len` is a COUNTER standing in for an
-//     exponent -- which is exactly the contamination znscale does NOT have.
+//   ⚑⚑ RETRACTED 100340Z: I wrote here that fib_lane_shift "carries W binary limbs and
+//     its `len` is a COUNTER standing in for an exponent." BOTH HALVES ARE FALSE, and the
+//     module's own header already said so.
+//       · the limbs are an Z[phi] PAIR and head = phi^(len-1) * seed. VERIFIED IN
+//         HARDWARE: fib_lane_vectors.vh's oracle IS the Fibonacci pairs ("phi^k has limbs
+//         (F(k-1), F(k)) EXACTLY") and the TB reads FL_STEP steps=29 mismatches=0.
+//         THE EXPONENT IS IN THE LIMBS. `len` does not stand in for it.
+//       · `len` is OCCUPANCY -- the RANGE budget. Its job is SATURATION, not counting:
+//         "a wrap would silently alias a far radius onto a near one."
+//     ⚑ AND W=20 IS DERIVED, NOT CHOSEN: phi^29 needs exactly 20 signed bits, phi^30
+//       needs 21, W=19 overflows at k=28. So W=20 is the MINIMUM width holding a full
+//       NC=30 ladder, and NC=30 is ord(C). RANGE and RESOLUTION are MATCHED.
+//     ⇒ fib_lane_shift was NATIVE ALL ALONG. Fifth module I have wrongly flagged by
+//       reading the datapath and skipping the header.
 //   · zclock4 keeps a 5-bit phase counter where the sheet needs 1 bit.
 //   · the inter-body separation -- where amplitudes MULTIPLY and golden_norm earns its
 //     keep at fixed width -- is NOT BUILT.
