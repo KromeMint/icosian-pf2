@@ -1,0 +1,861 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 03:06:52 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source s.tcl
+# proc census {label} {
+#   set lut 0; set c8 0; set ff 0; set dsp 0; set bram 0; set tot 0
+#   foreach c [get_cells -hier -filter {IS_PRIMITIVE==1}] {
+#     incr tot
+#     set r [get_property REF_NAME $c]
+#     if {[string match "LUT?" $r]} { incr lut }
+#     if {$r eq "CARRY8"} { incr c8 }
+#     if {[string match "FD*" $r]} { incr ff }
+#     if {$r eq "DSP48E2"} { incr dsp }
+#     if {[string match "RAMB*" $r]} { incr bram }
+#   }
+#   set w [get_property SLACK [get_timing_paths -delay_type max]]
+#   puts "@@@ $label LUT $lut CARRY8 $c8 FF $ff DSP $dsp BRAM $bram cells $tot WNS $w"
+# }
+# read_verilog -sv /tmp/oezs/fib_lane_shift.sv
+# read_verilog -sv /tmp/oezs/orbit_engine.sv
+# read_xdc /tmp/oezs/clk.xdc
+# synth_design -top orbit_engine -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top orbit_engine -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1741816
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:03 ; elapsed = 00:00:04 . Memory (MB): peak = 2922.668 ; gain = 170.852 ; free physical = 467 ; free virtual = 48688
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'orbit_engine' [/tmp/oezs/orbit_engine.sv:25]
+INFO: [Synth 8-6157] synthesizing module 'fib_lane_shift' [/tmp/oezs/fib_lane_shift.sv:42]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter NL bound to: 32'sb00000000000000000000000000000100 
+	Parameter NC bound to: 32'sb00000000000000000000000000011110 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/oezs/fib_lane_shift.sv:104]
+INFO: [Synth 8-6155] done synthesizing module 'fib_lane_shift' (0#1) [/tmp/oezs/fib_lane_shift.sv:42]
+WARNING: [Synth 8-689] width (6) of port connection 'len0' does not match port width (5) of module 'fib_lane_shift' [/tmp/oezs/orbit_engine.sv:92]
+INFO: [Synth 8-6155] done synthesizing module 'orbit_engine' (0#1) [/tmp/oezs/orbit_engine.sv:25]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[1] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[2] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[3] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[1] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[2] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[3] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-3917] design orbit_engine has port r_len[5] driven by constant 0
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3011.605 ; gain = 259.789 ; free physical = 348 ; free virtual = 48570
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3011.605 ; gain = 259.789 ; free physical = 347 ; free virtual = 48570
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3011.605 ; gain = 259.789 ; free physical = 347 ; free virtual = 48570
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3011.605 ; gain = 0.000 ; free physical = 347 ; free virtual = 48570
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/oezs/clk.xdc]
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3111.984 ; gain = 0.000 ; free physical = 802 ; free virtual = 48562
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3112.020 ; gain = 0.000 ; free physical = 797 ; free virtual = 48558
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 3112.020 ; gain = 360.203 ; free physical = 794 ; free virtual = 48556
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 3119.988 ; gain = 368.172 ; free physical = 794 ; free virtual = 48556
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 3119.988 ; gain = 368.172 ; free physical = 794 ; free virtual = 48556
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 3119.988 ; gain = 368.172 ; free physical = 792 ; free virtual = 48555
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   21 Bit       Adders := 1     
+	   3 Input   20 Bit       Adders := 1     
+	   2 Input   15 Bit       Adders := 1     
+	   2 Input   14 Bit       Adders := 1     
+	   2 Input   13 Bit       Adders := 1     
+	   2 Input    5 Bit       Adders := 1     
++---Registers : 
+	               20 Bit    Registers := 10    
+	                7 Bit    Registers := 2     
+	                5 Bit    Registers := 4     
+	                4 Bit    Registers := 1     
++---Muxes : 
+	   4 Input   20 Bit        Muxes := 4     
+	   4 Input   13 Bit        Muxes := 1     
+	   4 Input   12 Bit        Muxes := 1     
+	   2 Input    7 Bit        Muxes := 1     
+	   4 Input    5 Bit        Muxes := 2     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    1 Bit        Muxes := 9     
+	   4 Input    1 Bit        Muxes := 9     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design orbit_engine has port r_len[5] driven by constant 0
+WARNING: [Synth 8-3917] design orbit_engine has port rho_hat[8] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 3119.988 ; gain = 368.172 ; free physical = 760 ; free virtual = 48524
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+
+ROM: Preliminary Mapping Report
++-------------+------------+---------------+----------------+
+|Module Name  | RTL Object | Depth x Width | Implemented As | 
++-------------+------------+---------------+----------------+
+|orbit_engine | PERM       | 128x7         | LUT            | 
+|orbit_engine | NODE_CLASS | 128x2         | LUT            | 
+|orbit_engine | PERM       | 128x7         | LUT            | 
+|orbit_engine | NODE_CLASS | 128x2         | LUT            | 
++-------------+------------+---------------+----------------+
+
+---------------------------------------------------------------------------------
+Finished ROM, RAM, DSP, Shift Register and Retiming Reporting
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3755.023 ; gain = 1003.207 ; free physical = 545 ; free virtual = 48028
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:21 ; elapsed = 00:00:22 . Memory (MB): peak = 3787.070 ; gain = 1035.254 ; free physical = 513 ; free virtual = 47996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 3787.070 ; gain = 1035.254 ; free physical = 513 ; free virtual = 47996
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3971.883 ; gain = 1220.066 ; free physical = 480 ; free virtual = 47808
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3971.883 ; gain = 1220.066 ; free physical = 480 ; free virtual = 47808
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3971.883 ; gain = 1220.066 ; free physical = 479 ; free virtual = 47807
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |    12|
+|2     |LUT1   |     9|
+|3     |LUT2   |    76|
+|4     |LUT3   |     2|
+|5     |LUT4   |     3|
+|6     |LUT5   |    51|
+|7     |LUT6   |    28|
+|8     |FDRE   |    60|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:24 ; elapsed = 00:00:25 . Memory (MB): peak = 3971.883 ; gain = 1220.066 ; free physical = 479 ; free virtual = 47807
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 3971.883 ; gain = 1119.652 ; free physical = 463 ; free virtual = 47791
+Synthesis Optimization Complete : Time (s): cpu = 00:00:25 ; elapsed = 00:00:26 . Memory (MB): peak = 3971.883 ; gain = 1220.066 ; free physical = 463 ; free virtual = 47791
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 3971.883 ; gain = 0.000 ; free physical = 589 ; free virtual = 47917
+INFO: [Netlist 29-17] Analyzing 12 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 2 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/oezs/clk.xdc]
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3971.883 ; gain = 0.000 ; free physical = 707 ; free virtual = 48036
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 9ce316ab
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+23 Infos, 10 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:36 ; elapsed = 00:00:35 . Memory (MB): peak = 3971.883 ; gain = 2254.355 ; free physical = 706 ; free virtual = 48036
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3215.216; main = 3215.216; forked = 338.201
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4657.504; main = 3945.926; forked = 1038.320
+# census "orbit_engine_TABLE_label"
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 4387.418 ; gain = 415.535 ; free physical = 644 ; free virtual = 47821
+@@@ orbit_engine_TABLE_label LUT 169 CARRY8 12 FF 60 DSP 0 BRAM 0 cells 247 WNS 0.609
+# close_design
+# read_verilog -sv /tmp/oezs/fib_lane_shift.sv
+WARNING: [filemgmt 56-12] File '/tmp/oezs/fib_lane_shift.sv' cannot be added to the project because it already exists in the project, skipping this file
+# read_verilog -sv /tmp/oezs/ztick8.sv
+# read_verilog -sv /tmp/oezs/zforce_class.sv
+# read_verilog -sv /tmp/oezs/orbit_engine_z.sv
+# read_xdc /tmp/oezs/clk.xdc
+WARNING: [filemgmt 56-128] File '/tmp/oezs/clk.xdc' is already in the project and will not be added again
+# synth_design -top orbit_engine_z -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top orbit_engine_z -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 393 ; free virtual = 47571
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'orbit_engine_z' [/tmp/oezs/orbit_engine_z.sv:54]
+INFO: [Synth 8-6157] synthesizing module 'ztick8' [/tmp/oezs/ztick8.sv:27]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-6155] done synthesizing module 'ztick8' (0#1) [/tmp/oezs/ztick8.sv:27]
+INFO: [Synth 8-6157] synthesizing module 'zforce_class' [/tmp/oezs/zforce_class.sv:55]
+	Parameter LW bound to: 32'sb00000000000000000000000000000011 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/oezs/zforce_class.sv:92]
+INFO: [Synth 8-6155] done synthesizing module 'zforce_class' (0#1) [/tmp/oezs/zforce_class.sv:55]
+INFO: [Synth 8-6157] synthesizing module 'fib_lane_shift' [/tmp/oezs/fib_lane_shift.sv:42]
+	Parameter W bound to: 32'sb00000000000000000000000000010100 
+	Parameter NL bound to: 32'sb00000000000000000000000000000100 
+	Parameter NC bound to: 32'sb00000000000000000000000000011110 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/oezs/fib_lane_shift.sv:104]
+INFO: [Synth 8-6155] done synthesizing module 'fib_lane_shift' (0#1) [/tmp/oezs/fib_lane_shift.sv:42]
+WARNING: [Synth 8-689] width (6) of port connection 'len0' does not match port width (5) of module 'fib_lane_shift' [/tmp/oezs/orbit_engine_z.sv:147]
+INFO: [Synth 8-6155] done synthesizing module 'orbit_engine_z' (0#1) [/tmp/oezs/orbit_engine_z.sv:54]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[1] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[2] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sa_r_reg[3] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[1] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[2] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-6014] Unused sequential element sb_r_reg[3] was removed.  [/tmp/oezs/fib_lane_shift.sv:100]
+WARNING: [Synth 8-3917] design orbit_engine_z has port r_len[5] driven by constant 0
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 392 ; free virtual = 47569
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 391 ; free virtual = 47569
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 391 ; free virtual = 47569
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 391 ; free virtual = 47569
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/oezs/clk.xdc]
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 373 ; free virtual = 47553
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 369 ; free virtual = 47549
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 534 ; free virtual = 47567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 534 ; free virtual = 47567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 534 ; free virtual = 47567
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 515 ; free virtual = 47550
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input   21 Bit       Adders := 2     
+	   3 Input   20 Bit       Adders := 1     
+	   2 Input   20 Bit       Adders := 1     
+	   2 Input   19 Bit       Adders := 1     
+	   5 Input    6 Bit       Adders := 6     
+	   2 Input    5 Bit       Adders := 1     
+	   2 Input    2 Bit       Adders := 2     
++---Registers : 
+	               20 Bit    Registers := 10    
+	                5 Bit    Registers := 4     
+	                4 Bit    Registers := 1     
+	                3 Bit    Registers := 16    
+	                1 Bit    Registers := 1     
++---Muxes : 
+	   4 Input   20 Bit        Muxes := 4     
+	   4 Input   13 Bit        Muxes := 1     
+	   4 Input   12 Bit        Muxes := 1     
+	   4 Input    5 Bit        Muxes := 2     
+	   4 Input    4 Bit        Muxes := 1     
+	   2 Input    4 Bit        Muxes := 2     
+	   2 Input    3 Bit        Muxes := 8     
+	   2 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+	   2 Input    1 Bit        Muxes := 10    
+	   4 Input    1 Bit        Muxes := 9     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design orbit_engine_z has port r_len[5] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:15 ; elapsed = 00:00:15 . Memory (MB): peak = 4387.418 ; gain = 0.000 ; free physical = 509 ; free virtual = 47545
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying XDC Timing Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Applying XDC Timing Constraints : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 478 ; free virtual = 47514
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 470 ; free virtual = 47506
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:22 ; elapsed = 00:00:22 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 468 ; free virtual = 47504
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 433 ; free virtual = 47469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 433 ; free virtual = 47469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 433 ; free virtual = 47469
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-------+------+
+|      |Cell   |Count |
++------+-------+------+
+|1     |CARRY8 |    14|
+|2     |LUT1   |     1|
+|3     |LUT2   |    94|
+|4     |LUT3   |    29|
+|5     |LUT4   |    13|
+|6     |LUT5   |    62|
+|7     |LUT6   |    43|
+|8     |FDRE   |    95|
++------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:25 ; elapsed = 00:00:25 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 433 ; free virtual = 47469
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 1 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:21 ; elapsed = 00:00:21 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 449 ; free virtual = 47485
+Synthesis Optimization Complete : Time (s): cpu = 00:00:26 ; elapsed = 00:00:26 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 449 ; free virtual = 47485
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4397.422 ; gain = 0.000 ; free physical = 449 ; free virtual = 47485
+INFO: [Netlist 29-17] Analyzing 14 Unisim elements for replacement
+INFO: [Netlist 29-28] Unisim Transformation completed in 0 CPU seconds
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/oezs/clk.xdc]
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4397.422 ; gain = 0.000 ; free physical = 524 ; free virtual = 47560
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: b9dd376b
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+25 Infos, 9 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:33 ; elapsed = 00:00:31 . Memory (MB): peak = 4397.422 ; gain = 10.004 ; free physical = 527 ; free virtual = 47563
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3698.640; main = 3522.665; forked = 337.806
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5433.746; main = 4395.426; forked = 1038.320
+# census "orbit_engine_Z_zerotable"
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+WARNING: [Timing 38-242] The property HD.CLK_SRC of clock port "clk" is not set. In out-of-context mode, this prevents timing estimation for clock delay/skew
+Resolution: Set the HD.CLK_SRC property of the out-of-context port to the location of the clock buffer instance in the top-level design
+get_timing_paths: Time (s): cpu = 00:00:15 ; elapsed = 00:00:16 . Memory (MB): peak = 4534.766 ; gain = 137.344 ; free physical = 524 ; free virtual = 47560
+@@@ orbit_engine_Z_zerotable LUT 242 CARRY8 14 FF 95 DSP 0 BRAM 0 cells 359 WNS 0.561
+# close_design
+# read_verilog -sv /tmp/oezs/ztick8.sv
+WARNING: [filemgmt 56-12] File '/tmp/oezs/ztick8.sv' cannot be added to the project because it already exists in the project, skipping this file
+# synth_design -top ztick8 -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top ztick8 -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 366 ; free virtual = 47401
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'ztick8' [/tmp/oezs/ztick8.sv:27]
+INFO: [Synth 8-6155] done synthesizing module 'ztick8' (0#1) [/tmp/oezs/ztick8.sv:27]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 506 ; free virtual = 47385
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 506 ; free virtual = 47385
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 506 ; free virtual = 47385
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 506 ; free virtual = 47385
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/oezs/clk.xdc]
+CRITICAL WARNING: [Vivado 12-4739] create_clock:No valid object(s) found for '-objects [get_ports -quiet clk]'. [/tmp/oezs/clk.xdc:1]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 499 ; free virtual = 47378
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 499 ; free virtual = 47378
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 514 ; free virtual = 47393
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 524 ; free virtual = 47403
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 524 ; free virtual = 47403
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 524 ; free virtual = 47404
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   5 Input    6 Bit       Adders := 6     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 508 ; free virtual = 47388
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 509 ; free virtual = 47388
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:12 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 501 ; free virtual = 47380
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT2 |     6|
+|2     |LUT3 |     5|
+|3     |LUT4 |     9|
+|4     |LUT5 |    13|
+|5     |LUT6 |    24|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:14 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:15 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 494 ; free virtual = 47374
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/oezs/clk.xdc]
+CRITICAL WARNING: [Vivado 12-4739] create_clock:No valid object(s) found for '-objects [get_ports -quiet clk]'. [/tmp/oezs/clk.xdc:1]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 591 ; free virtual = 47471
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 1be139d5
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+15 Infos, 0 Warnings, 2 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:16 . Memory (MB): peak = 4534.766 ; gain = 0.000 ; free physical = 571 ; free virtual = 47450
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3844.108; main = 3688.571; forked = 337.882
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5499.105; main = 4460.785; forked = 1038.320
+# census "ztick8_alone"
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+get_timing_paths: Time (s): cpu = 00:00:16 ; elapsed = 00:00:16 . Memory (MB): peak = 4544.770 ; gain = 10.004 ; free physical = 644 ; free virtual = 47108
+@@@ ztick8_alone LUT 57 CARRY8 0 FF 0 DSP 0 BRAM 0 cells 57 WNS 
+# close_design
+# read_verilog -sv /tmp/oezs/zforce_class.sv
+WARNING: [filemgmt 56-12] File '/tmp/oezs/zforce_class.sv' cannot be added to the project because it already exists in the project, skipping this file
+# synth_design -top zforce_class -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top zforce_class -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Designutils 20-5008] Incremental synthesis strategy default
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting RTL Elaboration : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 526 ; free virtual = 46990
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'zforce_class' [/tmp/oezs/zforce_class.sv:55]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/tmp/oezs/zforce_class.sv:92]
+INFO: [Synth 8-6155] done synthesizing module 'zforce_class' (0#1) [/tmp/oezs/zforce_class.sv:55]
+---------------------------------------------------------------------------------
+Finished RTL Elaboration : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 547 ; free virtual = 47010
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 546 ; free virtual = 47010
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 1 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 546 ; free virtual = 47010
+---------------------------------------------------------------------------------
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 546 ; free virtual = 47010
+INFO: [Project 1-570] Preparing netlist for logic optimization
+
+Processing XDC Constraints
+Initializing timing engine
+Parsing XDC File [/tmp/oezs/clk.xdc]
+CRITICAL WARNING: [Vivado 12-4739] create_clock:No valid object(s) found for '-objects [get_ports -quiet clk]'. [/tmp/oezs/clk.xdc:1]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+Completed Processing XDC Constraints
+
+Netlist sorting complete. Time (s): cpu = 00:00:00.01 ; elapsed = 00:00:00 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 559 ; free virtual = 47022
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Constraint Validation Runtime : Time (s): cpu = 00:00:00 ; elapsed = 00:00:00.01 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 559 ; free virtual = 47022
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 582 ; free virtual = 47046
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 582 ; free virtual = 47046
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Applying 'set_property' XDC Constraints
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished applying 'set_property' XDC Constraints : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 582 ; free virtual = 47046
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 611 ; free virtual = 47075
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    2 Bit       Adders := 2     
++---Muxes : 
+	   4 Input   13 Bit        Muxes := 1     
+	   4 Input   12 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design zforce_class has port rho_a[8] driven by constant 0
+WARNING: [Synth 8-3917] design zforce_class has port rho_b[2] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 618 ; free virtual = 47083
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 618 ; free virtual = 47083
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:11 ; elapsed = 00:00:11 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 618 ; free virtual = 47083
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT4 |     1|
+|2     |LUT5 |     4|
+|3     |LUT6 |     7|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:13 ; elapsed = 00:00:13 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+Synthesis Optimization Complete : Time (s): cpu = 00:00:14 ; elapsed = 00:00:14 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 604 ; free virtual = 47068
+INFO: [Project 1-570] Preparing netlist for logic optimization
+Parsing XDC File [/tmp/oezs/clk.xdc]
+CRITICAL WARNING: [Vivado 12-4739] create_clock:No valid object(s) found for '-objects [get_ports -quiet clk]'. [/tmp/oezs/clk.xdc:1]
+Resolution: Check if the specified object(s) exists in the current design. If it does, ensure that the correct design hierarchy was specified for the object. If you are working with clocks, make sure create_clock was used to create the clock object before it is referenced.
+Finished Parsing XDC File [/tmp/oezs/clk.xdc]
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 724 ; free virtual = 47188
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e6db4d40
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+16 Infos, 2 Warnings, 2 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:17 ; elapsed = 00:00:15 . Memory (MB): peak = 4544.770 ; gain = 0.000 ; free physical = 724 ; free virtual = 47188
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 3844.972; main = 3689.606; forked = 337.839
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 5507.109; main = 4468.789; forked = 1038.320
+# census "zforce_class_alone"
+INFO: [Timing 38-35] Done setting XDC timing constraints.
+get_timing_paths: Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 4552.773 ; gain = 8.004 ; free physical = 742 ; free virtual = 47206
+@@@ zforce_class_alone LUT 12 CARRY8 0 FF 0 DSP 0 BRAM 0 cells 13 WNS 
+# puts "@@@ DONE"
+@@@ DONE
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 10 03:09:29 2026...

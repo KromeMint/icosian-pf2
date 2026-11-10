@@ -1,0 +1,42 @@
+======================================================================================
+HISTORICAL DATA -- TEN BODIES, e FROM 0.0067 TO 0.890
+======================================================================================
+  invariant plane: Psi30(t) residual 7.936e-168;  fold axis 126.000000 deg = omega
+
+  TARGET BODY NAME, read from each file (NOT assumed from the request):
+      MERCURY  Mercury (199)
+        VENUS  Venus (299)
+          EMB  Earth-Moon Barycenter (3)
+         MARS  Mars (499)
+        CERES  1 Ceres (A801 AA)
+      JUPITER  Jupiter (599)
+       SATURN  Saturn Barycenter (6)
+      NEPTUNE  Neptune Barycenter (8)
+       ICARUS  1566 Icarus (1949 MA)
+     PHAETHON  3200 Phaethon (1983 TB)
+
+       body         a (km)         e   revs |  NATIVE vs closed |     HOST vs REAL DE441
+  --------------------------------------------------------------------------------------
+    MERCURY     57908985.6  0.205650  16.60 |         5.146e-16 |      32161.1 km 5.55e-04
+      VENUS    108207621.1  0.006745   6.50 |         4.131e-16 |      89786.0 km 8.30e-04
+        EMB    149599477.8  0.016757   4.00 |         3.984e-16 |      61725.7 km 4.13e-04
+       MARS    227931379.7  0.093500   2.13 |         5.230e-16 |     126160.8 km 5.54e-04
+      CERES    414279781.3  0.076875   0.87 |         4.316e-16 |    4714167.2 km 1.14e-02
+    JUPITER    778290570.1  0.048756   0.34 |         3.063e-16 |     797360.2 km 1.02e-03
+     SATURN   1433224184.2  0.051009   0.13 |         4.991e-16 |    3371999.9 km 2.35e-03
+    NEPTUNE   4516527520.2  0.009915   0.02 |         4.223e-16 |    1707152.2 km 3.78e-04
+     ICARUS    161285121.1  0.826980   3.57 |         4.620e-16 |      76115.3 km 4.72e-04
+   PHAETHON    190191034.1  0.889866   2.79 |         4.701e-16 |      67767.6 km 3.56e-04
+
+  NATIVE worst over all ten = 5.230e-16 of a
+  and it does NOT degrade with e: e=0.0067 -> 4.131e-16;  e=0.8899 -> 4.701e-16
+
+  ⚑ THE HIGH-e ASTEROIDS ARE THE MOST ACCURATE vs REAL DE441: PHAETHON 3.56e-04, ICARUS 4.72e-04
+  ⚑⚑ AND THAT KILLS THE LAST CERES HYPOTHESIS: Phaethon is in a similar region,
+     MORE eccentric, equally Jupiter-perturbed -- and reads 32x BETTER.
+     'asteroid belt / Jupiter perturbation' is OUT, alongside force ratio,
+     barycentre and short arc (all M123). CERES: **NOT IDENTIFIED**.
+
+  col 4 = exact native arithmetic vs the closed form, SAME clock, fraction of a
+  col 5 = host propagation vs REAL WITHHELD DE441 states, km and fraction of a
+  TWO SEPARATE MEASUREMENTS. NOT multiplied.

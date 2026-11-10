@@ -1,0 +1,26 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 03:06:31 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/soff/xsim_script.tcl
+# xsim {soff} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_orbit_engine_z : ZERO-TABLE engine ===
+  CONVENTION GATE  class match 120/120   cls_valid 120/120
+  census           {0:2, 1:40, 2:30, 3:48}  expected {0:2, 1:40, 2:30, 3:48}
+  ORBIT            limb-exact ticks 30/30   tick_exact high 30/30
+  tick_exact_sticky 0 (must be 0)   closed asserted early 0 (must be 0)   closed@30 1 (must be 1)
+  PLANTED FAULTS (must fire):
+    wrong convention (w<->y)  84/120 disagreements                 FIRES
+    out-of-plate limb (2,1)   cls_valid low: 1                 FIRES
+OEZ_PASS
+$finish called at time : 5481 ns : File "/tmp/oez/tb_orbit_engine_z.sv" Line 145
+exit
+INFO: xsimkernel Simulation Memory Usage: 147864 KB (Peak: 209300 KB), Simulation CPU Usage: 760 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 03:06:34 2026...
