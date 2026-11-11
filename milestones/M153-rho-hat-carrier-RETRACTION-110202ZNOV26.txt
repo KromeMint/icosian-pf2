@@ -1,0 +1,66 @@
+=== RETRACTION: rho_hat_e IS AN EDGE QUANTITY, AND I BUILT A NODE ONE ===
+
+--- THE CORPUS'S OWN FRAMING, BESIDE MINE ------------------------------
+  CORPUS  F11 'Native Regge-Einstein equation (THREE-FIELD coupling)'
+          'A defining relation among the THREE NATIVE FIELDS, not an
+           independent law.'   fields: curv_e | G_nat | rho_hat_e
+          G_nat is a SUSCEPTIBILITY (kappa/gap). rho_hat_e is an
+          INFORMATION DENSITY. The edge is the CODIM-2 TORSION locus.
+  MINE    M151 'ALL FOUR FORCES' with 'GRAVITY' as one of them;
+          M142 'R40 IS the force law'; rho_hat called a 'SOURCE TERM'.
+  ⛔ THE NOUN 'force' DOES NOT OCCUR IN THE FIELD EQUATIONS DOCUMENT.
+    Every occurrence is the VERB. The taxonomy is mine, from the SM.
+
+--- THE CARRIER, MEASURED ----------------------------------------------
+  [PASS] valence 12 at <p,q> = phi/2 exactly                    
+   directed edges 1440   undirected 720
+  [PASS] 1440 directed / 720 undirected, as F11 and M132 have it 
+  [PASS] CONTROL: the tick MAPS EDGES TO EDGES (a carrier isometry) if this failed, 'edge classes' would be meaningless
+   tick orbits on DIRECTED edges   : 48  (all size 30)
+   tick orbits on UNDIRECTED edges : 24  (all size 30)
+   tick orbits on NODES            : 4  (all size 30)
+  [PASS] 48 directed / 24 undirected edge classes, all of size 30 
+  [PASS] and only 4 NODE loops -- a SIX-FOLD coarser carrier    
+
+--- ⛔ THE PROJECTION: HOW MUCH DOES A NODE FUNCTION PIN DOWN? ---------
+   projection row sums : ['360', '360', '360', '360']
+  [PASS] CONTROL: every row sums to 360 (30 per class x 12 valence accounting) a conservation check on the matrix I built
+   rank 4 of 4 node dims ; NULLITY 20 of 24 edge dims
+  [PASS] the projection is SURJECTIVE onto the node-loop space  
+  [PASS] ⛔ 20 EDGE DIMENSIONS PROJECT TO ZERO -- the node function cannot pin them exact rational rank, not a float rank (M133)
+
+=== WHAT IS RETRACTED, AND WHAT SURVIVES ==============================
+  ⛔ RETRACTED -- M152's "PARAMETER-FREE":
+     a tick-invariant UNDIRECTED edge function has 24 free values;
+     fixing ALL FOUR node-loop values leaves 20 UNDETERMINED.
+     I determined 2 coefficients of a 4-dimensional NODE space and
+     reported it as determining rho_hat. IT DOES NOT.
+  ⛔ RETRACTED -- M151's "ALL FOUR FORCES" as a taxonomy, and the word
+     "GRAVITY" for the order-3 metric/torsion development.
+  ⛔ RETRACTED -- rho_hat as a "SOURCE TERM". It is an INFORMATION
+     DENSITY: a mean-subtracted relative entropy against Haar.
+
+  ⚑ WHAT SURVIVES, UNCHANGED, BECAUSE IT WAS MEASURED NOT FRAMED:
+     · the four node-loops, their exact Z[phi] curvatures, the chirality
+       pairing and its phi^2 ratio                        [M145/M151]
+     · the two curvature differences ARE phi/2 and 1-phi/2 exactly, as
+       integer pairs summing to (2,0)/2 = 1               [M152]
+       -- a TRUE fact about the four node-loops; NOT a determination of
+          rho_hat_e
+     · the pairing discriminant: only one of three pairings is distinct
+     · C7 holonomic, the geometric series at phi/2       [M144]
+     · su(2)_L = C^6 and su(2)_R = C^25, exactly         [M150/M151]
+     · su(3) over Z[omega], 81/81, the ramified prime    [M149]
+     · the recorded force_class.vh is ILLEGAL (kernel weight 696/5) AND
+       falsely precise (59,016x) AND on the WRONG CARRIER -- three
+       independent defects, the third one new this watch
+
+  ⇒ THE REAL OPEN ITEM, NAMED NOT FILLED: F11 defines rho_hat_e via
+    rho_e, THE STATE AT AN EDGE, and THE CORPUS DOES NOT SPECIFY rho_e
+    PER EDGE. Until it does, rho_hat_e is a 24-dimensional unknown with
+    20 dimensions invisible to any node-level measurement. Choosing a
+    state to fill it would be the fitting error one level deeper -- the
+    same shape as F14's "CONDITIONAL on content".
+
+  gates: 8/8
+RHO_HAT_CARRIER_RETRACTED
