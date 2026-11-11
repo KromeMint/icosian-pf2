@@ -15,8 +15,14 @@
 #     'the geometry already has it', the correct action is NOT to write the file. It is to
 #     say so and stop."
 #
-# ⛔⛔ F14's ANOMALY IS "CONDITIONAL ON CONTENT (K2)" AND THE CORPUS DOES NOT STATE THE
-#   CONTENT. The hazard is fitting: I could SELECT a multiplet content that makes the sums
+# ⛔⛔ CORRECTED `111314Z`: F14's ANOMALY IS "CONDITIONAL ON CONTENT (K2)" AND **F14** DOES
+#   NOT STATE THE CONTENT -- BUT R27 DOES, AND I ONLY READ F14. R27's verification line names
+#   (Q,L,u_c,d_c,e_c) with Y6 = {+1,-3,-4,+2,+6} and both sums vanish (verified in
+#   pf/hypercharge.py: 15 states, Sum mult.Y6 = 0 and Sum mult.Y6^3 = 0).
+#   ⇒ THE REFUSAL BELOW STILL STANDS, FOR A BETTER REASON: that content is SM-NAMED, so
+#     ENGINE RULE 3 makes it a COMPARISON and never a derivation step. The reason is not
+#     "no content is stated" -- it is "the stated content is SM".
+#   THE ORIGINAL WORDING, KEPT: The hazard is fitting: I could SELECT a multiplet content that makes the sums
 #   vanish and report "anomaly-free". So this is ENUMERATION, NOT SELECTION -- the COUNT of
 #   satisfying contents is the output. A condition most contents satisfy is NOT EVIDENCE,
 #   and saying so is the result.
