@@ -313,12 +313,23 @@ def main():
     Pf = {n: sum((f[h] for h in hops[n]), F(0)) / VALENCE for n in C.nodes}
     mism = sum(1 for n in C.nodes
                if sum((f[h] for h in hops[tick(n)]), F(0)) / VALENCE != Pf[tick(n)])
-    R.check("⚑ [C, P] = 0 ON ALL 120 NODES -- THE TICK PRESERVES THE NINE CHANNELS",
+    # ⛔⛔ CORRECTED `111110Z` -- THIS GATE'S ORIGINAL DETAIL TEXT OVERCLAIMED. It read
+    #   "THE STATIC SOLVE AND THE TIME EVOLUTION LIVE IN THE SAME NINE CHANNELS. The
+    #   engine is CLOSED." MEASURED IN pf/evolve.py: the tick does NOT preserve class
+    #   functions -- 118 of 120 violations after ONE tick. What it preserves is each
+    #   ISOTYPIC BLOCK (0 of 14,400 commutation violations, all nine blocks).
+    #   ⇒ STATICS lives in the 9-DIMENSIONAL class-function space; DYNAMICS preserves the
+    #     NINE ISOTYPIC BLOCKS, dims {1,4,4,9,9,16,16,25,36} = 120. TWO DIFFERENT SPACES
+    #     INDEXED BY THE SAME NINE IRREPS, and I conflated them because the index is shared.
+    #   [C,P] = 0 is still true and still load-bearing: it buys that the tick respects P's
+    #   eigenspaces. It does NOT buy "evolution is nine numbers".
+    R.check("⚑ [C, P] = 0 ON ALL 120 NODES -- the tick respects P's eigenspaces",
             mism == 0,
             fault=False, fault_must_be=False,
-            detail="%d/120 mismatches with a generic f ⇒ THE STATIC SOLVE AND THE TIME "
-                   "EVOLUTION LIVE IN THE SAME NINE CHANNELS. The engine is CLOSED."
-                   % mism)
+            detail="%d/120 mismatches with a generic f. ⇒ The tick preserves the nine "
+                   "ISOTYPIC BLOCKS (see pf/evolve.py). It does NOT preserve class "
+                   "functions, so STATICS (9 dims) and DYNAMICS (120 dims in nine "
+                   "blocks) are DIFFERENT SPACES sharing an index." % mism)
     c15 = C.e
     for _ in range(15):
         c15 = tick(c15)
@@ -334,9 +345,9 @@ def main():
             detail="orbit lengths %s ; C^15 is NOT the identity (the control)"
                    % sorted(ords))
 
-    R.note("⇒ THE ENGINE", "nine exact values in Q(phi), for STATICS AND DYNAMICS "
-                           "ALIKE. No 120x120 inverse, no iteration to tolerance, "
-                           "no index.")
+    R.note("⇒ THE ENGINE", "STATICS is nine exact values in Q(phi) -- no 120x120 "
+                           "inverse, no iteration to tolerance, no index. DYNAMICS is "
+                           "NOT nine numbers; see pf/evolve.py.")
     return R.report()
 
 
