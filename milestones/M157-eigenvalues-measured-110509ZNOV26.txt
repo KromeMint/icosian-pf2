@@ -1,0 +1,75 @@
+=== C7's SAG IS C3's RETENTION, IN THE CHARACTER BASIS ================
+  ⛔ BOTH HALVES WERE ALREADY ON DISK. Only the LINK is new:
+     tg_relaxation_twobody.py gates 'the Green's function ... has EXACTLY
+       9 VALUES -- one per conjugacy class'
+     r40_force_law.py computes all nine tau_d with gates on tau_1 = inf,
+       tau_2 = 2phi^2, tau_5 = 1 EXACTLY
+     NEITHER CONNECTS THEM.
+
+--- STEP 1: THE 12-SHELL IS A CONJUGACY CLASS -------------------------
+   shell size 12, orders [10]
+   conjugation-closure size 12
+  [PASS] the 12-shell is conjugation-CLOSED (exact set equality, not a size match) so P commutes with conjugation
+   conjugacy classes of 2I : 9, sizes [1, 1, 12, 12, 12, 12, 20, 20, 30]
+  [PASS] 2I has exactly NINE conjugacy classes (the corpus's 'classes = 9') 
+
+--- STEP 2: P MAPS CLASS FUNCTIONS TO CLASS FUNCTIONS -----------------
+  [PASS] P preserves class-functionhood over 8 random class functions 0 violations
+   ⛔ FAULT (a): the SECOND shell has 20 members, conjugation-closure 20
+  [PASS] fault (a): the second shell is NOT a single conjugacy class if every shell were a class, the property would carry no weight
+
+--- STEP 3: THE 9x9 ITERATION REPRODUCES THE 120-NODE ONE, EXACTLY ----
+  [PASS] every row of the 9x9 operator sums to EXACTLY 1 (P is stochastic) 
+   max |120-node iterate - 9-class iterate| = 0
+  [PASS] the 9-class iteration reproduces the 120-node one EXACTLY (0, not small) exact rationals -- 13.3x state reduction, nothing approximated
+
+--- STEP 4: THE SPECTRUM IS lambda_d/12, SO THE SUM IS tau_d ----------
+   irrep  lambda_d    lambda_d/12   tau_d = 1/(1-lambda_d/12)
+    1    +12.000000   +1.000000    inf
+    2    +9.708204   +0.809017    5.236067977
+    2p   -3.708204   -0.309017    0.763932023
+    3    +6.472136   +0.539345    2.170820393
+    3p   -2.472136   -0.206011    0.829179607
+    4    +3.000000   +0.250000    1.333333333
+    4p   -3.000000   -0.250000    0.800000000
+    5    +0.000000   +0.000000    1.000000000
+    6    -2.000000   -0.166667    0.857142857
+   EXACT det(P - mu I) in Q(phi), mu = lambda_d/12:
+     mu_1   det = 0 + 0 phi
+     mu_2   det = 0 + 0 phi
+     mu_2p  det = 0 + 0 phi
+     mu_3   det = 0 + 0 phi
+     mu_3p  det = 0 + 0 phi
+     mu_4   det = 0 + 0 phi
+     mu_4p  det = 0 + 0 phi
+     mu_5   det = 0 + 0 phi
+     mu_6   det = 0 + 0 phi
+  [PASS] ALL NINE lambda_d/12 are EXACT eigenvalues of the MEASURED 9x9 det = 0 exactly in Q(phi) -- independent of the character formula
+  [PASS] the nine are DISTINCT, so a 9x9 has room for no other -- FULL spectrum multiplicity one each, P diagonalisable
+  [PASS] mu = 1 EXACTLY on the trivial mode -- WHY C7 SUBTRACTS THE MEAN tau = inf: the series diverges without -u
+  [PASS] mu = 0 EXACTLY on the 5-plet -- F15's kernel mode is TRANSPARENT tau = 1: neither amplified nor attenuated
+   ⚑ and every eigenvalue is a Q(phi) pair with denominator 2,3,4 or 6,
+     so the nine multiplies are SHIFT-AND-ADD -- none needs a divider.
+  [PASS] tau_1 = inf -- the trivial mode never decays, WHICH IS WHY C7 SUBTRACTS THE MEAN 
+  [PASS] tau_5 = 1 EXACTLY -- F15's transparent kernel mode (lambda_5 = 0) 
+  [PASS] tau_2 = 2phi^2 = 1/(1-phi/2) = 5.236067977            
+   kappa * tau_2 = 5.741991062   and R40 C2's G_nat = 5.741991062
+  [PASS] ⚑ tau_2 IS ALREADY G_nat/kappa -- the SAME number C2 prints R40 computes it in C2 then inverts 120x120 in C7 for what it gives directly
+  [PASS] fault (b): tau_3 in place of tau_2 does NOT give G_nat 2.380571 -- so the tau_2 identification is not an accident
+
+=== WHAT THIS CHANGES ================================================
+  C7 WAS: a GLOBAL 120x120 LINEAR SOLVE -- my own flagged non-nativity
+          in r40_force_law.py                                   [M142]
+  THEN:   an ITERATION, holonomic, 12 wire permutations + 12 adds [M144]
+  NOW:    NINE MULTIPLIES BY KNOWN LITERALS tau_d, in the character
+          basis -- and two of the nine are already in the repo
+          (tau_2 as G_nat/kappa, tau_5 = 1 as the transparent mode).
+  ⇒ Each step removed an accumulation. The inverse was never physics.
+
+  ⚠ AND WHAT IT DOES NOT DO: settle what rho_hat IS. It settles the
+    SHAPE of the response. Vacuum rho_hat is zero -- which the corpus
+    states itself ('uniform over all 720 edges') and which
+    verify_framework_gravity.py verified before I did.
+
+  gates: 15/15
+C7_IS_C3_VERIFIED

@@ -36,7 +36,40 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
-PER_FILE_TIMEOUT = 420
+PER_FILE_TIMEOUT = 150   # v1 used 420: a full pass was slow enough to discourage the habit
+
+# ⛔⛔⛔ v2, AND THE REASON IS THAT v1 COMMITTED THE DEFECT IT WAS WRITTEN TO CATCH.
+#   v1 classified a file by its VERDICT TOKEN and called the result "RED", then reported 13
+#   files as UNEXPECTED RED. Measured afterwards: `rho_hat_moments.py` prints
+#   RHO_MOMENTS_FAIL and EXITS 0. `curv_e_edge_graph.py` prints
+#   CURV_E_DERIVATION_DOES_NOT_CLOSE and EXITS 0. `check_zphys.py` is NOT A GATE AT ALL --
+#   it is a log checker that prints a usage line and exits 0.
+#   ⇒ SO v1 CONFLATED `rc` WITH THE TOKEN -- which is EXACTLY M145's defect class, a verdict
+#     that disagrees with the exit code, in the very instrument built to find it.
+#   ⇒ v2 REPORTS BOTH SEPARATELY AND TREATS THEIR DISAGREEMENT AS THE FINDING, because that
+#     disagreement is the thing worth counting. A file that prints FAIL and exits 0 is
+#     invisible to any harness that greps rc, and there are more of them than M145 found.
+NOT_A_GATE = {
+    # takes an argument and checks a simulation log -- no verdict of its own
+    "check_zphys.py",
+}
+
+# RED FOR A DOCUMENTED, ALREADY-DIAGNOSED REASON. Distinct from "red and unexplained".
+DOCUMENTED_FAIL = {
+    "rho_hat_moments.py":
+        "NODE_CLASS index mismatch -- M132's 81/120 numbering defect. ALREADY FIXED "
+        "ELSEWHERE: zforce_class reads the class off the node's own w limb instead of a "
+        "table. ⚑ Its ORTHONORMALITY gate PASSES at 0/45, so the irrep decomposition "
+        "M152's spinor-zero witness rests on is sound.",
+    "curv_e_edge_graph.py":
+        "CURV_E_DERIVATION_DOES_NOT_CLOSE -- and it says so deliberately. Part closes "
+        "(tr R = phi => 72 deg EXACT on all 1200 triangles), part does not. Left visible.",
+    "tg_audit.py":
+        "its Brouwer mean-a check is EXPECTED TO FAIL, deliberately -- '~8x too small "
+        "and the check above is EXPECTED TO FAIL, so the gap stays visible. I do not have "
+        "the right explanation and I am not substituting another one.' THAT IS THE 8x THE "
+        "WORK ORDER WARNS ABOUT.",
+}
 
 # Gates that are RED ON PURPOSE: each reports a real open defect. Listed so a reader can
 # tell "red because broken" from "red because it is doing its job".
@@ -120,18 +153,46 @@ def main():
         base = os.path.basename(f)
         p = os.path.join(REPO, f)
         try:
-            pr = subprocess.run([sys.executable, p], cwd=REPO, capture_output=True,
+            # ⛔⛔ v3: RUN EACH GATE FROM ITS OWN DIRECTORY. v1/v2 used cwd=REPO and
+            #   reported validate_stack.py, inv3_modes.py and test_vs_horizons.py as
+            #   rc=1 RED. Run from host/horizons/ they PASS -- validate_stack prints
+            #   "=== PASS (0 failures)" with the accuracy figures intact. THEY ARE
+            #   WORKING-DIRECTORY DEPENDENT AND MY SWEEP WAS THE BUG, NOT THEM.
+            #   That is the THIRD distinct defect in this instrument in one night:
+            #     1. token read as rc  -> 13 false reds
+            #     2. non-gates swept as gates
+            #     3. cwd-dependent gates run from the wrong directory -> >=3 false reds
+            #   An instrument built to stop me trusting unverified claims produced three
+            #   classes of unverified claim. Recorded, not smoothed over.
+            pr = subprocess.run([sys.executable, os.path.basename(p)],
+                                cwd=os.path.dirname(p), capture_output=True,
                                 text=True, timeout=PER_FILE_TIMEOUT)
             rc = pr.returncode
             toks = TOKEN.findall(pr.stdout)
             tok = toks[-1] if toks else "-"
             blob = (pr.stdout + pr.stderr)
-            if "NOT MEASURED" in blob or (rc == 2 and base in NEEDS):
+            # ⛔ THE TOKEN AND rc ARE SEPARATE EVIDENCE AND v2 KEEPS THEM SEPARATE.
+            #   A token ending _FAIL / _INCOMPLETE / DOES_NOT_CLOSE is a SELF-REPORTED
+            #   failure; rc != 0 is a MACHINE-READABLE one. When they disagree, THAT is the
+            #   finding -- a file that prints FAIL and exits 0 is invisible to any harness
+            #   that greps rc, which is M145's defect class.
+            tok_bad = bool(tok != "-" and (tok.endswith("_FAIL")
+                                           or tok.endswith("_INCOMPLETE")
+                                           or "DOES_NOT_CLOSE" in tok))
+            if base in NOT_A_GATE:
+                state = "NOT A GATE"
+            elif "NOT MEASURED" in blob or (rc == 2 and base in NEEDS):
                 state = "NOT MEASURED"
+            elif tok_bad and rc == 0:
+                state = "⛔ FAIL-AT-rc0"          # the defect this instrument exists for
             elif rc == 0:
                 state = "PASS"
+            elif base in KNOWN_RED:
+                state = "RED (ON PURPOSE)"
+            elif base in DOCUMENTED_FAIL:
+                state = "RED (DOCUMENTED)"
             else:
-                state = "RED (ON PURPOSE)" if base in KNOWN_RED else "RED"
+                state = "RED"
         except subprocess.TimeoutExpired:
             rc, tok, state = None, "-", "TIMEOUT"
         except Exception as e:                       # noqa: BLE001
@@ -139,6 +200,11 @@ def main():
             out.append("   ⛔ %s raised %s" % (base, type(e).__name__))
         states[state] = states.get(state, 0) + 1
         rows.append((base, tok, rc, state, claim_of(p)))
+        # ⛔ PROGRESS SIGNAL. v1 buffered everything to the end, so "working" was
+        #   indistinguishable from "hung" and I had to read /proc to find out. A silent
+        #   instrument does not get used.
+        print("  .. %-30s rc=%-4s %-16s %s" % (base, "-" if rc is None else rc,
+                                               state, tok), flush=True)
 
     out.append("  %-30s %-24s %-4s %-16s" % ("file", "verdict token", "rc", "state"))
     for base, tok, rc, state, claim in rows:
@@ -166,6 +232,24 @@ def main():
     ck("the known-red gates are STILL red (if one went green, say why)",
        all(b in seen_red for b in KNOWN_RED),
        "a known-red gate turning green silently is the thing to catch")
+
+    frc0 = [(b, t) for b, t, _, s, _ in rows if s == "⛔ FAIL-AT-rc0"]
+    out.append("")
+    out.append("--- ⛔⛔ FAIL-AT-rc0: PRINTS A FAILURE, EXITS 0 -----------------------")
+    out.append("  M145 found FOUR of these. This is the full count, and it is the reason")
+    out.append("  v2 exists: v1 read the TOKEN and called it rc, committing the very")
+    out.append("  defect it was built to find.")
+    for b, t in frc0:
+        note = DOCUMENTED_FAIL.get(b)
+        out.append("   %-30s %s" % (b, t))
+        if note:
+            out.append("      DOCUMENTED: %s" % note)
+        else:
+            out.append("      ⛔ UNDOCUMENTED -- this one needs an explanation.")
+    ck("every FAIL-AT-rc0 gate is DOCUMENTED (an undocumented one is the finding)",
+       all(b in DOCUMENTED_FAIL for b, _ in frc0),
+       "%d of %d documented" % (sum(1 for b, _ in frc0 if b in DOCUMENTED_FAIL),
+                                len(frc0)))
 
     unexpected = [b for b, _, _, s, _ in rows if s == "RED"]
     out.append("")

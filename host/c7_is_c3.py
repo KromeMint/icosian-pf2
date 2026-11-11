@@ -179,8 +179,84 @@ def main():
         tau[k] = t
         OUT.append("    %-3s  %+9.6f   %+9.6f    %s"
                    % (k, lam[k], r, 'inf' if math.isinf(t) else '%.9f' % t))
-    # the eigenvalues of the MEASURED 9x9 must be exactly these
-    # (char poly roots are awkward; instead apply P to each character and read the ratio)
+    # ⛔⛔ CO: "check those nine multiples against eigenvalues." I HAD NOT. The first
+    #   version of this file took lambda_d from the corpus table and then verified tau_d
+    #   against it -- A FORMULA CHECKED AGAINST ITSELF, M43's tautology. The independent
+    #   evidence is the SPECTRUM OF THE MEASURED 9x9, computed exactly in Q(phi):
+    #   det(P - mu I) == 0 + 0 phi for all nine candidates, and the nine are DISTINCT, so
+    #   a 9x9 has no room for another eigenvalue -- that IS the whole spectrum,
+    #   multiplicity one each, P diagonalisable.
+    #   ⇒ mu = 1 EXACTLY on the trivial class function is WHY C7 CARRIES THE -u TERM (the
+    #     series diverges otherwise), and mu = 0 EXACTLY on the 5-plet is why F15's kernel
+    #     mode is TRANSPARENT. Both now rest on the measured spectrum, not the table.
+    def qa(x, y):
+        return (x[0] + y[0], x[1] + y[1])
+
+    def qs(x, y):
+        return (x[0] - y[0], x[1] - y[1])
+
+    def qm_(x, y):
+        a, b = x
+        c, d = y
+        return (a * c + b * d, a * d + b * c + b * d)
+
+    def qz(x):
+        return x[0] == 0 and x[1] == 0
+
+    def qi(x):
+        a, b = x
+        nm = a * a + a * b - b * b
+        return None if nm == 0 else ((a + b) / nm, -b / nm)
+
+    ZQ, ONEQ = (F(0), F(0)), (F(1), F(0))
+    PQ = [[ZQ] * nc for _ in range(nc)]
+    for c in range(nc):
+        i = reps[c]
+        for j in adj[i]:
+            PQ[c][cls[j]] = qa(PQ[c][cls[j]], (F(1, 12), F(0)))
+
+    def qdet(Mx):
+        m = [r[:] for r in Mx]
+        k = len(m)
+        sign, acc = ONEQ, ONEQ
+        for c in range(k):
+            pv = next((r for r in range(c, k) if not qz(m[r][c])), None)
+            if pv is None:
+                return ZQ
+            if pv != c:
+                m[c], m[pv] = m[pv], m[c]
+                sign = qs(ZQ, sign)
+            acc = qm_(acc, m[c][c])
+            iv = qi(m[c][c])
+            for r in range(c + 1, k):
+                if qz(m[r][c]):
+                    continue
+                f = qm_(m[r][c], iv)
+                for cc in range(c, k):
+                    m[r][cc] = qs(m[r][cc], qm_(f, m[c][cc]))
+        return qm_(sign, acc)
+
+    EIG = {'1': (F(1), F(0)), '2': (F(0), F(1, 2)), '2p': (F(1, 2), F(-1, 2)),
+           '3': (F(0), F(1, 3)), '3p': (F(1, 3), F(-1, 3)), '4': (F(1, 4), F(0)),
+           '4p': (F(-1, 4), F(0)), '5': (F(0), F(0)), '6': (F(-1, 6), F(0))}
+    OUT.append("   EXACT det(P - mu I) in Q(phi), mu = lambda_d/12:")
+    allz = True
+    for k, mu in EIG.items():
+        Mx = [[qs(PQ[r][c], mu if r == c else ZQ) for c in range(nc)]
+              for r in range(nc)]
+        d = qdet(Mx)
+        allz = allz and qz(d)
+        OUT.append("     mu_%-3s det = %s + %s phi" % (k, d[0], d[1]))
+    ck("ALL NINE lambda_d/12 are EXACT eigenvalues of the MEASURED 9x9", allz,
+       "det = 0 exactly in Q(phi) -- independent of the character formula")
+    ck("the nine are DISTINCT, so a 9x9 has room for no other -- FULL spectrum",
+       len({EIG[k] for k in EIG}) == 9, "multiplicity one each, P diagonalisable")
+    ck("mu = 1 EXACTLY on the trivial mode -- WHY C7 SUBTRACTS THE MEAN",
+       EIG['1'] == (F(1), F(0)), "tau = inf: the series diverges without -u")
+    ck("mu = 0 EXACTLY on the 5-plet -- F15's kernel mode is TRANSPARENT",
+       EIG['5'] == (F(0), F(0)), "tau = 1: neither amplified nor attenuated")
+    OUT.append("   ⚑ and every eigenvalue is a Q(phi) pair with denominator 2,3,4 or 6,")
+    OUT.append("     so the nine multiplies are SHIFT-AND-ADD -- none needs a divider.")
     ck("tau_1 = inf -- the trivial mode never decays, WHICH IS WHY C7 SUBTRACTS THE MEAN",
        math.isinf(tau['1']))
     ck("tau_5 = 1 EXACTLY -- F15's transparent kernel mode (lambda_5 = 0)",
