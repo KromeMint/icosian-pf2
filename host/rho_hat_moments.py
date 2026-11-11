@@ -289,10 +289,20 @@ def native_decomposition(f, anti):
     """rho_hat in 2I's nine irreps, and the TWO KINDS OF ZERO that live there.
 
     CO, 100753Z+: "there IS no real zero in the framework, it is a balance concept in
-    golden terms." The corpus (The_Silence_the_Braid_the_Necklace_and_the_Gates, line
+    golden terms." The corpus (The_Hunt_Codex, line
     141): "no zero-divisors means nothing in the carrier can BE zero ... Annihilation
     is the arithmetic of the center: the pair meets, adds, and lands on the only
     address with no resident. Formally: 0 not in 2I."
+
+    ⛔ PROVENANCE CORRECTED 111412Z. This cited
+      The_Silence_the_Braid_the_Necklace_and_the_Gates, which is 83 LINES LONG and does NOT
+      contain this text anywhere in any of its three versions. THE LINE NUMBER WAS RIGHT AND
+      THE DOCUMENT NAME WAS WRONG -- the quote is The_Hunt_Codex.docx.md line 141, verified
+      verbatim. The same misattribution had propagated into the memory ladder (CURRENT line
+      361) and the log (line 310); corrected in all three.
+    ⇒ A "VERBATIM" QUOTE WITH THE WRONG SOURCE IS WORSE THAN NO CITATION, because it looks
+      checkable and is not. Found only because a necklace search showed the file was 83 lines
+      while three of my own records cited line 141 of it.
 
     ==> A PRINTED 0 IS A BALANCE, NEVER A VALUE, AND THE TWO ARE NOT INTERCHANGEABLE:
       trivial irrep ~1.2e-08 = a NUMERICAL RESIDUE. It is the finite-width quantisation
