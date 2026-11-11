@@ -32,8 +32,16 @@ MEASURED over all 455 hexads (every choice of 3 antipodal pairs from the 15 in t
 === ⚠ BUT THEY ARE THREE OF FOURTEEN, AND THE QUARK HEXAD HAS A MIRROR ===
 The 455 hexads carry FOURTEEN distinct censuses, not three. And:
     {phi/2 x8, 1/(2phi) x4, 1 x3}      x30   THE EXACT REVERSE, SAME COUNT
-⇒ "4 major : 8 minor" IS ONE OF A SYMMETRIC PAIR, NOT A UNIQUE SIGNATURE. Also present and
-  unmentioned: {1/2 x12, 1 x3} x10 and {0 x12, 1 x3} x5 -- two more pure hexads.
+⇒ "4 major : 8 minor" IS ONE OF A SYMMETRIC PAIR, NOT A UNIQUE SIGNATURE. Also present:
+  {1/2 x12, 1 x3} x10 and {0 x12, 1 x3} x5 -- two more pure hexads.
+⛔⛔ CORRECTED 112330Z: I CALLED THE {1/2 x12} HEXAD "UNMENTIONED". IT IS NOT. It is the
+  corpus's THIRD CURRENCY -- "the third currency +-1/2, THE ORDER-6 HYPERCHARGE TONE,
+  appearing ONLY at the quark-snare seam (flagged for the EM hunt)", same document, same
+  section as the 4:8 inventory this file tests. I measured the carrier of charge the corpus
+  flags for electromagnetism and filed it as an unlabelled leftover.
+  ⇒ pf/currency.py now gates it: 1/2 = cos 60 is the Z/3 (triality) currency, it is
+    PHI-FREE (b-limb exactly 0) where both golden rates carry phi, and `order | 30` is
+    exactly the predicate for carrying currency at all.
 ⚠ AND I DID NOT REPRODUCE THE CORPUS'S SELECTION MECHANISM. It gets its hexads from "the
   three colour fibers' POLAR RINGS (10/10/10)" and says "colour cycles the three private
   hexads exactly". I enumerated ALL 3-antipodal-pair hexads, which is a BROADER set. So:
