@@ -1,0 +1,81 @@
+=== THE GEOMETRY CHOOSES: rho_hat_e == 0 IN VACUUM =====================
+  [PASS] 720 undirected edges at <p,q> = phi/2, valence 12      
+
+--- EDGE-TRANSITIVITY UNDER q -> g.q.h --------------------------------
+   orbit of ONE edge : 720 of 720
+  [PASS] the carrier's translations are EDGE-TRANSITIVE, 720/720 so no edge is distinguishable from any other
+
+--- F5: THE EDGE'S INTRINSIC ELEMENT s = b.abar -----------------------
+   transport orders : {10: 720}
+   transport Re as exact Z[phi] pairs /2 : [(0, 1)]
+  [PASS] every edge's transport has order 10, all 720           
+  [PASS] every edge's transport Re is the SAME exact pair (0,1)/2 = phi/2 
+
+--- ⛔ THE EXACT CLAIM: ONE BORN MULTISET, IN INTEGERS -----------------
+   distinct exact Born multisets over the 720 edges : 1
+  [PASS] EVERY edge has the SAME EXACT Born multiset, 720/720   exact integers -- NOT a float comparison
+   the single multiset, as Z[phi] pairs over 4 -> count -> shell:
+      (-4, 0)      1   -1
+      (-2, 0)     20   -1/2
+      (-2, 2)     12   +1/(2phi)
+      (0, -2)     12   -phi/2
+      (0, 0)      30   0
+      (0, 2)      12   +phi/2
+      (2, -2)     12   -1/(2phi)
+      (2, 0)      20   +1/2
+      (4, 0)       1   +1
+      total 120
+  [PASS] the multiset totals exactly 120                        
+  [PASS] ⚑ and it IS zdot.sv's NINE SHELLS -- the 600-cell shell census 1+12+20+12+30+12+20+12+1 = 120, already built at 162 LUT
+  [PASS] the census is 1,12,20,12,30,12,20,12,1                 
+
+--- ⛔ MY FIRST CONTROL FAILED TO DISCRIMINATE ------------------------
+  I wrote: "a SECOND-SHELL pair must differ". It DOES NOT:
+  [PASS] a second-shell pair has the SAME Born multiset as an edge my control was wrong; the gate would have passed on the ORDER alone
+   distinct Born multisets over ALL 120 carrier elements : 1
+  [PASS] ⚑ THE MULTISET IS THE SAME FOR *EVERY* CARRIER ELEMENT GROUP HOMOGENEITY (left-translation), not edge-transitivity
+  ⇒⇒ THE REAL MECHANISM IS THAT 2I IS A GROUP: the shell census around
+     any element is the same by left-translation. So the Born-from-
+     transport construction returns S = const for ANY element, and
+     rho_hat == 0 FOLLOWS WITHOUT NEEDING EDGE-TRANSITIVITY AT ALL.
+     Edge-transitivity is TRUE (720/720, measured above) but it is not
+     what forces the zero. I had the right answer for a weaker reason.
+
+--- ⛔⛔ THE CONTROL THAT MATTERS: CAN THE PIPELINE READ NONZERO? -----
+  "rho_hat = 0" is worthless if my entropy function returns 0 for
+  everything. A DEFECT-BEARING distribution must read NONZERO.
+   S(uniform || Haar)          = 0.000000000000000   (must be EXACTLY 0)
+   S(one-node defect || Haar)  = 0.020390130860682   (must be > 0)
+  [PASS] POSITIVE CONTROL: Haar itself reads EXACTLY 0          
+  [PASS] POSITIVE CONTROL: a DEFECT reads NONZERO -- the pipeline CAN see structure 0.020390 -- so the vacuum zero is a result, not a dead function
+   ⇒ the vacuum zero is a PROPERTY OF THE VACUUM, not of my code.
+
+--- THE ENTROPY ITSELF (float, and its spread IS the double floor) ----
+   S(rho_e||Haar) min 0.522828565038663
+                  max 0.522828565038664
+                  spread 2.220e-16   <- THE DOUBLE FLOOR, not the result
+  [PASS] the float spread is at the double floor (< 1e-15)      ⛔ this is NOT the proof -- the multiset identity above is
+   ⇒ rho_hat_e = S - <S> == 0 on all 720 edges. STRUCTURAL, because the
+     multiset is identical IN INTEGERS -- M133's distinction, and I have
+     already once reported a float residue as a property (M144's 5.77e-15).
+
+=== WHAT THIS CLOSES AND WHAT IT CONVICTS =============================
+  ⚑ CLOSES M153's OPEN ITEM, by measurement rather than by waiting for a
+    specification: rho_hat_e IN VACUUM IS NOT A 24-DIMENSIONAL UNKNOWN.
+    IT IS ZERO, FORCED, WITH NO FREE DIMENSIONS. The geometry chose.
+  ⚑ AND THE VACUUM STATE IS READ BY A MODULE ALREADY BUILT: the Born
+    multiset IS zdot's nine shells, 162 LUT / 0 CARRY8 / 0 DSP.
+  ⇒ ALL STRUCTURE IS THE DEFECT RESPONSE -- C7, already holonomic as a
+    geometric series at phi/2 (M144). Vacuum is flat; deviation is matter.
+
+  ⛔ AND IT CONVICTS force_class.vh A FOURTH TIME. A per-node-CLASS
+    CONSTANT table is STATE-INDEPENDENT, hence a VACUUM quantity -- and
+    vacuum rho_hat is ZERO. So its four NONZERO values cannot be vacuum
+    rho_hat. Four independent defects now: ILLEGAL by F15 (696/5), FALSELY
+    PRECISE (59,016x), WRONG CARRIER (node for an edge quantity), and
+    NONZERO WHERE VACUUM FORCES ZERO. Reported, NOT acted on -- the table
+    is still the live path and changing it is the CO's call.
+  ⚠ THIS SAYS NOTHING ABOUT A DEFECT-BEARING STATE. It fixes the vacuum.
+
+  gates: 13/13
+RHO_HAT_VACUUM_ZERO
