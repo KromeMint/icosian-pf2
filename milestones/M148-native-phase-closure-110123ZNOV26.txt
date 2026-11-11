@@ -1,0 +1,67 @@
+=== THE NATIVE PHASE CANNOT DRIFT -- EXACT INTEGER CLOSURE =============
+  g5 = first order-5 node 74 ; g6 = first order-6 node 8
+  [PASS] the tick is a PERMUTATION of all 120 nodes (closure of the carrier) 
+  ⚑ from here on the tick is a FIXED WIRE LIST. Iterating it is a RELABEL:
+    no add, no shift, no multiply. The work order's "0 LUT of arithmetic".
+
+--- ORDER EXACTLY 30 (an inequality would pass a degenerate tick) ------
+   C^k == I at k = [30]
+  [PASS] C^k == I for k = 30 and for NO k in 1..29                 exact count, not 'divides 30'
+
+--- THE FOLD: C^15 = the antipode, EXACTLY TWO coincidences ------------
+   C^k == antipode at k = [15]
+  [PASS] C^15 is the antipode, and at no other phase in 0..30      
+  [PASS] the DOWN arm is the exact inverse of the tick, 120/120 (it is FREE) 
+   up arm == down arm at k = [0, 15]   (over the period 0..29; k=30 IS k=0)
+  [PASS] the arms coincide at EXACTLY two phases, k=0 and k=15 (THE FOLD) exact count -- 'at least two' would pass a dead diff
+
+--- THE SCHEDULE k = 13m mod 30 ---------------------------------------
+   first ten: [0, 13, 26, 9, 22, 5, 18, 1, 14, 27]
+  [PASS] k = 13m mod 30 visits all 30 phases exactly once (gcd(13,30)=1) 
+
+--- PHASE CLOSURE OVER N REVOLUTIONS, BY EXACT LABEL EQUALITY ----------
+   revs     ticks   nodes returned to their own label   drift
+        1        30   120 / 120                            EXACTLY 0
+  [PASS] closure exact after 1 revolutions (30 ticks), 120/120     
+      200      6000   120 / 120                            EXACTLY 0
+  [PASS] closure exact after 200 revolutions (6000 ticks), 120/120 
+     1000     30000   120 / 120                            EXACTLY 0
+  [PASS] closure exact after 1000 revolutions (30000 ticks), 120/120 
+    10000    300000   120 / 120                            EXACTLY 0
+  [PASS] closure exact after 10000 revolutions (300000 ticks), 120/120 
+  ⇒ NOT 1e-15. NOT 'converged'. THE SAME INTEGER LABELS. There is no
+    accumulator for the phase to drift in -- persistence IS the tick.
+
+--- ⛔⛔ WHICH INVARIANT CERTIFIES THE TICK? (my first fault DID NOT FIRE) -
+   400 random 2-swaps of the TRUE tick:
+     still have ORDER EXACTLY 30                    4 / 400   (1.0% LEAK)
+     still pass the FOLD  C^15 == antipode          0 / 400
+     still pass the POINTWISE carrier identity      0 / 400
+  [PASS] ORDER-30 CLOSURE LEAKS -- it is NECESSARY, NOT SUFFICIENT 1.0% of corrupted ticks still close at 30
+  [PASS] THE FOLD catches EVERY corrupted tick (0 false passes)    0/400 -- this is why M52 gated the fold in RTL
+  [PASS] the POINTWISE carrier identity catches every one (it IS the definition) 0/400
+  [PASS] the TRUE tick satisfies C(q) = g5.q.g6 pointwise, 120/120, exact ℤ[φ] 
+  ⇒⇒ I WAS ABOUT TO PRESENT C^30 = I AS PROOF THAT THE PHASE IS EXACT.
+     It is not proof. It is an order check that 1 in 100 corrupted ticks
+     passes. THE FOLD AND THE POINTWISE IDENTITY ARE THE CERTIFICATES,
+     and the closure is a consequence of them -- not the other way round.
+
+=== THE CONTRAST WITH M147 ============================================
+   conventional secular-only model, along-track (M147, float, measured):
+       drift 9.68378 m/s  ->  451,537 m over 8 orbits, GROWING
+   native tick, phase (this file, exact integers):
+       drift EXACTLY 0 at 1, 200, 1,000 and 10,000 revolutions
+   ⇒ NOT a smaller error. A DIFFERENT KIND OF OBJECT: the conventional
+     model integrates a rate and accumulates; the native phase is a
+     COORDINATE on a group of order 30 and has nowhere to accumulate.
+
+⚠ AND THE BOUND, STATED NOT HIDDEN:
+   ZERO PHASE DRIFT IS NOT ZERO POSITION ERROR.
+   · the E->t map needs sin E, and cos 12 deg is DEGREE 4 while ℤ[φ] is
+     degree 2 -- NOT exact in the carrier (nine adds to 7.84e-10, M112)
+   · the radius magnitude rides the amplitude lane, not the phase
+   ⇒ THE ANGLE IS EXACT; THE READOUT IS WHERE THE COST AND THE ERROR LIVE.
+     That is this project's standing result, not a new caveat.
+
+  gates: 14/14
+NATIVE_PHASE_EXACT
