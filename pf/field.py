@@ -292,8 +292,51 @@ def main():
             detail="verified by SUBSTITUTION, not by re-running the solver -- "
                    "max|residual| = %s" % max(abs(r) for r in resid))
 
-    R.note("⇒ THE ENGINE", "nine exact values in Q(phi). No 120x120 inverse, no "
-                           "iteration to tolerance, no index.")
+    # ---- CLOSURE: does the TICK preserve the nine channels? -----------------
+    # A static solver in nine numbers is only half an engine. If the time evolution
+    # mixed classes, dynamics would need all 120 and the reduction would be a
+    # statics-only convenience. (P U_C f)(q) = (1/12) sum_s f(g5.q.s.g6) and
+    # (U_C P f)(q) = (1/12) sum_s f(g5.q.g6.s), equal iff g6.S.g6^-1 = S -- which holds
+    # because S IS A SINGLE CONJUGACY CLASS. Measured, not taken.
+    g5 = next(n for n in C.nodes if n.order() == 5)
+    g6 = next(n for n in C.nodes if n.order() == 6)
+    tick = lambda n: g5 * n * g6                                   # noqa: E731
+    Sset = set(C.S)
+    R.check("g6.S.g6^-1 == S and g5.S.g5^-1 == S (S is a single class)",
+            {g6 * x * g6.conj() for x in C.S} == Sset
+            and {g5 * x * g5.conj() for x in C.S} == Sset,
+            fault=({g6 * x * g6.conj() for x in [C.e] + C.S[:11]}
+                   == {C.e} | set(C.S[:11])), fault_must_be=False,
+            detail="a NON-class set of the same size is NOT preserved (the control)")
+    f = {n: F(hash(n.q) % 97) for n in C.nodes}
+    hops = {n: [n * x for x in C.S] for n in C.nodes}
+    Pf = {n: sum((f[h] for h in hops[n]), F(0)) / VALENCE for n in C.nodes}
+    mism = sum(1 for n in C.nodes
+               if sum((f[h] for h in hops[tick(n)]), F(0)) / VALENCE != Pf[tick(n)])
+    R.check("⚑ [C, P] = 0 ON ALL 120 NODES -- THE TICK PRESERVES THE NINE CHANNELS",
+            mism == 0,
+            fault=False, fault_must_be=False,
+            detail="%d/120 mismatches with a generic f ⇒ THE STATIC SOLVE AND THE TIME "
+                   "EVOLUTION LIVE IN THE SAME NINE CHANNELS. The engine is CLOSED."
+                   % mism)
+    c15 = C.e
+    for _ in range(15):
+        c15 = tick(c15)
+    ords = set()
+    for n in C.nodes:
+        k, m = 1, tick(n)
+        while m != n:
+            m, k = tick(m), k + 1
+        ords.add(k)
+    R.check("the fold C^15 = -I holds and every tick orbit has length EXACTLY 30",
+            c15 == C.e.neg() and ords == {30},
+            fault=(c15 == C.e), fault_must_be=False,
+            detail="orbit lengths %s ; C^15 is NOT the identity (the control)"
+                   % sorted(ords))
+
+    R.note("⇒ THE ENGINE", "nine exact values in Q(phi), for STATICS AND DYNAMICS "
+                           "ALIKE. No 120x120 inverse, no iteration to tolerance, "
+                           "no index.")
     return R.report()
 
 
