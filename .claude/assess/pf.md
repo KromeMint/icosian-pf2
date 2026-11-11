@@ -58,3 +58,37 @@ one `PF_SELFTEST_*` token wired to rc. rc=1 on FAIL **or** on a fault that did n
 **VERDICT: WRITE. 15/15, rc=0, 0.57 s. It reproduces R40/C7's defect +1.174921, antipode
 -0.094921 and exact-zero sum through the new types, and it adds the one check the old suite
 could never pose: whether the computation is reading a datum or a place.**
+
+---
+## APPENDED `110928Z` -- pf/field.py, after the CO's course correction
+CO 110920Z: *"you are stuck on orbitals and this is supposed to be a ground up build of a
+general physics engine bro, native to our framework and math."*
+
+NATIVITY: ⚑ **R40's retention times ARE the field propagator's poles.** R40 C6 gates
+`1 - 1/tau_d == lambda_d/12` itself, so `mu_d = lambda_d/12` are the transport eigenvalues and
+`tau_d = 1/(1-mu_d)` is the resolvent. `G_nat = kappa.tau_2` is therefore **kappa times a
+propagator pole, not a chosen constant.** ⇒ Every linear field problem on the carrier is NINE
+exact values in ℚ(φ) -- no 120x120 inverse, no iteration to tolerance, no index. `P` is built
+from content (twelve right-translations); the nine classes come from the group op; `S` is a
+single conjugacy class, which is WHY the reduction exists, gated 120/120.
+
+NECESSITY: the spectrum is COMPUTED here from the carrier's own characteristic polynomial and
+the corpus is the WITNESS, not the source -- M156 verified a formula against itself by taking
+`lambda_d` from the corpus table and M157 had to repair it.
+
+LINEAR: exact Gaussian elimination on nine unknowns over ℚ. Nothing walks a counter, nothing
+chains powers, no float tolerance enters the solve.
+
+CONTAMINATION: zero source -> exactly zero field (with a nonzero-source control); arbitrary
+source verified BY SUBSTITUTION with a perturbed-solution fault; `mu = 1/5` as a non-root
+control on the spectrum; `kappa.phi^2` as the control on `G_nat`. ⚠ `Lambda = 2pi/3` and
+`kappa = (pi/3)^2` carry π and are held SYMBOLICALLY -- only the dimensionless ratios are exact.
+
+TAPPABILITY: the nine `mu_d`, the nine `tau_d`, the per-node solution AND the class sums are
+all printed separately, so a later question can reach any of them. One `PF_FIELD_*` token.
+
+⛔ **THREE OF MY OWN ERRORS, ALL CAUGHT:** `M_1 = P` instead of `I` in Faddeev-LeVerrier (every
+root read nonzero, **including μ=1 which must be an eigenvalue since P is row-stochastic**);
+comparing per-node values against R40's **class sums** (asserted from memory, not from the file
+that verified them -- `20 × (−127/1800) = −127/90` exactly, so the engine was right and the
+gate was not); and a general-source "control" that compared the solution to the source.
