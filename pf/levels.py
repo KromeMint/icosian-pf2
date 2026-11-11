@@ -15,8 +15,8 @@
 """
 from fractions import Fraction as F
 
-__all__ = ["NODE", "EDGE", "LOOP", "CLASS", "IRREP", "Level", "LevelError",
-           "Field", "Projection", "Holonomy", "shuffle_invariant"]
+__all__ = ["CELL", "FACE", "NODE", "EDGE", "LOOP", "CLASS", "IRREP", "Level",
+           "LevelError", "Field", "Projection", "Holonomy", "shuffle_invariant"]
 
 
 class LevelError(TypeError):
@@ -24,11 +24,18 @@ class LevelError(TypeError):
 
 
 class Level:
-    """A carrier level. `depth` is RELATIVE and MEASURED, not an absolute codim.
+    """A carrier level. `depth` IS THE CODIMENSION IN S^3, and it is now EARNED.
 
-    F11 puts rho_hat on the EDGE; the edge is the codim-2 torsion locus and the
-    vertex is ONE DEEPER. That relation is what is recorded. I am not inventing
-    an absolute number for either.
+    ⚑ UPDATED `111002Z` by pf/topology.py. This docstring previously said "depth is
+    RELATIVE ... I am not inventing an absolute number for either." The absolute
+    anchor is now measured rather than invented:
+        V - E + F - C = 120 - 720 + 1200 - 600 = 0 = chi(S^3)    (R25)
+    and chi IS what selects the convention -- 0 means the BOUNDARY 3-manifold S^3,
+    while adding the single 4-cell gives 1, the contractible solid B^4. In S^3:
+        cells codim 0 - faces codim 1 - EDGES codim 2 - VERTICES codim 3
+    In R^4 the same objects would read 3 and 4, so the two readings genuinely
+    differ and the measurement picks one. F12's "codim-2 torsion locus" for the
+    edge and R25's "vertex is the codim-3 locus, one past" both land exactly here.
     """
     __slots__ = ("name", "depth", "count")
 
@@ -38,10 +45,14 @@ class Level:
     def __repr__(s): return "<%s>" % s.name
 
 
-NODE = Level("NODE", 1, 120)     # one deeper than the edge: where matter sits
-EDGE = Level("EDGE", 0, 720)     # the codim-2 torsion locus; rho_hat_e lives HERE
-LOOP = Level("LOOP", 1, 4)       # tick cycles: four orbits of 30
-CLASS = Level("CLASS", None, 9)  # conjugacy classes: the 9-dim kernel
+# depth = CODIMENSION IN S^3, measured in pf/topology.py; counts come from the
+# carrier's own adjacency predicate, not typed.
+CELL = Level("CELL", 0, 600)     # tetrahedra, 4-cliques
+FACE = Level("FACE", 1, 1200)    # triangles, 3-cliques; every edge lies in exactly 5
+EDGE = Level("EDGE", 2, 720)     # F12's CODIM-2 TORSION LOCUS; rho_hat_e lives HERE
+NODE = Level("NODE", 3, 120)     # R25's CODIM-3 locus, "one past" -- where matter sits
+LOOP = Level("LOOP", None, 4)    # tick cycles: four orbits of 30. not a cell level.
+CLASS = Level("CLASS", None, 9)  # conjugacy classes = the engine's nine channels
 IRREP = Level("IRREP", None, 9)  # the dual: 9 irreps, sum dim^2 = 120
 
 
