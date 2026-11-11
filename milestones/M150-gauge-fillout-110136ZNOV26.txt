@@ -1,0 +1,99 @@
+=== PART 1: su(2)_L IS ALREADY THE TICK (F13) ==========================
+  [PASS] C^6 == L(g5) as a FULL permutation of all 120            
+  [PASS] C^25 == R(g6) as a FULL permutation of all 120           
+   ord L(g5) = 5   ord R(g6) = 6   ord C = 30
+  [PASS] ord L(g5) = 5 and ord R(g6) = 6, and 5.6 = 30 = ord C    
+  ⇒ su(2)_L AND su(2)_R ARE POWERS OF THE TICK. Already in ztick8: 0 LUT,
+    0 new state. NO MODULE IS WRITTEN -- it would be a copy of C^6.
+
+--- F13: [L, R] = 0 -- the tensor-factor statement, EXHAUSTIVE ---------
+  [PASS] [L(g), R(h)] = 0 on ALL 14,400 ordered pairs             0 violations
+
+--- F13: L(gh) = L(g)L(h) ; R(gh) = R(h)R(g)  (ANTI) ------------------
+  [PASS] L is a HOMOMORPHISM on all 14,400 pairs                  14400/14400
+  [PASS] R is an ANTI-homomorphism on all 14,400 pairs            14400/14400
+   ⛔ PLANTED FAULT (a): R treated as a HOMOMORPHISM matched 1080/14400
+  [PASS] fault (a) FIRES: R is NOT a homomorphism (so the test has content) a gate that passed both ways would be testing nothing
+   ⛔ PLANTED FAULT (b): C^7 as L(g5) -> FIRES
+  [PASS] fault (b) FIRES: a wrong tick power is not L(g5)         
+  ⚠ F13's OWN CAVEAT, CARRIED: L-hom / R-antihom "holds for EVERY
+    non-abelian group and does not by itself select physical LEFT-
+    handedness ... the identification with observed weak parity violation
+    is COMPARISON, not a forcing." Nothing here is called parity.
+
+=== PART 2: F14's ANOMALY CONDITION, ENUMERATED NOT FITTED =============
+  F14: Y6 = -(2t + 3w) mod 6,  t in Z/3 (triality), w in Z/2 (duality)
+  and it grades Sum Y6 = Sum Y6^3 = 0 as CONDITIONAL ON CONTENT (K2).
+
+  [PASS] (k mod 6) == -(2(k mod 3) + 3(k mod 2)) mod 6 over 30 phases 0 mismatches -- Y6 IS the tick phase mod 6
+
+   t  w   Y6 = -(2t+3w) mod 6
+   0  0   0
+   0  1   3
+   1  0   4
+   1  1   1
+   2  0   2
+   2  1   5
+  [PASS] Y6 over the six gradings is a COMPLETE residue system mod 6 
+
+--- THE PLAIN SIX RESIDUES, IN BOTH SIGNED CONVENTIONS -----------------
+  ⛔ Y6 lives in Z/6; a CUBIC sum needs INTEGER representatives, so the
+    answer can depend on the balanced range. Both are computed. If the
+    verdict depended on the choice THAT would be the finding (M146's
+    clock mismatch, same class). Reported side by side, not picked.
+   -3..2  reps [0, -3, -2, 1, 2, -1]  Sum = -3    Sum^3 = -27
+   -2..3  reps [0, 3, -2, 1, 2, -1]   Sum = 3     Sum^3 = 27
+  [PASS] the PLAIN six residues are NOT anomaly-free in either convention zeweak.sv's header says 15 / 225 unsigned; signed it is +-3 / +-27
+
+--- ⛔ ENUMERATION, NOT SELECTION: HOW RESTRICTIVE IS IT? --------------
+   convention -3..2  : 124 of 15624 contents with multiplicities 0..4
+        satisfy BOTH Sum Y6 = 0 AND Sum Y6^3 = 0   (0.79%)
+        minimal: n = (1, 0, 0, 0, 0, 0)   (total 1 states)
+        minimal: n = (0, 0, 0, 1, 0, 1)   (total 2 states)
+        minimal: n = (0, 0, 1, 0, 1, 0)   (total 2 states)
+        minimal: n = (2, 0, 0, 0, 0, 0)   (total 2 states)
+   convention -2..3  : 124 of 15624 contents with multiplicities 0..4
+        satisfy BOTH Sum Y6 = 0 AND Sum Y6^3 = 0   (0.79%)
+        minimal: n = (1, 0, 0, 0, 0, 0)   (total 1 states)
+        minimal: n = (0, 0, 0, 1, 0, 1)   (total 2 states)
+        minimal: n = (0, 0, 1, 0, 1, 0)   (total 2 states)
+        minimal: n = (2, 0, 0, 0, 0, 0)   (total 2 states)
+  [PASS] the anomaly condition IS restrictive (< 5% of bounded contents pass) worst 0.79% pass -- so it is NOT vacuous
+  ⇒ THE CONDITION IS NOT VACUOUS, SO IT CARRIES INFORMATION -- but F14
+    still does not state WHICH content, so this file does NOT report
+    'anomaly-free'. It reports that solutions exist and are rare, and
+    that CHOOSING one would be fitting.
+
+--- THE ONE CONTENT THE CORPUS NAMES: the central-character split ------
+  F14: "the central character splits vector {1,3,3',4,5} / spinor
+  {2,2',4',6}". w is FORCED by that split; t is NOT stated per irrep.
+   vector dims [1, 3, 3, 4, 5]  (sum 16)   spinor dims [2, 2, 4, 6]  (sum 14)
+  [PASS] vector dims sum to 16 and spinor dims to 14, totalling 30 
+  [PASS] sum of ALL NINE squared dims is 120 = |2I| (the regular rep) 
+
+   content                      dims  triality assignments giving
+                                sum   Sum d.Y6 = Sum d.Y6^3 = 0
+   ALL NINE irreps                30       0 of 19683   (0.00%)
+        F14 central-char split
+   MATTER LATTICE {1,3,3',5}      12       5 of 81      (6.17%)
+        F12 conj rep = 1+3+3'+5, dims 12; F15's mass law lives here
+   VECTOR {1,3,3',4,5}            16      15 of 243     (6.17%)
+        F14's vector half alone
+   SPINOR {2,2',4',6}             14       0 of 81      (0.00%)
+        F14's spinor half alone
+  [PASS] at least ONE corpus-named content admits an anomaly-free assignment if none did, F14's anomaly claim would fail on every content it names
+
+  ⛔⛔ HARD NEGATIVE, AND IT IS THE RESULT: over ALL NINE IRREPS with w
+    forced by the central character, ZERO of 19,683 triality
+    assignments satisfy BOTH sums. So F14's "chiral content is
+    anomaly-free" CANNOT mean the full nine-irrep content, weighted
+    by dimension, under this Y6. Either the content is a SUBSET, or
+    the weighting is not by dimension, or t is not free per irrep.
+  ⛔ AND THIS IS WHERE I STOP. F14 does not state t per irrep, so I
+    CANNOT say which assignment is physical -- and picking one that works
+    is exactly the fit the work order forbids. I tested only contents the
+    corpus defines for ITS OWN reasons; I did not search for a set that
+    vanishes.
+
+  gates: 15/15
+GAUGE_FILLOUT_MEASURED
