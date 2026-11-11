@@ -1,0 +1,52 @@
+=== NATIVE CLOSED FORMS vs PUBLISHED MEASUREMENT ======================
+  phi=1.618033988750  eps=0.128388220 rad (7.3561032 deg)  zeta30=1.001735731  sag=5.685770e-05 rad
+
+  quantity                    framework       measured    deviation  corpus grade      
+  -- PREDICTIONS (parameter-free; these are gated) --
+  Koide Q (F9, A=sqrt2)     0.666666667    0.666660511     +0.0009%  THEOREM (R24)        doc 0.666667
+  [PASS] F9's Q = 1/3 + A^2/6 with A=sqrt2 is EXACTLY 2/3 
+  [PASS] and it lands within 0.01% of the measured Koide ratio 0.666667 vs 0.666661
+  m_mu/m_e (delta=2/9)       206.770316     206.768283     +0.0010%  THEOREM+ident        doc 206.77
+  m_tau/m_e (delta=2/9)      3477.47284     3477.22828     +0.0070%  THEOREM+ident        doc 3477.47
+  [PASS] m_mu/m_e within 0.01% of measured              +0.00098%
+  [PASS] m_tau/m_e within 0.05% of measured             +0.00703%
+  sqrt(A_s) = (phi/2).sag 4.59988491e-05      4.583e-05   0.51 sigma  CROSS-LOCK           doc 4.6e-05
+  [PASS] CROSS-LOCK: sqrt(A_s) within 1 sigma of Planck -- sag fixed by the LEPTON phase, not by the sky 0.51 sigma
+  n_s                         0.9652201         0.9649   0.08 sigma  closed form          doc 0.96522
+  [PASS] n_s within 1 sigma of Planck                   0.08 sigma
+  Omega_m = 1/3             0.333333333         0.3153   2.47 sigma  closed form       
+  [PASS] Omega_m within 3 sigma of Planck               2.47 sigma
+
+  -- INVERSION-THEN-MATCH (F17's own words). FITS. NOT GATED. --
+  sin^2 theta_W = 1/phi^3    0.236067977        0.23122 121.20 sigma  MATCH, not derived   doc 0.2361
+  Q_down = (13+2sqrt6)/24    0.745790812    0.745790812     +0.0000%  MATCH, no indep. meas   doc 0.7458
+  ⛔ agreement on these rows is GUARANTEED BY CONSTRUCTION -- an inverted
+     quantity cannot fail its own match. They are printed, never gated.
+
+  -- F16's TWO ROUTES TO delta, printed so a disagreement is visible --
+     torsion beat  4pi/15 - xi = 0.222278332 rad
+     commutator    2/9          = 0.222222222 rad
+     difference                 = 0.000056110 rad  (0.025%)
+     standing-lag  delta_nat - sag = 0.222221475 rad
+  [PASS] the two routes to delta agree to better than 1% 0.0252% -- F16 calls them a convergent second route
+
+  -- ⛔ PLANTED FAULT: corrupt phi and eps; agreeing rows must MOVE OFF --
+     sqrt(A_s) with phi=1.6, eps=7deg : 4.424352e-05  (4.8 sigma)
+     n_s       with phi=1.6           : 0.964391  (0.1 sigma)  <- BARELY MOVES
+  [PASS] fault FIRES on sqrt(A_s): corrupting phi/eps breaks the cross-lock 4.8 sigma
+     n_s is insensitive to phi -- the COUNT is what it tests:
+        120/118 : n_s = 0.930147  (8.27 sigma)
+        120/119 : n_s = 0.965220  (0.08 sigma)   <- 119 = 120-1
+        120/120 : n_s = 1.000000  (8.36 sigma)
+        120/121 : n_s = 1.034491  (16.57 sigma)
+  [PASS] fault FIRES on the COUNT: +-1 from 119 costs >5 sigma 118/120/121 give ['8.3', '8.4', '16.6'] sigma
+  [PASS] and phi itself is NOT what n_s discriminates (stated, not hidden) phi=1.6 reads 0.12 sigma -- a 1% phi error costs 0.04 sigma
+
+  ⚠ SCOPE: this is the F9/F16/F17 sector. It is NOT evidence about the
+    native ORBIT work, and the orbit work is not evidence about this.
+  ⛔ NO ELECTRIC CHARGE COMPUTED. F14: 'Q = T3 + Y is MASS-FOUNDED and NOT
+    used.' F9's Q is the Koide quadrature ratio -- same letter, different
+    object. The framework forbids the charge route.
+
+  gates: 11/11
+PREDICTIVE_BENCH_PASS
