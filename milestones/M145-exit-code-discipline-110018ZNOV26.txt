@@ -1,0 +1,11 @@
+=== EXIT-CODE DISCIPLINE: rc NOW TRACKS EACH GATE'S OWN FAILED LIST ===
+positive control: all four read rc=0 BEFORE this change (git show HEAD:host/<f>)
+
+tg_order_audit.py            rc=1   FAILED: the residual scales as J2^2 -- it is the SECOND-ORDER truncation, NOT a sign or ordering bug in the first-order terms
+tg_shortperiod_derived.py    rc=1   FAILED: the derived J2-order amplitude matches the measured residual within a factor of 2
+tg_pair_vs_physical.py       rc=1   FINAL FAILED: the pair form tracks the PHYSICAL full-J2 field to km class with secular J2 only
+tg_pair_coeffs_derived.py    rc=1   FAILED: the derived offset is dominated by harmonics 1 and 2, as M31's FIT found empirically
+tg_orbital_battery.py        rc=0   FAILED: none
+tg_native_check.py           rc=0   FINAL FAILED: none
+tg_shortperiod_pair.py       rc=0   FAILED: none
+tg_pair_verify.py            rc=0   FAILED: none

@@ -173,3 +173,11 @@ print(f"""
    the next thing, and until it is done this is a demonstration of sufficiency, not a method.
    Nothing synthesised.""")
 print("\n"+"="*100); print("FAILED: "+(", ".join(FAILED) if FAILED else "none")); print("="*100)
+
+# ⛔⛔⛔ THE VERDICT MUST REACH THE EXIT STATUS. Added 102334Z NOV 26.
+# This file BUILT a FAILED list, PRINTED it, and then never consulted it -- so Python fell
+# off the end and returned 0. Four gates in this set were printing a REAL failure and
+# reporting rc=0, which is the ck(label, True) defect for the fifth time. A gate that
+# cannot fail is a ritual, not a test.
+import sys as _exitsys
+_exitsys.exit(1 if FAILED else 0)

@@ -1,0 +1,105 @@
+=== THE FOUR H30 ARBITER LOOPS ==========================================
+  g5 = first order-5 node 74 ; g6 = first order-6 node 8
+  C(q) = g5.q.g6 has EXACTLY FOUR orbits                           PASS
+  every orbit has EXACTLY 30 nodes                                 PASS
+  every node and its ANTIPODE lie in the SAME loop                 PASS
+  C^15 == the antipode (the fold)                                  PASS
+  ⇒ a LOOP function is automatically EVEN under q -> -q. That is WHY the
+    dipole vanished in M132 -- not an accident of the values.
+
+--- PER-LOOP CURVATURE, EXACT IN Z[phi] ---------------------------------
+  loop  Re-sum   step Re (pair/2)  = value       step order  turn   shell
+   0    (0, 0)   ( 0,-1)        -0.809016994   5          288.00  -phi/2
+   1    (0, 0)   ( 0, 0)        +0.000000000   4          180.00  0
+   2    (0, 0)   (-1, 0)        -0.500000000   3          240.00  -1/2
+   3    (0, 0)   ( 1,-1)        -0.309016994   10         216.00  -1/(2phi)
+  every loop's Re-sum is EXACTLY (0,0) in Z[phi] -- each balances alone PASS
+  the step Re AND the step order are CONSTANT on each loop (exact) PASS
+  all four curvatures are members of zdot.sv's NINE shell values   PASS
+  the four curvatures are DISTINCT (so curvature identifies the loop) PASS
+  ⇒ four CONSTANT-CURVATURE closed 30-gons, and the step orders 5/4/3/10
+    ARE the sectors: R12's METRIC sector (order 3) is loop 2.
+  ⚑ zdot.sv ALREADY emits this: Re(conj(q1).q2) as a Z[phi] pair plus a
+    4-bit shell index, 162 CLB LUT / 0 CARRY8 / 0 DSP. NO TABLE BUILT.
+
+--- CHIRALITY PAIRING ---------------------------------------------------
+   loop 0  signed 4-volume -0.154508497
+   loop 1  signed 4-volume -0.154508497
+   loop 2  signed 4-volume -0.404508497
+   loop 3  signed 4-volume -0.404508497
+  the four loops split into EXACTLY TWO chirality pairs            PASS
+   pairs: [[0, 1], [2, 3]]  ratio 2.618033991  vs phi^2 = 2.618033989  match: True
+  the chirality ratio between the pairs is phi^2                   PASS
+
+--- SELF-ORTHOGONALITY SELECTS A WHOLE LOOP -----------------------------
+   eligible phases (q PERP C^k(q) nonempty) : 16
+   loop 0 selected at phases [4, 11, 19, 26]
+   loop 1 selected at phases [1, 14, 16, 29]
+   loop 2 selected at phases [2, 13, 17, 28]
+   loop 3 selected at phases [7, 8, 22, 23]
+  16 eligible phases, matching the spine doc's stated 16           PASS
+  EVERY eligible phase selects ONE WHOLE 30-cycle, never a partial one PASS
+  all four loops are reachable by the selector                     PASS
+  ⇒ ONE zdot BETWEEN THE STATE AND ITS OWN k-TICK LAG NAMES THE LOOP, and
+    the lag is the phase coordinate, not a stored copy.
+
+--- ⛔ MY WRONG-HEADED TEST, KEPT SO IT IS NOT REPEATED ----------------
+  the loop index is NOT decodable from any 1,2,3 limbs of ONE node PASS
+  ⇒ and that is CORRECT, not a problem: the loop is a CONSERVED QUANTITY
+    OF THE TICK -- a node cannot leave its orbit -- so it is 2 bits set at
+    injection. I looked for it in the wrong place and the selector found it.
+
+--- F15 KERNEL IDENTITY, AND THE RECORDED TABLE -------------------------
+  edge graph valence is 12 at <p,q> = phi/2 exactly                PASS
+   exact rank of P over the rationals : 95   nullity : 25
+  F15 KERNEL IDENTITY exactly: walk rank 95 = 120 - 25 = 5^2       PASS
+  exactly 25 kernel basis vectors recovered                        PASS
+   RECORDED force_class.vh rho_hat : kernel weight = 696/5
+   CONTROL uniform (must be 0)     : kernel weight = 0
+   CONTROL a kernel vector (must be NONZERO) : 16
+  NEGATIVE CONTROL: the uniform function has ZERO kernel weight    PASS
+  POSITIVE CONTROL: a kernel vector has NONZERO kernel weight      PASS
+  ⛔ THE RECORDED TABLE IS NOT KERNEL-FREE (F15 forbids weight there) PASS
+  ⇒ F15: "the 5-plet carries the only zero walk eigenvalue ... what
+    adjacency cannot see it cannot weigh." tau_5 = 1 EXACTLY: transparent.
+
+--- THE LEGAL rho_hat SPACE, CONSTRUCTED BY EXACT ELIMINATION -----------
+   CLASS-indexed          sizes [2, 40, 30, 48]    constraints rank 2  DIM 2
+      basis: ['-5', '-1/2', '1', '0']
+      basis: ['-4', '-1', '0', '1']
+   LOOP-indexed           sizes [30, 30, 30, 30]   constraints rank 2  DIM 2
+      basis: ['-1', '1', '0', '0']
+      basis: ['0', '0', '-1', '1']
+  CLASS-indexed legal space is 2-dimensional                       PASS
+  LOOP-indexed legal space is 2-dimensional                        PASS
+  the LOOP basis is PURE DIFFERENCES -- one asymmetry per chirality pair PASS
+  ⇒ only the asymmetry INSIDE a chirality pair is physical. That is a
+    HELICITY asymmetry, which is what the CO said it would be.
+   loops with IDENTICAL class censuses : [2, 3]
+  ⛔ the CLASS carrier is LOSSY: two loops have identical class censuses PASS
+
+--- EXTERNAL WITNESS: THE SPINE LAB (Kevin), downloaded 110000Z ---------
+   spine eps = 2pi - 5 arccos(1/3) = 7.356103172 deg
+   my derived 600-cell edge deficit = 7.356103172 deg
+  eps AGREES WITH MY INDEPENDENT DERIVATION to 9 digits            PASS
+   1/(1-(phi/2)^30) = 1.001735731   spine states 1.0017357
+  the reinjection cascade sum matches the spine                    PASS
+   eps/(864 phi^2) . 1/(1-(phi/2)^30) = 5.685770442e-05
+   spine states varsigma              = 5.6858e-05
+  the spine's SAG reproduces to 5 digits                           PASS
+   ⚑ 864 phi^2 = 432 . 2phi^2, and 2phi^2 = tau_2 = 5.236067977
+  ⚑ the SAG DENOMINATOR CARRIES R40 C2's OWN tau_2 = 1/(1-phi/2)   PASS
+  and 864 = 4 x 216 = 720 + 144 (edges + ten-cycles)               PASS
+  ⇒ TWO INDEPENDENT ROUTES TO THE SAME MECHANISM: the spine's survival
+    cascade and my C7 holonomy (M144) are the SAME geometric series in
+    phi/2. Neither document notes that tau_2 sits in the denominator.
+   scale check: rho_hat(defect) on the spine's scale = 0.003821 deg
+   recorded force_class.vh class {1,2} = -56.700000 deg  -> ratio ~1.5e4
+
+=== WHAT IS STILL OPEN, NAMED NOT FILLED ================================
+  The TWO remaining coefficients. The legal space is 2-dimensional and
+  exact; which point in it rho_hat occupies is NOT determined here.
+  ⛔ I have NOT modified force_class.vh or zforce_class.sv. Both stand.
+
+  gates: 29/29
+ARBITER_LOOPS_VERIFIED
