@@ -1,0 +1,80 @@
+=== rho_hat's TWO COEFFICIENTS, DERIVED FROM THE LOOP CURVATURES =======
+  [PASS] four arbiter loops of 30 (re-derived from the tick, not hardcoded) 
+   loop  curvature (exact Z[phi] pair /2)    value
+    0    (0, -1)                         -0.809016994
+    1    (0, 0)                          +0.000000000
+    2    (-1, 0)                         -0.500000000
+    3    (1, -1)                         -0.309016994
+  [PASS] every curvature limb is in {-1,0,1} -- free in the carrier 
+
+--- THE CHIRALITY PAIRING, MEASURED (not assumed) ---------------------
+   signed 4-volumes : {0: -0.154508497, 1: -0.154508497, 2: -0.404508497, 3: -0.404508497}
+   pairs            : [[0, 1], [2, 3]]
+  [PASS] the four loops split into EXACTLY TWO chirality pairs  
+  [PASS] the chirality ratio between the pairs is phi^2         2.618033991 -- fixed BEFORE the coefficient question was asked
+
+--- ⛔ ALL THREE PAIRINGS: IS THE CHIRALITY ONE FORCED? ---------------
+  phi/2 and 1-phi/2 are the two numbers I MOST WANT TO SEE, so the
+  pairing must be FORCED, not picked. All three are tested:
+   {0,1}|{2,3}  |d| = 0.809016994 , 0.190983006  distinct True  <== RATE AND GAP
+   {0,2}|{1,3}  |d| = 0.309016994 , 0.309016994  distinct False 
+   {0,3}|{1,2}  |d| = 0.500000000 , 0.500000000  distinct False 
+  [PASS] EXACTLY ONE pairing gives two DISTINCT values equal to phi/2 and 1-phi/2 
+  [PASS] and it IS the chirality pairing measured above         forced by an independent measurement, not chosen
+
+--- THE TWO COEFFICIENTS, AS EXACT INTEGER PAIRS ----------------------
+   pair {0,1}  difference = (0, 1)    = +0.809016994
+   pair {2,3}  difference = (2, -1)   = +0.190983006
+   phi/2      = 0.809016994   (F3's RATE, |lambda_2|)
+   1 - phi/2  = 0.190983006   (F11's GAP = 1/(2phi^2))
+  [PASS] the LARGER difference is EXACTLY the pair (0,1)/2 = phi/2 
+  [PASS] the SMALLER is EXACTLY (2,-1)/2 = 1 - phi/2 = 1/(2phi^2) 
+  [PASS] 1 - phi/2 == 1/(2phi^2) numerically to 1e-12           
+  [PASS] the two coefficients sum to EXACTLY 1, as integer pairs (2,0)/2 
+
+--- THE DERIVED rho_hat, AND EXACT CHECKS -----------------------------
+   loop   rho_hat as Z[phi] pair /2     value
+    0     (0, -1)                      -0.809016994
+    1     (0, 1)                       +0.809016994
+    2     (-2, 1)                      -0.190983006
+    3     (2, -1)                      +0.190983006
+  [PASS] rho_hat is mean-zero EXACTLY as integer pairs (all loops size 30) sum of pairs = (0, 0) -- not a float residue
+  [PASS] F15 kernel identity holds: rank 95, nullity 25 = 5^2   
+  [PASS] derived rho_hat is KERNEL-FREE in limb a, exactly      weight 0
+  [PASS] derived rho_hat is KERNEL-FREE in limb b, exactly      weight 0
+   CONTROL: the RECORDED force_class.vh table, kernel weight = 696/5
+  [PASS] CONTROL: the recorded table is NOT kernel-free (the test discriminates) 
+
+--- ⚑ THE INDEPENDENT WITNESS: M133's SPINOR ZEROS -------------------
+  M133 measured rho_hat EXACTLY ZERO on all four SPINOR irreps
+  {2,2',4',6}. THIS CONSTRUCTION NEVER USED THAT.
+  [PASS] every node and its antipode lie in the SAME loop (C^15 = antipode) 
+  [PASS] ⇒ the derived rho_hat is EVEN under q -> -q, 120/120   
+   ⇒ a spinor character has chi(-1) = -dim, so its inner product with an
+     EVEN function vanishes IDENTICALLY. The derived rho_hat reproduces
+     M133's spinor zeros BY A ROUTE INDEPENDENT OF HOW IT WAS BUILT.
+     That is the real test, and it is the only independent one I have.
+
+--- THE DISAGREEMENT WITH force_class.vh, PRINTED NOT ASSERTED --------
+   derived  (loops, dimensionless) : ['-0.809017', '+0.809017', '-0.190983', '+0.190983']
+   recorded (classes, DEGREES)     : [-56.70, +5.10, +14.10, -10.70]
+   ⇒ DIFFERENT CARRIER (loop vs conjugacy class), DIFFERENT KIND OF
+     QUANTITY (dimensionless vs an angle), and the recorded one is
+     ILLEGAL (kernel weight above). Disagreement is EXPECTED and is
+     evidence -- printed with the numbers, not asserted.
+
+=== WHAT IS AND IS NOT CLOSED =========================================
+  CLOSED: both coefficients of the 2-dimensional legal space, from
+    MEASURED curvature differences, with a working discriminant against
+    the two alternative pairings, checked against M133's spinor zeros by
+    an independent route. PARAMETER-FREE -- no scale is left over.
+  ⚠ NOT CLOSED, AND THIS DOES NOT CHANGE IT: R40 C8 grades gravity
+    CONJECTURE -- "the IMPRINT step is ASSERTED". This closes a
+    PARAMETER gap inside a conjectural sector; it does not promote it.
+  ⚠ AND I HAVE ONE WITNESS, NOT TWO. The spinor-zero check is the only
+    independent test available; NOTHING EXTERNAL PREDICTS THESE TWO
+    NUMBERS. Stated so the next reader does not inherit more confidence
+    than the evidence carries.
+
+  gates: 17/17
+RHO_HAT_DERIVED_VERIFIED
