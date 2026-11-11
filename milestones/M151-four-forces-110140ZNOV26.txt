@@ -1,0 +1,98 @@
+=== ALL FOUR FORCES, AS FOUR KINDS OF OPERATION =======================
+  element-order classes: {1: 1, 2: 1, 3: 20, 4: 30, 5: 24, 6: 20, 10: 24}
+
+--- ALL 49 ORDERED PAIRINGS: WHICH PRODUCE THE METRIC SECTOR (order 3)? -
+  ⛔ I sampled 12 of these and let the word "ONLY" stand. Exhaustive now.
+    p    q   pairs   %% order-3   order census
+      3    4     600      20.0    {3: 120, 4: 240, 10: 240}
+      4    3     600      20.0    {3: 120, 4: 240, 10: 240}
+      4    4     900      26.7    {1: 60, 2: 120, 3: 240, 5: 480}
+      4    5     720       0.0    {5: 240, 6: 240, 10: 240}
+      4    6     600      20.0    {3: 120, 4: 240, 10: 240}
+      5    3     480       0.0    {6: 240, 10: 240}
+      5    4     720       0.0    {5: 240, 6: 240, 10: 240}
+      5    5     576       0.0    {1: 96, 6: 240, 10: 240}
+      6    4     600      20.0    {3: 120, 4: 240, 10: 240}
+
+   pairings that DO produce order 3 : [(3, 4, '20.0%'), (4, 3, '20.0%'), (4, 4, '26.7%'), (4, 6, '20.0%'), (6, 4, '20.0%')]
+  [PASS] [4,3] produces order 3                                  
+  [PASS] ⛔ "[4,3] ONLY" IS FALSE -- more than one pairing produces order 3 5 ordered pairings do
+  [PASS] EVERY producer of order 3 involves the ORDER-4 (Clifford) class that is the surviving claim, at its real strength
+   ⛔ FAULT (a): producers avoiding order-4 entirely : []
+  [PASS] fault (a) FIRES: no pairing within {3,5,6,10} produces order 3 so the Clifford class is REQUIRED, not incidental
+   [4,3] census {3: 120, 4: 240, 10: 240}
+   [4,6] census {3: 120, 4: 240, 10: 240}   IDENTICAL: True
+  [PASS] sectors 3 and 6 give IDENTICAL censuses -- the SAME field (g6 = g3 + 2.1) THIS is why ONE bracket sees THREE fields, not four
+
+--- FORCE 1 of 4: STRONG -- su(3) over Q(omega), a DIFFERENT FIELD -----
+  [PASS] omega^2 == -omega-1 (NOT the carrier's phi^2 = phi+1)   
+  [PASS] omega^3 == 1, so the colour grading is Z/3              
+  [PASS] x omega IS the relabel (-b, a-b): ONE SUBTRACT, 169/169 limb pairs 
+  [PASS] fault (b) FIRES: the carrier's (b, a+b) is NOT the colour relabel the exact mistake the CO stopped: 'go to the corpus first'
+   cost: zcolour 286 LUT (LW=8) / 71 (LW=4), 0 DSP  [M143 synth artifact]
+   algebra: su3_native.py 25/25, structure constants all associates of
+            (1-omega), the ramified prime  [M149]
+   grade: F13 THEOREM at group level
+
+--- FORCE 2 of 4: WEAK -- su(2)_L = L(g5) = C^6, A RELABEL -------------
+  [PASS] C^6 == L(g5) exactly -- su(2)_L IS a power of the tick  
+  [PASS] C^25 == R(g6) exactly -- su(2)_R likewise (F13's EM candidate) 
+   cost: 0 LUT. It is already ztick8. NO MODULE WRITTEN.
+   grade: F13 THEOREM (algebra). ⚠ Its HANDEDNESS is COMPARISON, not
+          forced -- L-hom/R-antihom holds for every non-abelian group.
+
+--- FORCE 3 of 4: EM / U(1)_Y -- the Z/6 phase grading, 3 BITS ---------
+  [PASS] F14's Y6 = -(2t+3w) mod 6 IS the tick phase mod 6, 30/30 phases 0 mismatches
+  [PASS] ord(C) = 30 = 2.3.5, so the tick's period CONTAINS Z/2 x Z/3 by CRT 
+   cost: zeweak 6 LUT / 0 CARRY8 / 3 FF  [M140 synth artifact]
+   grade: F14 THEOREM (grading). ⚠ The ANOMALY is CONDITIONAL on content
+          and SELECTS the matter lattice {1,3,3',5}  [M150]
+
+--- FORCE 4 of 4: GRAVITY -- the COMMUTATOR'S OUTPUT, not an input ----
+   the metric sector is order 3, reached ONLY via the Clifford class
+   (measured above). It is not a fourth generator:
+   F13/R20: "gravity is not its own generator, it is what the commutator
+   of the other sectors LANDS IN."
+  [PASS] <g5> alone generates only 5 elements (so order-3 is NOT inside it) 5 elements -- R13's 'the two sectors never unify'
+  [PASS] <g5, g3> generates ALL 120 -- R13's ratio 3:5 spanning the carrier 120 elements
+   cost: zforce4 SEC=3, 28 LUT / 0 CARRY8  [M141 synth artifact]
+   law:  R40  curv_e = Lambda + G_nat . rho_hat, G_nat = kappa.tau_2
+         verified to every printed digit [M142]; the SOURCE is holonomic,
+         a geometric series at phi/2 [M144]
+   ⚠ grade: R40 C8 -- "the IMPRINT step is ASSERTED, gravity is
+     CONJECTURE." And its two coefficients are STILL OPEN, bounded to a
+     2-dimensional exact space [M145]. THIS IS THE WEAKEST OF THE FOUR.
+
+--- F13: THE GAUGE FACTORS COMMUTE AS TENSOR FACTORS -------------------
+  [PASS] [su(2)_L, su(2)_R] = 0 on ALL 14,400 ordered pairs      0 violations -- L and R act on independent factors
+   ⚑ and COLOUR lives in Q(omega) while the carrier is Q(sqrt5): the
+     strong factor is in a DIFFERENT NUMBER FIELD, so it commutes with
+     the carrier's L/R action by construction, not by cancellation.
+     F13: "Colour Z/3 and su(2)_L commute as tensor factors on C^3 x H."
+
+--- THE Z6 QUOTIENT: (SU(3) x SU(2) x U(1)) / Z6 ----------------------
+   centre of 2I : 2 elements, orders [1, 2]
+  [PASS] the centre of 2I is Z/2 ONLY (orders 1 and 2) -- R27    
+  [PASS] Z/6 = Z/3 x Z/2 and gcd(3,2) = 1, so the grading factors by CRT 
+   ⇒ the Z/3 is the COLOUR/triality grading, the Z/2 the DUALITY grading,
+     and their product is the Z6 the quotient divides by. The centre
+     supplies only the Z/2; the Z/3 comes from triality, NOT the centre.
+
+=== ALL FOUR, WITH THEIR GRADES AND MEASURED COSTS ====================
+  force    operation                field      cost (OOC)      grade
+  STRONG   x omega = (-b, a-b)      Q(omega)   286/71 LUT      THEOREM
+  WEAK     L(g5) = C^6 (relabel)    Q(sqrt5)   0 LUT           THEOREM*
+  EM       Z/6 phase counter        Z/6        6 LUT           THEOREM**
+  GRAVITY  bracket OUTPUT, order 3  Q(sqrt5)   28 LUT          CONJECTURE
+    *  algebra is THEOREM; handedness is COMPARISON (F13 referee G7)
+    ** grading is THEOREM; the anomaly is CONDITIONAL on content (K2)
+
+  ⇒ FOUR FORCES, FOUR DIFFERENT KINDS OF OPERATION, ALL ON ONE CARRIER,
+    TOTAL 320 LUT AT LW=8 (OR 105 AT LW=4), 0 DSP, 0 BRAM.
+  ⛔ AND THEY DO NOT HAVE EQUAL STANDING. Three are THEOREM at group
+    level; GRAVITY IS CONJECTURE BY THE CORPUS'S OWN GRADING, with two
+    undetermined coefficients. Reporting them as one achievement would
+    flatten four different confidence levels into one claim.
+
+  gates: 18/18
+FOUR_FORCES_MEASURED
