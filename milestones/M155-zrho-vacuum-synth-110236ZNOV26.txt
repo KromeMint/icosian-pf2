@@ -1,0 +1,612 @@
+INFO: [Common 17-3922] A valid Vivado Design Suite BASIC license has been detected. Your current license is active and will expire on 14-aug-2027.
+
+****** Vivado v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 20:34:45 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source /tmp/zrv_synth4.tcl
+# proc census {label} {
+#   set lut 0; set c8 0; set ff 0; set dsp 0; set bram 0; set tot 0
+#   foreach c [get_cells -hier -filter {IS_PRIMITIVE==1}] {
+#     set r [get_property REF_NAME $c]; incr tot
+#     if {[string match "LUT*" $r]} { incr lut }
+#     if {$r eq "CARRY8"} { incr c8 }
+#     if {[string match "FD*" $r]} { incr ff }
+#     if {$r eq "DSP48E2"} { incr dsp }
+#     if {[string match "RAMB*" $r]} { incr bram }
+#   }
+#   puts "@@@ $label LUT $lut CARRY8 $c8 FF $ff DSP $dsp BRAM $bram cells $tot"
+# }
+# read_verilog -sv zforce_class.sv
+# synth_design -top zforce_class -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+Command: synth_design -top zforce_class -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+INFO: [Synth 8-7078] Launching helper process for spawning children vivado processes
+INFO: [Synth 8-7075] Helper process launched with PID 1800077
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:05 . Memory (MB): peak = 2218.738 ; gain = 497.922 ; free physical = 625 ; free virtual = 41251
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'zforce_class' [/home/huckleberry/icosian-physics-general/rtl/zforce_class.sv:55]
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/huckleberry/icosian-physics-general/rtl/zforce_class.sv:92]
+INFO: [Synth 8-6155] done synthesizing module 'zforce_class' (0#1) [/home/huckleberry/icosian-physics-general/rtl/zforce_class.sv:55]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2303.707 ; gain = 582.891 ; free physical = 578 ; free virtual = 41143
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 2318.551 ; gain = 597.734 ; free physical = 575 ; free virtual = 41140
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+INFO: [Device 21-403] Loading part xck26-sfvc784-2LV-c
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2327.457 ; gain = 606.641 ; free physical = 575 ; free virtual = 41140
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:06 ; elapsed = 00:00:07 . Memory (MB): peak = 2327.457 ; gain = 606.641 ; free physical = 564 ; free virtual = 41130
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    2 Bit       Adders := 2     
++---Muxes : 
+	   4 Input   13 Bit        Muxes := 1     
+	   4 Input   12 Bit        Muxes := 1     
+	   2 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design zforce_class has port rho_a[8] driven by constant 0
+WARNING: [Synth 8-3917] design zforce_class has port rho_b[2] driven by constant 0
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3144.590 ; gain = 1423.773 ; free physical = 657 ; free virtual = 40035
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3144.590 ; gain = 1423.773 ; free physical = 656 ; free virtual = 40021
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:12 ; elapsed = 00:00:13 . Memory (MB): peak = 3144.590 ; gain = 1423.773 ; free physical = 657 ; free virtual = 40016
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3204.402 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3204.402 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3204.402 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT4 |     1|
+|2     |LUT5 |     4|
+|3     |LUT6 |     7|
++------+-----+------+
+
+Report Instance Areas: 
++------+---------+-------+------+
+|      |Instance |Module |Cells |
++------+---------+-------+------+
+|1     |top      |       |    12|
++------+---------+-------+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3204.402 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 2 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3204.402 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+Synthesis Optimization Complete : Time (s): cpu = 00:00:15 ; elapsed = 00:00:17 . Memory (MB): peak = 3207.371 ; gain = 1483.586 ; free physical = 993 ; free virtual = 39779
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3218.277 ; gain = 0.000 ; free physical = 961 ; free virtual = 39747
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3302.777 ; gain = 0.000 ; free physical = 906 ; free virtual = 39694
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: e6db4d40
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+16 Infos, 2 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:20 ; elapsed = 00:00:19 . Memory (MB): peak = 3305.746 ; gain = 1584.930 ; free physical = 902 ; free virtual = 39691
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2690.733; main = 2690.733; forked = 338.118
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3968.895; main = 3305.750; forked = 1038.301
+# census "zforce_class_OLD_wrong_values"
+@@@ zforce_class_OLD_wrong_values LUT 12 CARRY8 0 FF 0 DSP 0 BRAM 0 cells 13
+# close_design
+# foreach hk {0 1} {
+#   read_verilog -sv zrho_vacuum.sv
+#   synth_design -top zrho_vacuum -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none -generic DEFECT_HOOK=$hk
+#   census "zrho_vacuum_DEFECT_HOOK=$hk"
+#   close_design
+# }
+Command: synth_design -top zrho_vacuum -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none -generic DEFECT_HOOK=0
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 554 ; free virtual = 39466
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'zrho_vacuum' [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:58]
+	Parameter DEFECT_HOOK bound to: 1'b0 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:111]
+INFO: [Synth 8-6155] done synthesizing module 'zrho_vacuum' (0#1) [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:58]
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[17] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[16] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[15] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[14] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[13] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[12] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[11] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[10] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[9] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[8] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[7] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[6] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[5] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[4] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[3] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[2] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[1] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[0] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[17] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[16] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[15] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[14] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[13] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[12] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[11] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[10] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[9] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[8] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[7] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[6] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[5] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[4] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[3] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[2] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[1] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[0] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port vacuum driven by constant 1
+WARNING: [Synth 8-7129] Port defect_a[17] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[16] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[15] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[14] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[13] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[12] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[11] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[10] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[9] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[8] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[7] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[6] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[5] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[4] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[3] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[2] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[1] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[0] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[17] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[16] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[15] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[14] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[13] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[12] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[11] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[10] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[9] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[8] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[7] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[6] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[5] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[4] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[3] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[2] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[1] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[0] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_en in module zrho_vacuum is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 563 ; free virtual = 39476
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 562 ; free virtual = 39475
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 562 ; free virtual = 39475
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 557 ; free virtual = 39471
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    2 Bit       Adders := 2     
++---Muxes : 
+	   2 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[17] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[16] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[15] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[14] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[13] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[12] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[11] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[10] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[9] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[8] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[7] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[6] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[5] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[4] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[3] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[2] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[1] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_a[0] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[17] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[16] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[15] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[14] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[13] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[12] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[11] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[10] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[9] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[8] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[7] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[6] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[5] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[4] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[3] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[2] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[1] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port rho_b[0] driven by constant 0
+WARNING: [Synth 8-3917] design zrho_vacuum has port vacuum driven by constant 1
+WARNING: [Synth 8-7129] Port defect_a[17] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[16] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[15] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[14] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[13] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[12] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[11] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[10] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[9] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[8] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[7] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[6] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[5] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[4] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[3] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[2] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[1] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_a[0] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[17] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[16] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[15] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[14] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[13] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[12] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[11] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[10] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[9] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[8] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[7] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[6] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[5] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[4] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[3] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[2] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[1] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_b[0] in module zrho_vacuum is either unconnected or has no load
+WARNING: [Synth 8-7129] Port defect_en in module zrho_vacuum is either unconnected or has no load
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 536 ; free virtual = 39459
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 530 ; free virtual = 39455
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:06 ; elapsed = 00:00:06 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 522 ; free virtual = 39447
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT4 |     1|
+|2     |LUT6 |     2|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 148 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+Synthesis Optimization Complete : Time (s): cpu = 00:00:09 ; elapsed = 00:00:09 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 437 ; free virtual = 39366
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 494 ; free virtual = 39426
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: b317f45f
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+13 Infos, 148 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:12 . Memory (MB): peak = 3305.781 ; gain = 0.035 ; free physical = 492 ; free virtual = 39423
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2715.140; main = 2715.140; forked = 0.000
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 3305.750; main = 3305.750; forked = 0.000
+@@@ zrho_vacuum_DEFECT_HOOK=0 LUT 3 CARRY8 0 FF 0 DSP 0 BRAM 0 cells 5
+WARNING: [filemgmt 56-12] File '/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv' cannot be added to the project because it already exists in the project, skipping this file
+Command: synth_design -top zrho_vacuum -part xck26-sfvc784-2LV-c -mode out_of_context -max_dsp 0 -flatten_hierarchy none -generic DEFECT_HOOK=1
+INFO: [Vivado_Tcl 97-130] Option flatten_hierarchy used for synth_design is: none
+Starting synth_design
+Attempting to get a license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Common 17-349] Got license for feature 'Vivado_Synthesis' and/or device 'xck26'
+INFO: [Vivado_Tcl 4-287] User specified maximum number of block DSP allowed in design is 0
+INFO: [Synth 8-7079] Multithreading enabled for synth_design using a maximum of 7 processes.
+---------------------------------------------------------------------------------
+Starting Synthesize : Time (s): cpu = 00:00:04 ; elapsed = 00:00:04 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 538 ; free virtual = 39325
+---------------------------------------------------------------------------------
+INFO: [Synth 8-6157] synthesizing module 'zrho_vacuum' [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:58]
+	Parameter DEFECT_HOOK bound to: 1'b1 
+INFO: [Synth 8-294] found qualifier unique on case statement: implementing as parallel_case [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:111]
+INFO: [Synth 8-6155] done synthesizing module 'zrho_vacuum' (0#1) [/home/huckleberry/icosian-physics-general/rtl/zrho_vacuum.sv:58]
+---------------------------------------------------------------------------------
+Finished Synthesize : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 538 ; free virtual = 39326
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Constraint Validation : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 539 ; free virtual = 39327
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Loading Part and Timing Information
+---------------------------------------------------------------------------------
+Loading part: xck26-sfvc784-2LV-c
+INFO: [Synth 8-6742] Reading net delay rules and data
+---------------------------------------------------------------------------------
+Finished Loading Part and Timing Information : Time (s): cpu = 00:00:05 ; elapsed = 00:00:05 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 539 ; free virtual = 39327
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished RTL Optimization Phase 2 : Time (s): cpu = 00:00:05 ; elapsed = 00:00:06 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 538 ; free virtual = 39327
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start RTL Component Statistics 
+---------------------------------------------------------------------------------
+Detailed RTL Component Info : 
++---Adders : 
+	   2 Input    2 Bit       Adders := 2     
++---Muxes : 
+	   2 Input   18 Bit        Muxes := 2     
+	   2 Input    2 Bit        Muxes := 2     
+	   3 Input    1 Bit        Muxes := 1     
+---------------------------------------------------------------------------------
+Finished RTL Component Statistics 
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Part Resource Summary
+---------------------------------------------------------------------------------
+Part Resources:
+DSPs: 1248 (col length:96)
+BRAMs: 288 (col length: RAMB18 96 RAMB36 48)
+---------------------------------------------------------------------------------
+Finished Part Resource Summary
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Cross Boundary and Area Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Cross Boundary and Area Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 516 ; free virtual = 39367
+---------------------------------------------------------------------------------
+No constraint files found.
+---------------------------------------------------------------------------------
+Start Timing Optimization
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Timing Optimization : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 516 ; free virtual = 39367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Technology Mapping
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Technology Mapping : Time (s): cpu = 00:00:07 ; elapsed = 00:00:07 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 516 ; free virtual = 39367
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start IO Insertion
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Final Netlist Cleanup
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished IO Insertion : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 493 ; free virtual = 39426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Renaming Generated Instances
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Renaming Generated Instances : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 493 ; free virtual = 39426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Handling Custom Attributes
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Finished Handling Custom Attributes : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 493 ; free virtual = 39426
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+Start Writing Synthesis Report
+---------------------------------------------------------------------------------
+
+Report BlackBoxes: 
++-+--------------+----------+
+| |BlackBox name |Instances |
++-+--------------+----------+
++-+--------------+----------+
+
+Report Cell Usage: 
++------+-----+------+
+|      |Cell |Count |
++------+-----+------+
+|1     |LUT1 |     1|
+|2     |LUT2 |    36|
+|3     |LUT4 |     1|
+|4     |LUT6 |     2|
++------+-----+------+
+---------------------------------------------------------------------------------
+Finished Writing Synthesis Report : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 493 ; free virtual = 39427
+---------------------------------------------------------------------------------
+Synthesis finished with 0 errors, 0 critical warnings and 0 warnings.
+Synthesis Optimization Runtime : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 490 ; free virtual = 39426
+Synthesis Optimization Complete : Time (s): cpu = 00:00:10 ; elapsed = 00:00:10 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 489 ; free virtual = 39425
+INFO: [Project 1-571] Translating synthesized netlist
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 489 ; free virtual = 39425
+INFO: [Project 1-570] Preparing netlist for logic optimization
+INFO: [Opt 31-138] Pushed 0 inverter(s) to 0 load pin(s).
+Netlist sorting complete. Time (s): cpu = 00:00:00 ; elapsed = 00:00:00 . Memory (MB): peak = 3305.781 ; gain = 0.000 ; free physical = 744 ; free virtual = 39688
+INFO: [Project 1-111] Unisim Transformation Summary:
+No Unisim elements were transformed.
+
+Synth Design complete | Checksum: 9bd2fa55
+INFO: [Common 17-83] Releasing license: Vivado_Synthesis
+28 Infos, 149 Warnings, 0 Critical Warnings and 0 Errors encountered.
+synth_design completed successfully
+synth_design: Time (s): cpu = 00:00:14 ; elapsed = 00:00:12 . Memory (MB): peak = 3308.715 ; gain = 2.934 ; free physical = 729 ; free virtual = 39664
+INFO: [Common 17-2834] synth_design peak Physical Memory [PSS] (MB): overall = 2873.263; main = 2714.479; forked = 337.831
+INFO: [Common 17-2834] synth_design peak Virtual Memory [VSS] (MB): overall = 4344.051; main = 3308.719; forked = 1038.301
+@@@ zrho_vacuum_DEFECT_HOOK=1 LUT 40 CARRY8 0 FF 0 DSP 0 BRAM 0 cells 40
+# puts "@@@ POSITIVE CONTROL: a census of all zeros would be a broken query (M51)."
+@@@ POSITIVE CONTROL: a census of all zeros would be a broken query (M51).
+# puts "@@@ DONE"
+@@@ DONE
+INFO: [Common 17-206] Exiting Vivado at Tue Nov 10 20:35:33 2026...

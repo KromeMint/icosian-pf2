@@ -1,0 +1,29 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Tue Nov 10 20:28:13 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/zrv_typical/xsim_script.tcl
+# xsim {zrv_typical} -autoloadwcfg -runall
+Time resolution is 1 ps
+run -all
+=== tb_zrho_vacuum : the CORRECTED rho_hat path ===
+  swept in-plate limb pairs                 25
+  VACUUM rho_hat EXACTLY ZERO, both limbs    25/25
+  `vacuum` high whenever defect_en is low    25/25
+  class == ELEMENT ORDER FROM THE GROUP      9/9
+  class_valid high on the nine legal limbs   9/9
+  class_valid LOW on |a|=2 with b!=0         8/8
+  DEFECT HOOK passes through (the hole's reader) 2/2
+  PLANTED FAULTS -- the OLD nonzero literals this module replaces:
+    old RHO_A values that are zero          0/100                 FIRES
+    old RHO_B values that are zero          0/100                 FIRES
+ZRV_PASS
+$finish called at time : 44 ns : File "/home/huckleberry/icosian-physics-general/rtl/tb_zrho_vacuum.sv" Line 115
+exit
+INFO: xsimkernel Simulation Memory Usage: 287924 KB (Peak: 345456 KB), Simulation CPU Usage: 830 ms
+INFO: [Common 17-206] Exiting xsim at Tue Nov 10 20:28:16 2026...
