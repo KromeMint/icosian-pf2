@@ -59,6 +59,14 @@ __all__ = ["overlap_label", "hexad_censuses", "twelve_shells"]
 
 
 def overlap_label(a, b):
+    """⚠ UNSIGNED: this merges +x and -x, so "phi/2 x12" means TWELVE PAIRS AT |phi/2|,
+    which on a hexad of 3 antipodal pairs is SIX at +phi/2 and SIX at -phi/2.
+
+    That matches how the corpus must mean it (15 = 12 + 3 only works unsigned), but the
+    convention WAS LEFT IMPLICIT HERE and it produced a false conclusion in
+    pf/trichotomy.py the moment SIGNED adjacency was used: the dark hexad is 4-regular
+    UNSIGNED (an octahedron) and only 2-regular SIGNED. Stated now in both files.
+    """
     k = a.dot4(b)
     v = (k[0] + k[1] * PHI) / 4
     for tgt, nm in ((PHI / 2, "phi/2"), (1 / (2 * PHI), "1/(2phi)"),
