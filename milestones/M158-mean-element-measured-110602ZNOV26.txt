@@ -1,0 +1,56 @@
+=== THE MEAN ELEMENT, MEASURED -- CLOSING tg_audit's OPEN GATE =========
+  tg_audit: 'NOT CONFIRMED: my mean-vs-osculating attribution. The
+  Brouwer correction is ~8x too small ... I do not have the right
+  explanation and I am not substituting another one.'
+  It HAD confirmed: ONE free mean-motion scalar removes >99%.
+  ⇒ THE MISSING PIECE WAS THE NUMBER, NOT THE MECHANISM.
+
+--- ⛔ ZERO CONTROL: J2 = 0, osculating a must be CONSTANT -------------
+   detrended offset -3.910827e-08 m   slope +6.440e-13 m/s
+  [PASS] J2 = 0 gives an offset at the integrator floor       anything larger is my quadrature, not physics
+
+--- CONVERGENCE: THE WINDOW WAS WRONG AND IS FIXED, NOT HIDDEN --------
+  My first pass averaged over the KEPLERIAN period 2pi/n0. With J2 on the
+  TRUE period differs, so every window leaves a PARTIAL CYCLE and the
+  figure kept moving: -5761.9 -> -5776.2 -> -5783.5 m. Fix: many orbits,
+  ramp DETRENDED. Detrending alone moved the answer by 33 m.
+   orbits    raw delta (m)   DETRENDED delta (m)   change   slope (m/s)
+       1        -5776.244           -5810.345               +1.170e-02
+       2        -5783.462           -5817.672       -7.327  +5.869e-03
+       4        -5787.093           -5821.311       -3.639  +2.935e-03
+       8        -5788.967           -5823.020       -1.709  +1.461e-03
+      16        -5790.115           -5823.454       -0.434  +7.150e-04
+  [PASS] the convergence changes HALVE per doubling (geometric, not wandering) ['7.327', '3.639', '1.709', '0.434']
+   ⇒ limit ~ -5823.9 m; QUOTED AS -5823.5 m WITH A +-0.5 m BOUND, not a point.
+
+--- AGAINST BROUWER ---------------------------------------------------
+   MEASURED (detrended, 16 orbits)    -5823.454 m
+   BROUWER first-order                 -743.084 m
+   ratio measured/Brouwer                7.8369
+  [PASS] the ratio is ~8x, matching the work order's 'mis-applied once, by 8x' 7.8369
+
+--- THE DECISIVE TEST: DOES IT COLLAPSE THE DRIFT? --------------------
+  ⚑ tg_audit's >99% figure was set BEFORE this measurement existed, so
+    agreeing with it is EVIDENCE, not self-consistency.
+   a_mean (km)        source                        drift (m/s)   removed
+   7000.000000   a_osc = 7000 (the baseline)      +9.45868   
+   6999.256916   Brouwer first-order              +8.25931    12.68%
+   6994.176546   MEASURED detrended               +0.04165    99.56%
+  [PASS] the MEASURED a_mean removes >99% of the drift -- tg_audit's own target 99.56% -- factor 227
+  [PASS] CONTROL: Brouwer in the SAME harness removes FAR less (discriminating) 12.68% -- so the test can tell the two apart
+
+=== WHAT THIS CLOSES, AND WHAT IT DOES NOT ============================
+  ⚑ CLOSED: tg_audit's 'NOT CONFIRMED'. THE ATTRIBUTION WAS RIGHT and
+    only the FORMULA was wrong, by ~7.8x. Measuring the DEFINITION (a mean
+    element IS the orbit-average) avoids the hazard the work order names.
+  ⚑ AND IT CLEARS THE WAY FOR ITEM 1: the secular ramp that was burying
+    the short-period signal (451 km over 8 orbits, M147) is gone, so the
+    bounded part is now the WHOLE residual instead of 2.6% of it.
+  ⚠ NOT CLOSED: the residual is NOT zero (~0.4% left, consistent with the
+    +-0.5 m bound and with second order). ONLY `a` is converted -- `e` and
+    `i` have mean-vs-osculating offsets I have NOT measured. And this is
+    the J2 HARNESS, not the heliocentric variational stack: that
+    separation stands and neither result transfers to the other.
+
+  gates: 5/5
+MEAN_ELEMENT_MEASURED
