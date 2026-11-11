@@ -1,6 +1,9 @@
 #!/usr/bin/env python3
-"""observables.py -- THE NINE CHANNELS **ARE** THE NINE IRREPS, and F15's mass weights
-fall out of the transport spectrum through the Galois norm.
+"""observables.py -- THE NINE CHANNELS **ARE** THE NINE IRREPS, and F15's MATTER-LATTICE
+WEIGHTS fall out of the transport spectrum through the Galois norm.
+(Called "weights", never "masses" -- this file argues below that calling them
+masses would be the contamination F15's own audit forbids, and the title had
+been using the forbidden word.)
 
 pf/field.py left the engine returning CLASS FUNCTIONS. Physics needs IRREP AMPLITUDES --
 that is the dual basis, and it is where F15's matter lattice and F14's anomaly condition
