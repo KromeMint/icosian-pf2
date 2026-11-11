@@ -1,0 +1,73 @@
+=== su(3) NATIVELY, IN EXACT Z[omega] -- NOTHING IMPORTED ==============
+
+--- THE FIELD: omega^2 = -omega-1, omega^3 = 1 ------------------------
+   omega^2 = (-1, -1)   omega^3 = (1, 0)
+  [PASS] omega^2 == (-1,-1) == -omega-1 exactly                    
+  [PASS] omega^3 == 1 exactly                                      
+  [PASS] N(omega) == 1, so omega is a UNIT                         
+   units of Z[omega] found : [(-1, -1), (-1, 0), (0, -1), (0, 1), (1, 0), (1, 1)]
+  [PASS] the unit group has EXACTLY SIX elements {+-1,+-w,+-w^2}   
+  [PASS] the norm is MULTIPLICATIVE on all 2401 pairs              2401/2401
+
+--- D^b P^c = omega^{bc} P^c D^b  (the D-frame, R18) ------------------
+  [PASS] D^b P^c == omega^{bc} P^c D^b on ALL 9 (b,c), exact matrices 9/9
+
+--- THE BRACKET: [P^aD^b, P^cD^d] = (w^{bc} - w^{ad}) P^{a+c}D^{b+d} --
+  [PASS] the bracket identity holds on ALL 81 monomial pairs, exact 81/81
+
+--- THE IDENTITY IS UNREACHABLE BY ALGEBRA (not by a float rank) ------
+   to land on P^0 D^0 you need c = -a and d = -b; then the constant is
+   omega^{-ab} - omega^{-ab} = 0. Checked on all 9 candidates:
+  [PASS] reaching the identity forces the constant to ZERO, all 9 candidates 9/9 -- THIS is why the closure is traceless 8
+
+--- THE 81 STRUCTURE CONSTANTS: A NORM CENSUS FLOATS CANNOT SEE -------
+   norm census : {0: 33, 3: 48}
+  [PASS] the census is EXACTLY {0: 33, 3: 48} and nothing else     
+   N(1-omega) = 3   and 3 is the RAMIFIED PRIME of Q(omega)
+  [PASS] 3 == N(1-omega), measured not asserted                    
+  [PASS] EVERY nonzero structure constant is an ASSOCIATE of (1-omega) 48/48
+  ⇒⇒ THE "3" OF su(3) IS THE RAMIFICATION OF Q(sqrt-3).
+     Floats have no primes, so a matrix logarithm could only ever have
+     given the dimension.
+
+--- THE CLOSURE WALK FROM {P, D} -------------------------------------
+   walk sizes : 2 -> 3 -> 5 -> 8
+   reached    : [(0, 1), (0, 2), (1, 0), (1, 1), (1, 2), (2, 0), (2, 1), (2, 2)]
+  [PASS] the walk reaches EXACTLY 8 monomials (an exact count, not >= 8) dim su(3) = 8
+  [PASS] the IDENTITY (0,0) NEVER enters the closure               
+  [PASS] the walk is 2 -> 3 -> 5 -> 8                              [2, 3, 5, 8]
+
+--- MUB, NATIVELY: 'every overlap numerator is a UNIT of Z[omega]' ----
+  [PASS] P v_j == omega^{-j} v_j in exact integers, all 3          3/3
+   |v_j|^2 (sum of norms) : [3, 3, 3]
+  [PASS] |v_j|^2 == 3 for every j, so 1/3 is 'unit over the register size' 
+  [PASS] the P-eigenbasis is ORTHOGONAL: within-basis overlaps are EXACTLY 0 6/6 -- distinct eigenvalues of a unitary
+   cross-overlap numerators <v_j, e_k> : [(1, 0), (1, 0), (1, 0), (1, 0), (0, 1), (-1, -1), (1, 0), (-1, -1), (0, 1)]
+   their norms                         : [1, 1, 1, 1, 1, 1, 1, 1, 1]
+  [PASS] all NINE cross-basis overlap numerators are UNITS (norm exactly 1) 9/9 -- stronger than nine floats reading 0.3333
+  [PASS] and each equals omega^{jk} exactly                        
+  ⇒ with |v_j|^2 = 3, the normalised overlap is 1/sqrt(3) and |.|^2 = 1/3:
+    1/3 IS 'A UNIT OVER THE REGISTER SIZE', which is the native statement.
+
+--- THE FRAME 'INCONSISTENCY' IS sigma_3 (R18 vs R19) -----------------
+   D P D^-1 P^-1 = (0, 1) . I
+   P D P^-1 D^-1 = (-1, -1) . I
+  [PASS] the two frames give omega.I and omega^2.I -- Galois conjugates 
+  [PASS] sigma_3 maps one commutator to the other, entrywise       
+  [PASS] sigma_3(D) == D^-1 and sigma_3(P) == P                    
+  ⇒ sigma_3 INVERTS the clock and FIXES the shift: COLOUR and FLAVOUR are
+    GALOIS CONJUGATE GRADINGS. The CO called this before I measured it:
+    "two sides to the same coin just not well kept in the corpus."
+  [PASS] ⛔ RETRACTED AND GATED: the Fourier F is NOT sigma_3 (F has order 4, sigma_3 is 2) F reaches a scalar at k=4; sigma_3 is an order-2 involution
+
+--- ⛔ PLANTED FAULTS: the CARRIER'S rules in the COLOUR field --------
+   (the precise mistake the CO stopped: "go to the corpus first")
+   (a) carrier MULTIPLICATION rule -> census {0: 33, 1: 28, 3: 20}
+  [PASS] fault (a) the CARRIER's phi^2=phi+1 in Z[omega] FIRES     
+   (b) carrier NORM a^2+ab-b^2  -> census {-1: 28, 0: 33, 5: 20}
+  [PASS] fault (b) the CARRIER's norm in Z[omega] FIRES            
+  ⇒ if the census survived either substitution it would not be measuring
+    Q(omega) at all. Both fire, so it is.
+
+  gates: 25/25
+SU3_NATIVE_VERIFIED
