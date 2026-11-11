@@ -1,0 +1,71 @@
+=== SHORT-PERIOD RESIDUAL, MEASURED -- NOT RECALLED ====================
+  orbit a=7000 km  i=51.6 deg  (tg_belt_compare's own case)
+
+--- POSITIVE CONTROL: can the projector recover PLANTED coefficients? ---
+   planted m1=3.0 m2=7.0 m3=0.25 -> recovered ['3.000000', '7.000000', '0.250000']
+  [PASS] the projector recovers planted coefficients to 1e-9        worst 8.88e-16
+
+--- ZERO CONTROL: J2 = 0, where the answer is known EXACTLY ------------
+   max |radial residual| at J2 = 0 : 1.127297e-07 m
+   harmonic amplitudes m=0..3      : ['5.012e-08', '5.701e-08', '3.761e-09', '3.476e-09']
+  [PASS] J2 = 0 gives a residual at the integrator floor (< 1e-3 m) 1.13e-07 m -- anything larger is my quadrature, not physics
+
+--- CONVERGENCE: an unconverged RK4 MANUFACTURES HIGH HARMONICS --------
+    m   nst=20000 (m)    nst=40000 (m)     rel change
+    0        6931.4853        6931.4853     1.87e-12
+    1        5701.5697        5701.5697     2.73e-14
+    2        1057.3994        1057.3994     7.63e-12
+    3          36.7887          36.7887     1.26e-11
+    4          21.5937          21.5937     5.28e-10
+  [PASS] amplitudes converged: doubling the steps changes them < 1% worst 5.28e-10
+
+--- THE HARMONIC ORDERING, MEASURED, ACROSS ECCENTRICITY ---------------
+  ⚠ m=0 is an ALIGNMENT CHOICE (truth starts from the model's own
+    elements, so the difference is 0 at t=0) -- a mean-vs-osculating
+    convention, NOT a short-period term. Excluded from the verdict.
+
+     e      clock      m1         m2         m3         m4    dominant
+    0.001    E      5569.64     977.22      22.98      17.14    m=1
+    0.001    M      5568.66     980.00      22.91      17.14    m=1
+    0.010    E      5701.57    1057.40      36.79      21.59    m=1
+    0.010    M      5690.79    1085.36      45.14      21.76    m=1
+    0.050    E      6490.04    1477.74     188.78      78.13    m=1
+    0.050    M      6412.30    1618.75     259.54      89.21    m=1
+    0.200    E     14488.19    4640.13    1505.48     677.80    m=1
+    0.200    M     13648.22    5261.59    2188.95    1036.13    m=1
+    0.500    E    135580.48   53709.34   26191.36   14489.24    m=1
+    0.500    M    113318.88   56561.63   34765.57   23361.65    m=1
+
+   dominant harmonic in E across e : [1, 1, 1, 1, 1]
+   dominant harmonic in M across e : [1, 1, 1, 1, 1]
+  [PASS] the dominant harmonic is the SAME in E and M (clock does not decide it) E [1, 1, 1, 1, 1] vs M [1, 1, 1, 1, 1]
+  [PASS] the dominant harmonic is m=1 or m=2, as M31's FIT found (not m=3) measured [1, 1, 1, 1, 1]
+
+--- THE AMPLITUDE, MEASURED (replaces the recalled 1,057 / 1,086 m) ----
+   at e = 0.001 (tg_belt_compare's own case):
+     peak |radial residual|               11238.799 m
+     RMS  radial residual                  7757.088 m
+     short-period only (m>=1, RSS)         5654.816 m
+     m=0 alignment offset                  6645.654 m   <- NOT short-period
+     along-track peak                     55475.329 m
+   RECALLED in tg_shortperiod_derived.py : 1,057 m
+   RECALLED in my own ladder as M33's    : 1,086 m
+   derived scale (3/2) J2 (RE/a)^2 a     :     9437.558 m
+   ⇒ ratio derived / MEASURED short-period = 1.669
+
+--- J2 SCALING: short-period terms are O(J2), so slope must be 1 -------
+     J2/J2_real        short-period RSS (m)
+         0.25                  1452.538
+         0.50                  2903.153
+         1.00                  5798.988
+         2.00                 11571.736
+         4.00                 23063.048
+     log-log slope : 0.9973
+  [PASS] the J2 sweep is MONOTONE (a V-shape is a bug, not a result) 
+  [PASS] the short-period amplitude is FIRST ORDER in J2 (slope ~ 1) slope 0.9973
+  ⇒ CONFIRMS tg_order_audit's slope 1.0070 FROM THE OTHER SIDE: the
+    residual is first order in J2 because the MISSING TERMS are O(J2).
+    M91's "the floor is first-order truncation" stays RETRACTED.
+
+  gates: 7/7
+SP_HARMONICS_MEASURED
