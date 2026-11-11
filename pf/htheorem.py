@@ -23,7 +23,15 @@ This file does the third, and one thing falls out of it that was not the target.
 ⇒ AND THE 120 SPLITS THREE WAYS: 1 (constants) + 25 (kernel) + 94 (strict contraction),
   with sum dim^2 over the other seven irreps = 94 exactly.
 
-=== ⚑⚑ AND THIS IS WHAT WAS NOT THE TARGET: F11's "gap" IS THE SPECTRAL GAP ===
+=== ⛔⛔ RE-DERIVATION #15, CORRECTED `111232Z`: F3 ALREADY STATES THIS ===
+F3 line 225 reads, verbatim: "gap = 1 - phi/2 = 1/(2 phi^2)", and F3's meaning row adds "the
+coupling constant G_nat INHERITS THE GAP 1/(2 phi^2) (F11)". SO THE IDENTITY WAS IN THE CORPUS
+AND I REPORTED IT AS A FINDING ("AND THIS WAS NOT THE TARGET"). It was not mine.
+⇒ WHAT IS ACTUALLY MINE HERE, stated narrowly: the gap is VERIFIED FROM THE CARRIER'S OWN
+  COMPUTED SPECTRUM rather than taken from F3's word, and the three-way split
+  1 + 25 + 94 = 120 is measured. The IDENTITY below is the corpus's.
+
+=== F11's "gap" IS THE SPECTRAL GAP (F3's statement, verified here) ===
     SPECTRAL GAP   1 - phi/2    = Q5(1, -1/2)
     F11's gap      1/(2 phi^2)  = Q5(1, -1/2)      EQUAL EXACTLY IN Q(phi)
 ⇒ SO G_nat = kappa / gap IS kappa DIVIDED BY THE SPECTRAL GAP OF THE WALK -- kappa times
