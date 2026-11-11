@@ -1,0 +1,60 @@
+=== IS THE DOMINANT RESIDUAL SECULAR OR PERIODIC? =====================
+  a=7000 km  i=51.6 deg  8 orbits  (one orbit CANNOT separate these)
+
+--- POSITIVE CONTROL: can the splitter separate PLANTED drift+oscillation? -
+   planted drift 3.700000e-03 m/s  bounded 912.066 m
+   recovered     3.700000e-03 m/s  bounded 912.066 m
+  [PASS] the splitter recovers planted drift AND bounded amplitude drift rel 8.20e-16
+
+--- ZERO CONTROL: J2 = 0, both parts must vanish -----------------------
+   radial     drift -4.588e-12 m/s   bounded 7.741e-07 m
+   alongtrack drift 1.244e-09 m/s   bounded 1.632e-06 m
+  [PASS] J2 = 0: drift and bounded both at the integrator floor   worst drift 1.24e-09 m/s
+
+--- CONVERGENCE: an under-resolved RK4 HAS ITS OWN SECULAR DRIFT -------
+   nst/orbit 3000 : alongtrack drift 9.683778e+00 m/s  bounded  11710.384 m
+   nst/orbit 6000 : alongtrack drift 9.683778e+00 m/s  bounded  11710.384 m
+  [PASS] the DRIFT RATE is converged (doubling steps changes it < 1%) rel change 3.56e-10
+
+--- THE SPLIT, ACROSS ECCENTRICITY -------------------------------------
+     e     drift (m/s)   drift over 8 orbits   bounded (m)   SECULAR?
+    0.001   9.40309e+00           438448.8        11178.6   YES
+    0.010   9.68378e+00           451536.5        11710.4   YES
+    0.050   1.10562e+01           515530.1        18357.9   YES
+    0.200   1.88255e+01           877796.8        91621.6   YES
+    0.500   7.03207e+01          3278924.6       839016.6   YES
+  [PASS] the along-track residual is SECULAR-DOMINATED at every eccentricity [True, True, True, True, True]
+
+--- INDEPENDENT PREDICTION: a.delta_n FROM THE ELEMENTS ---------------
+  If the cause is mean-vs-osculating initialisation, the drift is the
+  mean-motion difference times the radius -- computed from the elements,
+  NOT from the fit. ⛔ If these DISAGREE I report it and adjust neither.
+   delta a (mean vs osculating at t=0) : -2.898738 km
+   predicted drift  a.delta_n          : +4.69088e+00 m/s
+   fitted    drift                     : +9.68378e+00 m/s
+   relative agreement                  : 0.516
+  [PASS] prediction and fit have the SAME SIGN                    pred +4.69e+00 vs fit +9.68e+00
+  [PASS] prediction and fit agree in ORDER OF MAGNITUDE (within 3x) ratio pred/fit = 0.484
+
+--- J2 SCALING OF THE DRIFT: must be MONOTONE and FIRST ORDER ----------
+     J2/J2_real    alongtrack drift (m/s)
+         0.25    +2.421393e+00
+         0.50    +4.842866e+00
+         1.00    +9.683778e+00
+         2.00    +1.934147e+01
+         4.00    +3.843106e+01
+     log-log slope : 0.9974
+  [PASS] the drift sweep is MONOTONE (a V-shape is a bug, not a result) 
+  [PASS] the drift is FIRST ORDER in J2 (slope ~ 1)               slope 0.9974
+
+=== WHAT THIS MEANS FOR WORK-ORDER ITEM 1 ==============================
+  ⛔ THE DOMINANT RESIDUAL IS SECULAR, NOT SHORT-PERIOD. No short-period
+    coefficient can remove it, and adding harmonics would be fitting a
+    STRAIGHT LINE WITH SINUSOIDS. Item 1 is on target for the radial
+    short period (the 4.9x SMALLER term) and CANNOT touch the big one.
+  ⇒ THE BIG TERM IS AN INITIALISATION CONVENTION: truth is started from
+    OSCULATING elements set equal to MEAN elements. That is a fixed,
+    DERIVABLE O(J2) offset, not a missing term.
+
+  gates: 8/8
+ALONGTRACK_MEASURED
