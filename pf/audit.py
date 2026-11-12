@@ -83,7 +83,43 @@ def code_only(src):
     ⛔ MY FIRST VERSION STRIPPED ONLY DOCSTRINGS. The SM tokens it then "found" in
     generation.py were inside R.note(...) STRING ARGUMENTS -- prose passed as data, not
     executable content. ALL STRING LITERALS ARE PROSE HERE; only live tokens count.
+
+    ⛔⛔ SECOND DEFECT, FOUND 120030Z BY THIS CHECK FAILING ON pf/currency.py AND
+    pf/polarring.py: the old version text-REPLACED each literal's VALUE. For an IMPLICITLY
+    CONCATENATED literal -- `"abc " \n "def"` -- the AST stores the JOINED value "abc def",
+    which NEVER APPEARS CONTIGUOUSLY IN THE SOURCE, so replace() silently did nothing and the
+    prose inside was scanned as if it were executable code. That produced four FALSE POSITIVES
+    on the word "hypercharge" sitting in R.check() labels.
+    ⇒ NOW BLANKED BY AST SOURCE SPAN, which covers all the pieces of a concatenation in one
+      node. ⚠ THIS IS A FIX TO THE IMPLEMENTATION, NOT A WEAKENING OF THE RULE: the plant is
+      unchanged and must still fire. (I have been caught weakening this very detector before,
+      by excluding a homonym from the pattern.)
     """
+    try:
+        tree = ast.parse(src)
+    except SyntaxError:
+        return src
+    lines = [l.split("#")[0] for l in src.splitlines()]
+    spans = []
+    for n in ast.walk(tree):
+        if (isinstance(n, ast.Constant) and isinstance(n.value, str)
+                and getattr(n, "end_lineno", None) is not None):
+            spans.append((n.lineno, n.col_offset, n.end_lineno, n.end_col_offset))
+    for l0, c0, l1, c1 in spans:
+        for ln in range(l0 - 1, min(l1, len(lines))):
+            if ln >= len(lines):
+                continue
+            a = c0 if ln == l0 - 1 else 0
+            b = c1 if ln == l1 - 1 else len(lines[ln])
+            if a < len(lines[ln]):
+                lines[ln] = lines[ln][:a] + " " * (min(b, len(lines[ln])) - a) \
+                    + lines[ln][min(b, len(lines[ln])):]
+    return "\n".join(lines)
+
+
+def _unused_old_code_only(src):
+    """RETAINED AS RECORD (ENGINE RULE 7). The text-replace version, which could not strip an
+    implicitly concatenated literal. Kept so the defect is readable, not re-introduced."""
     try:
         tree = ast.parse(src)
     except SyntaxError:
