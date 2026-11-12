@@ -158,11 +158,15 @@ def main():
                    % (selfc, [i for i, _ in nontriv], kern))
 
     # ---- 3. the pairs are RECIPROCAL, and the exponents are EVEN ------------------------
-    pairs = []
-    for i, a in nontriv:
-        j = next(k for k in range(9) if k != i and (MUS[k] - sigma(MUS[i])).is_zero())
-        pairs.append((i, j))
-    recip = all((amps[i] * amps[j] - Q5(1, 0)).is_zero() for i, j in pairs)
+    # ⛔⛔ MY FIRST VERSION SEARCHED AN INDEXED TABLE FOR THE PARTNER'S POSITION:
+    #     j = next(k for k in range(9) if k != i and (MUS[k] - sigma(MUS[i])).is_zero())
+    #   pf/audit.py FAILED on it as a NAME -> PLACE MAP (ENGINE RULE 4), and it was right:
+    #   THE PARTNER IS NOT AT AN INDEX, THE PARTNER *IS* sigma(mu). Asking "which slot holds
+    #   my Galois conjugate" is exactly the lookup the rule forbids, and it is unnecessary --
+    #   the datum carries its own partner. No index, no table, no search.
+    recip = all((amplification(mu) * amplification(sigma(mu)) - Q5(1, 0)).is_zero()
+                for mu in MUS
+                if not mu.is_zero() and not (mu - sigma(mu)).is_zero())
     ks = [round(math.log(abs(_val(a))) / math.log(PHI)) for _, a in nontriv]
     R.note("non-trivial exponents k in r = -phi^k", ks)
     R.check("⚑⚑⚑ EVERY NON-TRIVIAL AMPLIFICATION IS -phi^(+-2) -- EXPONENTS ALL EVEN, AND "
