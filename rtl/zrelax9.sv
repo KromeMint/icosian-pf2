@@ -46,14 +46,20 @@ module zrelax9 #(parameter int IW = 12, parameter int FW = 20,
   always_comb for (int i = 0; i < 9; i++) res[i] = r[i];
   // the only state: nine integers and the iteration budget
   logic [15:0] cnt;
-  logic signed [RW-1:0] mag;
-  always_comb begin
-    mag = '0;
-    for (int i = 0; i < 9; i++) begin
-      if (r[i] > mag)  mag = r[i];
-      if (-r[i] > mag) mag = -r[i];
-    end
-  end
+  // ⛔⛔⛔ THE CONVERGENCE TEST IS A BIT TEST, NOT A SUBTRACTION.
+  //   My first version built a max-magnitude reduction as a SEQUENTIAL
+  //   always_comb loop: 18 chained RW-bit compares. MEASURED COST: 126 of
+  //   370 CARRY8 (34%) and a 63-LOGIC-LEVEL critical path into converged_reg,
+  //   WNS -5.895 at 10 ns = 62.9 MHz -- while the actual solver datapath sat
+  //   at 16 levels with +5.659 ns slack. A STATUS BIT WAS THROTTLING THE
+  //   MACHINE 3.7x AND COSTING MORE CARRIES THAN THE STATE UPDATE (36).
+  // ⇒ |r| <= 2^K asks only whether r fits in K+1 signed bits, i.e. whether
+  //   every bit above K equals the sign. That is an XOR against the sign bit
+  //   then a NOR: ZERO CARRIES, LOG DEPTH. No magnitude is ever formed.
+  logic [8:0] fits;
+  always_comb
+    for (int i = 0; i < 9; i++)
+      fits[i] = ~|(r[i][RW-1:K] ^ {(RW-K){r[i][RW-1]}});
   always_ff @(posedge clk) begin
     if (rst || start) begin
       for (int i = 0; i < 9; i++) x[i] <= '0;
@@ -66,7 +72,7 @@ module zrelax9 #(parameter int IW = 12, parameter int FW = 20,
       //   My first gate demanded mag<=1 and was UNREACHABLE: the sim
       //   stalled at 253 (= 2^8 = K) with the ANSWER ALREADY CORRECT to
       //   3.5e-5. The design was right; the CRITERION was unphysical.
-      if (mag <= (1 <<< K)) converged <= 1'b1;
+      if (&fits) converged <= 1'b1;
     end
   end
   always_comb iters = cnt;

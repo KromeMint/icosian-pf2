@@ -30,7 +30,7 @@ Both hints MEASURED, and together they relocate the whole problem:
 
 === THE ITERATION ===
     x <- x + ((b - A.x) >> k)        b = 120.s
-Every operation is an integer add, an integer multiply by a small literal, or a right shift.
+Every operation is an integer add, an integer multiply by a fits literal, or a right shift.
 NO DIVIDER. NO NON-POWER-OF-TWO SCALE. The state is the corpus's node form exactly: integers
 plus one power-of-two scale, the fractional point a shift at readout.
 HOST-MEASURED convergence (exact Fractions, 9 classes, unit source):
@@ -171,14 +171,20 @@ def emit(A, name, fault=None):
     L.append("  always_comb for (int i = 0; i < 9; i++) res[i] = r[i];")
     L.append("  // the only state: nine integers and the iteration budget")
     L.append("  logic [15:0] cnt;")
-    L.append("  logic signed [RW-1:0] mag;")
-    L.append("  always_comb begin")
-    L.append("    mag = '0;")
-    L.append("    for (int i = 0; i < 9; i++) begin")
-    L.append("      if (r[i] > mag)  mag = r[i];")
-    L.append("      if (-r[i] > mag) mag = -r[i];")
-    L.append("    end")
-    L.append("  end")
+    L.append("  // ⛔⛔⛔ THE CONVERGENCE TEST IS A BIT TEST, NOT A SUBTRACTION.")
+    L.append("  //   My first version built a max-magnitude reduction as a SEQUENTIAL")
+    L.append("  //   always_comb loop: 18 chained RW-bit compares. MEASURED COST: 126 of")
+    L.append("  //   370 CARRY8 (34%) and a 63-LOGIC-LEVEL critical path into converged_reg,")
+    L.append("  //   WNS -5.895 at 10 ns = 62.9 MHz -- while the actual solver datapath sat")
+    L.append("  //   at 16 levels with +5.659 ns slack. A STATUS BIT WAS THROTTLING THE")
+    L.append("  //   MACHINE 3.7x AND COSTING MORE CARRIES THAN THE STATE UPDATE (36).")
+    L.append("  // ⇒ |r| <= 2^K asks only whether r fits in K+1 signed bits, i.e. whether")
+    L.append("  //   every bit above K equals the sign. That is an XOR against the sign bit")
+    L.append("  //   then a NOR: ZERO CARRIES, LOG DEPTH. No magnitude is ever formed.")
+    L.append("  logic [8:0] fits;")
+    L.append("  always_comb")
+    L.append("    for (int i = 0; i < 9; i++)")
+    L.append("      fits[i] = ~|(r[i][RW-1:K] ^ {(RW-K){r[i][RW-1]}});")
     L.append("  always_ff @(posedge clk) begin")
     L.append("    if (rst || start) begin")
     L.append("      for (int i = 0; i < 9; i++) x[i] <= '0;")
@@ -191,7 +197,7 @@ def emit(A, name, fault=None):
     L.append("      //   My first gate demanded mag<=1 and was UNREACHABLE: the sim")
     L.append("      //   stalled at 253 (= 2^8 = K) with the ANSWER ALREADY CORRECT to")
     L.append("      //   3.5e-5. The design was right; the CRITERION was unphysical.")
-    L.append("      if (mag <= (1 <<< K)) converged <= 1'b1;")
+    L.append("      if (&fits) converged <= 1'b1;")
     L.append("    end")
     L.append("  end")
     L.append("  always_comb iters = cnt;")
