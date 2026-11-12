@@ -90,8 +90,32 @@ def main():
     s_ns = row("n_s", ns, NS, NS_ERR, "closed form", 0.96522)
     ck("n_s within 1 sigma of Planck", s_ns < 1.0, "%.2f sigma" % s_ns)
 
-    s_om = row("Omega_m = 1/3", 1 / 3, OMEGA_M, OMEGA_M_ERR, "closed form")
-    ck("Omega_m within 3 sigma of Planck", s_om < 3.0, "%.2f sigma" % s_om)
+    # ⛔⛔⛔ CORRECTED 120600Z. I had this row as "Omega_m = 1/3, closed form" compared to
+    #   a PLANCK POSTERIOR, read 2.47 sigma, called it a 49x disagreement with F17's frozen
+    #   0.05 sigma, and ESCALATED IT TO THE CO AS NEEDING HIS CALL FOR DAYS.
+    #   CO 120600Z: "our omega represents the curvature fields that exist, not the CDM".
+    #   And F17's OWN LINE states the test I never read:
+    #     "Frozen cosmological rows: ... Omega_m 0.05 sigma. The scalar-clock expansion
+    #      reading is REJECTED (Pantheon+, 1,580 SNe, dchi^2 = 120); only the LCDM-form
+    #      Omega_m = 1/3 reading survives (dchi^2 = 0.7)."
+    #   ⇒ THE 0.05 SIGMA IS A PANTHEON+ SUPERNOVA FIT, NOT A PLANCK-POSTERIOR COMPARISON.
+    #     Both numbers are correct; they are DIFFERENT DATASETS, and Planck constrains
+    #     Omega_m far more tightly than SNe do. THERE WAS NEVER A CONTRADICTION -- I
+    #     manufactured one by not reading the sentence that names the test.
+    #   ⇒ And the NOTATION RULE forbids my framing outright: "superscript Omega = NATIVE
+    #     field; subscript Omega = BORROWED LCDM symbol, appearing only in measured-side
+    #     comparisons." The native object is a CURVATURE FIELD; reading it as a matter
+    #     fraction is the borrowed form, and the corpus says so.
+    s_om = row("Omega(native) = 1/3 [vs PLANCK posterior]", 1 / 3, OMEGA_M, OMEGA_M_ERR,
+               "native field, NOT CDM")
+    ck("Omega(native) = 1/3 is within 3 sigma of the Planck posterior -- reported as a "
+       "DIFFERENT TEST from F17's, not as agreement with it",
+       s_om < 3.0, "%.2f sigma vs Planck; F17's own frozen row is 0.05 sigma from "
+                   "PANTHEON+ (1,580 SNe, dchi^2 = 0.7). Different datasets, both valid. "
+                   "The scalar-clock reading is REJECTED at dchi^2 = 120." % s_om)
+    OUT.append("  ⚑ sin^2(arbiter tilt) = 1/3 EXACTLY (cos 2xi = 1/3 => 1 - 2sin^2 = 1/3),")
+    OUT.append("    and the carrier has THREE curvature fields. The native 1/3 is a")
+    OUT.append("    STRUCTURAL FRACTION, not a measured density. NOT a derivation of either.")
 
     # ---------- INVERSION-MATCHED: NOT PREDICTIONS, NOT GATED ----------
     OUT.append("")
