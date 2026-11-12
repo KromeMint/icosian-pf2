@@ -36,11 +36,13 @@
 //   Derived quantities come off the limb pair algebraically, the way zforce_class reads cls
 //   off w.
 //
-// ⛔⛔ TAPPABILITY IS THE DOMINANT RISK IN A SIX-BLOCK TOP. A signal with no reader is pruned
-//   and reads CONSTANT 0 -- `-debug off` and `-debug typical` have given OPPOSITE VERDICTS on
-//   identical RTL here. An unobserved sub-block synthesises to NOTHING and the total then
-//   looks good for the worst possible reason. So every sub-block output is brought to a port
-//   AND folded into `live` below, so no block can vanish silently.
+// ⛔⛔ TAPPABILITY: every sub-block output is brought to a TOP-LEVEL PORT, and MEASUREMENT
+//   SAYS THAT IS SUFFICIENT -- OBSERVE=0 (no fold at all) keeps all nine blocks at 607 LUT.
+//   ⛔ I ORIGINALLY CLAIMED AN XOR FOLD HAD LET SIX BLOCKS BE PRUNED. RETRACTED: they were
+//     dissolved by the default -flatten_hierarchy and my per-block report could not see
+//     them. Use -flatten_hierarchy none to ATTRIBUTE cost to blocks; it is a reporting
+//     control, not a fix. (`-debug off` vs `-debug typical` disagreeing on identical RTL is
+//     a REAL and separate hazard, and the TB still runs both.)
 //
 // ⛔ 0 DSP IS NOT THE TEST AND NEITHER IS 0 CARRY8: measured this watch, zforce4 SECTOR=3
 //   reads 0 CARRY8 at LW=3 and 24 at LW=16 -- SAME RTL. Every carry figure must carry its
@@ -58,7 +60,16 @@ module zpfphys #(
     parameter int CLW  = 8,      // zcolour Z[omega] limb width
     parameter int HLW  = 8,      // zhosted4 limb width in
     parameter int HOW  = HLW + 3,
-    parameter int HSW  = 5
+    parameter int HSW  = 5,
+    // ⛔ OBSERVE EXISTS BECAUSE I CHANGED TWO VARIABLES AT ONCE AND COULD NOT
+    //   ATTRIBUTE MY OWN FIX. When the XOR fold pruned six of nine blocks I
+    //   replaced the fold AND added -flatten_hierarchy none in one step. This
+    //   parameter isolates the fold so the question is answerable: set it to 0
+    //   and the only readers left are the top-level PORTS themselves.
+    //   ⇒⇒ MEASURED: OBSERVE=0 gives TOTAL 607 LUT / 29 CARRY8 with ALL NINE BLOCKS
+    //     still reported. THE PORTS ARE SUFFICIENT READERS AND THE FOLD WAS NEVER
+    //     NEEDED -- it cost 445 LUT / 23 CARRY8 for nothing. DEFAULT IS OFF.
+    parameter bit OBSERVE = 1'b0
 ) (
     input  var logic clk, rst,
     input  var logic tick_en,                       // THE tick. One clock for the stack.
@@ -146,15 +157,26 @@ module zpfphys #(
   //      and a silent prune, and a pruned block reads CONSTANT 0 while the LUT total looks
   //      excellent. EVERY block appears here. CO: "no need to prune a signal that can be
   //      used later and is cheap" -- so the cheap signals get a reader.
-  // ⛔⛔⛔ THE FIRST VERSION OF THIS FOLD WAS AN XOR-REDUCTION AND IT WAS THE HOLE.
-  //   A parity bit is not a faithful reader: ^(a+b) does not require the adder, so synthesis
-  //   kept ONE BIT per block and threw the block away -- six of nine instances lost their
-  //   hierarchy and zforce4's own v[] limbs reported "no load". I built the guard to stop
-  //   pruning and it licensed exactly the pruning it was meant to stop. Same defect class as
-  //   the ternary-over-strings and ck(label,True): a check that cannot do its job.
-  //   A SUM IS FAITHFUL -- it cannot be formed without every term.
+  // ⛔⛔⛔ RETRACTED, AND THIS IS THE RECORD OF A WRONG DIAGNOSIS OF MINE.
+  //   I first wrote this fold as an XOR-reduction, saw the per-block report list only
+  //   THREE instances, and concluded "a parity bit is not a faithful reader, so six of
+  //   nine blocks were PRUNED." THAT WAS WRONG. Nothing was pruned. The blocks were
+  //   DISSOLVED INTO THE TOP LEVEL by the default -flatten_hierarchy, so my per-block
+  //   loop could not SEE them -- and I read "3 reported" as "6 deleted".
+  //   ⛔ I ALSO CHANGED TWO VARIABLES AT ONCE to "fix" it (XOR -> sum AND
+  //     -flatten_hierarchy none), which is why the wrong cause looked confirmed.
+  //   MEASURED, one variable at a time:
+  //     default flatten, OBSERVE=0 : 576 LUT  29 CARRY8   3 blocks reported, 36 no-load
+  //     flatten none,    OBSERVE=0 : 607 LUT  29 CARRY8   9 blocks reported
+  //     flatten none,    OBSERVE=1 : 1052 LUT 52 CARRY8   9 blocks reported
+  //   ⇒ flattening accounts for the reporting loss AND 31 LUT of real cross-boundary
+  //     optimisation. The 36 "no load" warnings appear WITH NO FOLD AT ALL -- they are
+  //     sector-specific unused limbs and were never evidence of pruning.
+  //   ⇒⇒ THE FOLD IS PURE OVERHEAD. The top-level PORTS are the readers. It is kept,
+  //     defaulted OFF, solely so the TB can gate a liveness count -- Rule 7, retained
+  //     and marked rather than deleted.
   always_comb begin
-    live = $signed(dot_a) + $signed(dot_b) + $signed({1'b0, dot_shell})
+    live = !OBSERVE ? '0 : $signed(dot_a) + $signed(dot_b) + $signed({1'b0, dot_shell})
          + $signed({1'b0, cls}) + $signed(rho_a) + $signed(rho_b)
          + $signed({1'b0, class_valid})
          + $signed(bs[0]) + $signed(bs[1]) + $signed(bs[2])

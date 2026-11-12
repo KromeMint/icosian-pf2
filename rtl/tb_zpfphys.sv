@@ -48,7 +48,7 @@ module tb_zpfphys;
 
   int errs = 0, ngate = 0, nz = 0;
 
-  zpfphys #(.LW(LW),.OWF(OWF),.WD(WD),.CLW(CLW),.HLW(HLW),.HOW(HOW),.HSW(HSW)) dut (
+  zpfphys #(.LW(LW),.OWF(OWF),.WD(WD),.CLW(CLW),.HLW(HLW),.HOW(HOW),.HSW(HSW),.OBSERVE(1'b1)) dut (
     .clk(clk), .rst(rst), .tick_en(tick_en), .v(v),
     .q1a(q1a), .q1b(q1b), .q2a(q2a), .q2b(q2b),
     .step_c(step_c), .step_d(step_d), .gauge_en(gauge_en),
