@@ -319,6 +319,60 @@ def main():
                    "multiplied by. The error would be USING one as a datapath scale, and "
                    "12600 is exactly that error. (Control: 2 must read HOSTED.)")
 
+    # ---- 4c. THE PREDICATE IS NOT MINE -- IT IS R40 C5, READ AS A NATIVITY TEST ---------
+    # ⛔⛔⛔ I BUILT `hosted()` AS IF IT WERE A NEW INSTRUMENT. It is not. The norm of an
+    #   element of Q(phi) IS its product with its Galois conjugate:
+    #       N(tau) = tau . sigma(tau) = tau . tau^gal
+    #   and R40 C5 ALREADY STATES that product in closed form on every Galois pair:
+    #       tau_d . tau_d^gal = d^2 / (d^2 - d - 1)
+    #   ⇒ MY HOSTING TEST IS R40 C5 EVALUATED. The ladder had the predicate the whole time
+    #     and I did not recognise it until host/r40_force_law.py printed the table next to
+    #     my census. That is re-derivation #25, caught by a CROSS-CHECK rather than by a
+    #     grep, which is the only reason it was caught at all.
+    PAIR_LAW = {d: F(d * d, d * d - d - 1) for d in (1, 2, 3, 4, 5, 6)}
+    for d, v in PAIR_LAW.items():
+        R.note("d^2/(d^2-d-1), d=%d" % d, v,
+               "power of four? %s" % ("YES -> hosted" if is_pow4(v) is not None else "no"))
+
+    # the pair law must agree with the norm on the one pair where both are defined
+    t2, t2g = Carrier9.retention(PHI / Q5(2, 0)), Carrier9.retention((ONE - PHI) / Q5(2, 0))
+    R.check("N(tau) === tau . tau^gal === R40 C5's d^2/(d^2-d-1) at d=2",
+            norm(t2) == PAIR_LAW[2] and (t2 * t2g - Q5(PAIR_LAW[2], 0)).is_zero()
+            and norm(t2) == 4,
+            fault=(norm(Carrier9.retention(PHI / Q5(3, 0))) == PAIR_LAW[2]),
+            detail="N(2.phi^2) = 4 = d^2/(d^2-d-1) at d=2, and 2.phi^2 . 2.phi^-2 = 4 "
+                   "directly. ⇒ THE NORM I WAS COMPUTING *IS* THE GOLDEN PAIR LAW. The "
+                   "predicate was already in the ladder. (Control: the d=3 retention must "
+                   "not satisfy the d=2 law.)")
+
+    # ⚑⚑⚑ AND d=2 IS THE ONLY NON-TRIVIAL DIMENSION WHOSE PAIR PRODUCT IS A POWER OF TWO
+    pow4_dims = [d for d, v in PAIR_LAW.items() if is_pow4(v) is not None]
+    R.check("EXACTLY d=1 and d=2 give a power of four === the gap mode is the only "
+            "non-trivially hosted one",
+            pow4_dims == [1, 2],
+            fault=len(pow4_dims) == 6,
+            detail="d=1: -1 = 4^0 (trivial). d=2: 4 = 4^1. Then 9/5, 16/11, 25/19, 36/29 "
+                   "-- the denominator d^2-d-1 is never a power of two again. ⇒⇒ R40 C1 "
+                   "says the gap eigenvalue phi/2 is owned by SPINOR-2 ALONE, and R40 C2 "
+                   "says kappa.tau_2 IS G_nat. SO THE COUPLING RIDES ON THE ONE MODE WHOSE "
+                   "RETENTION THE CARRIER CAN HOST. It could have landed on 3, 4 or 6 and "
+                   "been unhosted; five modes are. (Control: not all six may read hosted.)")
+
+    # cross-check the whole census against R40's printed retention table, independently
+    approx = {nm: (Carrier9.retention(mu).approx() if Carrier9.retention(mu) else None)
+              for nm, mu in MUS}
+    want = [5.236068, 0.763932, 2.170820, 0.829180, 1.333333, 0.800000, 1.000000, 0.857143]
+    got_v = [approx["phi/2"], approx["(1-phi)/2"], approx["phi/3"], approx["(1-phi)/3"],
+             approx["1/4"], approx["-1/4"], approx["0"], approx["-1/6"]]
+    R.check("all nine tau reproduce host/r40_force_law.py's printed table to 6 dp",
+            all(abs(a - b) < 5e-7 for a, b in zip(got_v, want)),
+            fault=abs(approx["phi/2"] - 0.763932) < 5e-7,
+            detail="tau_2 5.236068 · tau_2p 0.763932 · tau_3 2.170820 · tau_3p 0.829180 · "
+                   "tau_4p 4/3 · tau_4 4/5 · tau_5 1 · tau_6 6/7, and tau_1 = inf. ⇒ THE "
+                   "HOSTED FOUR ARE IRREPS {1, 2, 2', 5}, dims {1,2,2,5}: the conserved "
+                   "register, the gap-mode spinor pair, and F15's TRANSPARENT kernel "
+                   "(tau_5 = 1 exactly). (Control: tau_2 must not match tau_2p's value.)")
+
     # ---- 5. what this does and does not license -----------------------------------------
     R.note("⇒⇒ AND THEREFORE THE TICK IS THE MACHINE",
            "the hosted set is {single hop} and the hosted retentions are exactly the "
