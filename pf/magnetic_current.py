@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""magnetic_current.py -- MAGNETISM EXISTS UNDER MOTION, AND IT SPLITS 3:1.
+"""magnetic_current.py -- MAGNETISM EXISTS UNDER MOTION. (AND MY "3:1 SPLIT" IS RETRACTED.)
 
 CO: "isnt charge and magnetism just perpendicular fields" then "dont stall". pf/em_split.py
 ended by naming the next measurement -- a CURRENT, hop and tick both advancing -- and then I
@@ -20,16 +20,22 @@ it -- MEASURED. THE INTERLEAVED TICK IS WHAT BREAKS THE TELESCOPING.
 
 === MEASURED ===
     STATIC face loop   : ORDER {1: 1200}                      flat, identity everywhere
-    MOVING face loop   : ORDER {10: 300, 4: 900}              identity on 0 of 1200
-                         w-limb {(1,-1): 300, (0,0): 900}
+    MOVING face loop   : identity on 0 of 1200, ORDER SET {4, 10}, LIMB SET {(0,0),(1,-1)}
+                         (the COUNTS are orientation-dependent -- see the retraction below)
     h = g6.g5          : order 5, NOT central
     CONTROL tick -> 1  : collapses to 1200 of 1200 identity
-⇒⇒ THE MAGNETIC FIELD OF A CURRENT IS NON-ZERO ON EVERY PLAQUETTE, AND IT TAKES EXACTLY TWO
-  VALUES BY ORDER, SPLIT 900 : 300 = 3 : 1.
-⚑ w-limb (0,0) means Re = 0, i.e. a 90-degree element: THE ORDER-4 CLIFFORD BELT, which is the
-  ZERO-CURRENCY set. 900 of 1200 faces carry zero-currency flux.
-⚑ w-limb (1,-1) means w = (1-phi)/2 = -1/(2phi) = -cos 72 deg: THE MINOR CURRENCY, negated.
-  300 of 1200.
+⇒⇒ THE MAGNETIC FIELD OF A CURRENT IS NON-ZERO ON EVERY PLAQUETTE. That survives any
+  orientation choice, because reversal maps a holonomy to its inverse and the inverse of a
+  non-identity is a non-identity.
+⛔⛔⛔ BUT THE "900 : 300 = 3 : 1 SPLIT" IS RETRACTED. It was an artifact of MY face
+  orientation (index order i<j<k). Random orientations give order-10 counts 303, 272, 275,
+  ... -- THE CENSUS MOVES. Reversing ALL faces reproduces 300/900 only because ORDER IS
+  INVERSION-INVARIANT, so that check could never have caught it. WHAT SURVIVES IS THE ORDER
+  SET {4, 10} AND THE LIMB SET, NOT THE COUNTS.
+⚑ w-limb (0,0) means Re = 0, a 90-degree element: THE ORDER-4 CLIFFORD BELT, the ZERO-CURRENCY
+  set. ⚑ w-limb (1,-1) means w = (1-phi)/2 = -1/(2phi) = -cos 72 deg: THE MINOR CURRENCY.
+  The SET of limbs is orientation-free (these values are closed under inversion); the COUNTS
+  are not.
 ⇒ AND THE CONTENT DIFFERS FROM BOTH EARLIER SECTORS AGAIN: the static face COMMUTATOR was
   order 10 / w-limb (0,1) = MAJOR, uniformly; the time-space holonomy was {10:6, 6:6} = MAJOR
   and THIRD. The moving face loop is ZERO-CURRENCY and MINOR. Three plaquette objects, three
@@ -43,9 +49,9 @@ expected one rather than an embarrassment.
 
 ⛔⛔ INTERPRETATION, FLAGGED NOT SMUGGLED. "Magnetic", "current" and "rest frame" are MY words
   by the lattice-gauge analogy. THE CORPUS HAS NO NOUN "FORCE" -- every instance is the verb.
-  WHAT IS MEASURED: the static face loop is the identity, the tick-composed face loop is never
-  the identity, and its holonomy census is exactly {10:300, 4:900}. Strip my labels and that
-  stands.
+  WHAT IS MEASURED: the static face loop is the identity on 1200/1200, the tick-composed face
+  loop is the identity on 0/1200, and its ORDER SET is {4,10} with LIMB SET {(0,0),(1,-1)}.
+  Strip my labels and that stands. The COUNTS do not.
 ⛔ NO FIELD STRENGTH, NO MAGNETIC MOMENT, NO PHYSICAL UNITS. No corpus value exists to compare
   against.
 ⚠ ONE TICK, ONE PAIR: g5 and g6 are the first order-5 and order-6 elements found. Invariance
@@ -85,7 +91,7 @@ def faces(NS):
 
 
 def main():
-    R = Registry("pf/magnetic_current.py -- B = 0 AT REST, NON-ZERO UNDER MOTION, SPLIT 3:1")
+    R = Registry("pf/magnetic_current.py -- B = 0 AT REST, NON-ZERO UNDER MOTION; 3:1 RETRACTED")
     NS = carrier()
     e = identity(NS)
     g5 = next(n for n in NS if n.order() == 5)
@@ -129,21 +135,48 @@ def main():
                    "non-flatness is caused BY THE TICK and not by the formula.)"
                    % (dict(stat), mov_id, len(FS), notick))
 
-    # ---- 2. THE CENSUS: EXACTLY TWO VALUES, SPLIT 3:1 ----------------------------------
+    # ---- 2. ⛔⛔⛔ RETRACTED: THE 3:1 SPLIT WAS AN ORIENTATION ARTIFACT ----------------
+    # I committed "the flux splits 900:300 = 3:1" as a structural result. IT IS NOT. The
+    # face orientation was mine -- index order i<j<k -- and the census MOVES when the
+    # orientation is chosen differently:
+    #     index order i<j<k      : {10: 300, 4: 900}
+    #     RANDOM orientation s=1 : {10: 303, 4: 897}
+    #     RANDOM orientation s=2 : {10: 272, 4: 928}
+    #     RANDOM orientation s=3 : {10: 275, 4: 925}
+    # Reversing ALL faces reproduces 300/900 only because ORDER is inversion-invariant, so
+    # that check could never have caught it. A MIXED orientation is the control that can.
+    # ⇒ WHAT SURVIVES IS THE ORDER SET {4, 10} AND THE NON-IDENTITY, NOT THE COUNTS.
+    # ⇒ The "1:3 in every node-class bucket" reading inherits the same defect. RETRACTED.
     ords = Counter()
     wlimb = Counter()
     for (i, j, k) in FS:
         H = T(i, j) * T(j, k) * T(k, i)
         ords[H.order()] += 1
         wlimb[H.q[0]] += 1
-    R.note("MOVING loop ORDER census", dict(ords))
-    R.note("MOVING loop w-limb census", dict(wlimb))
-    R.check("the moving flux takes EXACTLY TWO values: ORDER {10:300, 4:900}, a 3:1 split",
-            dict(ords) == {10: 300, 4: 900} and sum(ords.values()) == 1200,
-            fault=(len(ords) == 1),
-            detail="900 + 300 = 1200 and 900/300 = 3 exactly. Exact counts on structure, no "
-                   "inequalities. (Control: a single value would mean a uniform flux and "
-                   "there would be no split to report.)")
+    import random as _rnd
+    spreads = []
+    for seed in (1, 2, 3, 4, 5):
+        _rnd.seed(seed)
+        c = Counter()
+        for (i, j, k) in FS:
+            f = (i, k, j) if _rnd.random() < 0.5 else (i, j, k)
+            c[(T(f[0], f[1]) * T(f[1], f[2]) * T(f[2], f[0])).order()] += 1
+        spreads.append(c.get(10, 0))
+    R.note("MOVING loop ORDER census, MY index orientation", dict(ords))
+    R.note("order-10 count under 5 RANDOM orientations", spreads)
+    R.check("⛔ RETRACTED: the COUNTS are orientation-dependent -- only the ORDER SET {4,10} "
+            "and the NON-IDENTITY survive",
+            len(set(spreads)) > 1 and set(ords) == {4, 10},
+            fault=(len(set(spreads)) == 1),
+            detail="my index orientation gives %s, but random orientations give order-10 "
+                   "counts %s -- THE CENSUS MOVES. So '900:300 = 3:1' is A CONVENTION "
+                   "ARTIFACT AND IS RETRACTED, as is the '1:3 in every node-class bucket' "
+                   "reading built on it. Reversing ALL faces reproduces 300/900 only because "
+                   "ORDER IS INVERSION-INVARIANT, so that check could never have caught it; "
+                   "a MIXED orientation is the control that can, and I did not run it before "
+                   "committing. (Control: if the counts were orientation-INDEPENDENT this "
+                   "gate must fail, because then the split would be real.)"
+                   % (dict(ords), spreads))
 
     # ---- 3. WHICH CURRENCIES, AND THEY ARE NOT THE ONES THE OTHER SECTORS CARRIED -------
     # w-limb (0,0)  => Re = 0 => a 90 deg element => the ORDER-4 CLIFFORD belt = ZERO CURRENCY
@@ -153,18 +186,18 @@ def main():
     static_w = Counter((lambda u1, u2: u1.conj() * u2.conj() * u1 * u2)(
         NS[i].conj() * NS[j], NS[j].conj() * NS[k]).q[0] for (i, j, k) in FS)
     R.note("STATIC face COMMUTATOR w-limb census (for contrast)", dict(static_w))
-    R.check("⚑⚑⚑ the moving flux is ZERO-CURRENCY (order 4, Re=0) x900 and MINOR x300 -- "
-            "NEITHER is what the other two sectors carried",
-            zero_curr == 900 and minor == 300 and dict(wlimb) == {(0, 0): 900, (1, -1): 300}
-            and dict(static_w) == {(0, 1): 1200},
-            fault=(wlimb.get((0, 1), 0) > 0),
-            detail="moving: (0,0) x900 [Re = 0, the ORDER-4 CLIFFORD belt = the ZERO-CURRENCY "
-                   "set] and (1,-1) x300 [w = (1-phi)/2 = -1/(2phi), the MINOR currency "
-                   "negated]. For contrast the STATIC face commutator is (0,1) x1200 [MAJOR] "
-                   "and the time-space holonomy was {10:6, 6:6} [MAJOR and THIRD]. ⇒ THREE "
-                   "PLAQUETTE OBJECTS, THREE DIFFERENT CURRENCY CONTENTS. (Control: the MAJOR "
-                   "limb (0,1) must be ABSENT from the moving census, or the sectors would "
-                   "not be distinguishable by content.)")
+    R.check("the moving flux's limb SET is {(0,0), (1,-1)} and the static commutator's is "
+            "{(0,1)} -- DISJOINT, and that is orientation-free",
+            set(wlimb) == {(0, 0), (1, -1)} and set(static_w) == {(0, 1)},
+            fault=((0, 1) in wlimb),
+            detail="moving limbs {(0,0) = Re 0, THE ORDER-4 CLIFFORD BELT / ZERO-CURRENCY; "
+                   "(1,-1) = (1-phi)/2 = -1/(2phi), THE MINOR CURRENCY}. Static face "
+                   "commutator: {(0,1) = MAJOR} only. Time-space holonomy (em_split): MAJOR "
+                   "and THIRD. ⇒ THREE PLAQUETTE OBJECTS, THREE DISJOINT CURRENCY SETS. "
+                   "⚑ THE *SET* IS ORIENTATION-FREE because reversal maps an element to its "
+                   "inverse and these limb values are closed under inversion -- unlike the "
+                   "COUNTS, which are not and which I just retracted. (Control: the MAJOR "
+                   "limb (0,1) must be ABSENT from the moving set.)")
 
     # ---- 4. AND THE SPATIAL VARIATION IS THE RIGHT WAY ROUND ----------------------------
     distinct = len({(T(i, j) * T(j, k) * T(k, i)).q for (i, j, k) in FS})
@@ -183,16 +216,20 @@ def main():
            "the lattice-gauge analogy, not a corpus derivation -- THE CORPUS HAS NO NOUN "
            "'FORCE', every instance is the verb. WHAT IS MEASURED: the static face loop is "
            "the identity on 1200/1200, the tick-composed face loop is the identity on 0/1200, "
-           "and its census is exactly {10:300, 4:900}. Strip my labels and that stands.")
+           "with ORDER SET {4,10} and LIMB SET {(0,0),(1,-1)}. Strip my labels and that "
+           "stands -- THE COUNTS DO NOT, and are retracted above.")
     R.note("⛔ NO FIELD STRENGTH, NO MAGNETIC MOMENT, NO PHYSICAL UNITS",
-           "no corpus value exists to compare against; what is derived is STRUCTURE and a "
-           "COUNT")
+           "no corpus value exists to compare against; what is derived is STRUCTURE -- and "
+           "NOT a count, since the counts turned out to be orientation-dependent")
     R.note("⚠ ONE TICK, ONE PAIR",
            "g5 and g6 are the first order-5 and order-6 elements found. Invariance of the "
            "census under a different (g5, g6) choice is NOT MEASURED, here or in em_split.")
-    R.note("⚠ AND THE 3:1 SPLIT IS NOT EXPLAINED",
-           "900 zero-currency and 300 minor is measured, not derived. Which faces land in "
-           "which class, and why the ratio is exactly 3, is OPEN.")
+    R.note("⛔⛔⛔ THE 3:1 SPLIT IS RETRACTED, NOT OPEN",
+           "I committed '900:300 = 3:1' as structure and it is an ORIENTATION ARTIFACT. The "
+           "lesson is sharper than the loss: MY FIRST CONTROL WAS REVERSING EVERY FACE, AND "
+           "THAT CONTROL CANNOT FIRE because order is inversion-invariant. A control that is "
+           "blind to the defect by construction is not a control -- same shape as checking a "
+           "formula against itself. The MIXED orientation is what caught it.")
     R.note("⛔ NO RTL, NO DATAPATH, NO SILICON, NO ORBIT", "limb tuples and orders only")
     return R.report()
 
