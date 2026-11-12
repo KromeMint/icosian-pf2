@@ -44,6 +44,43 @@ maps to ITSELF -- exactly 120 such pairs -- the induced action on the 10 beads i
    tick (which cannot act on the belt at all) NOR by conjugation (which is parity-restricted).
    THE OBSTRUCTION IS THE PARITY OF THE ROTATION, and it is exact, not approximate.
 
+=== ⛔⛔⛔ RE-DERIVATION CHECK #21, FIRED 120100Z ON THIS FILE'S OWN RESULT ===
+THE CORPUS ALREADY STATES THIS AS A THEOREM, MORE STRONGLY THAN I DID, AND IT DIAGNOSES MY
+TEST'S BLINDNESS BY NAME. The_Hunt_Codex, PART III ("C, P, T AS QUATERNION INVOLUTIONS
+(CORRECTED)"), section 5 "The parity bit set at the origin (THEOREM structure / the free
+choice)", verbatim:
+    "The screw g5.x.g6 is a choice of handedness. Its mirror, g5^-1.x.g6^-1, builds the
+     IDENTICAL arrangement -- verified. Therefore the handedness is total and uniform, but
+     ITS SIGN CANNOT BE SEEN FROM WITHIN: NO INTERNAL OPERATION DISTINGUISHES THE WORLD FROM
+     ITS MIRROR. This is the parity asymmetry proven before the ledger (R23): handedness
+     exists, is total and uniform, and ITS SIGN IS A FREE Z2 TORSOR TRIVIALIZED ONLY BY THE
+     ARBITER'S CHOICE."
+⇒ MY NEGATIVE IS CORRECT AND IS NOW CORROBORATED BY A PRIOR THEOREM -- but it is NOT my
+  finding, and the corpus's version is stronger: not merely "the rotations I tried are
+  parity-restricted" but "NO internal operation can see the sign, in principle."
+⛔⛔ AND SECTION 4 NAMES EXACTLY WHY MY INSTRUMENT COULD NOT HAVE SEEN THE ANSWER:
+    "C and P (the two -conjugation-type maps) SWAP the charge-conjugate pair of families
+     A <-> B; T FIXES each arrangement and reverses its internal arrow. THIS IS WHY THE FIRST
+     DRAFT'S WITHIN-ONE-CLOCK TEST FOUND NO C, P, T: within a single arrangement C and P are
+     INVISIBLE (THEY ACT BETWEEN ARRANGEMENTS) and T is INVISIBLE TO A SET-COMPARISON (IT
+     ACTS ON THE TRAVERSAL). The seam carries the symmetries."
+  I tested conjugation on a SINGLE ring and compared SETS -- a within-one-arrangement
+  set-comparison. That is the corpus's own first-draft mistake, named and corrected before I
+  made it again. The measurements below are correct as measurements; what they CANNOT do is
+  decide whether an arrow exists, because C and P act BETWEEN arrangements (the corpus counts
+  TEN: 5 colour x 2 charge-conjugate, "the decagon count, verified") and T acts on the
+  TRAVERSAL, which a set comparison does not see.
+⇒ WHAT SURVIVES AS MINE: the two measured facts, which the corpus does not state in this
+  form -- (a) the two-sided tick moves 20 of 30 belt seats OFF the belt, and (b) carrier
+  conjugation realises exactly the EVEN rotations of Z/10 on a self-mapped ring, 0 of 120 odd.
+  Those are true, and they are the mechanism by which a WITHIN-ARRANGEMENT test must fail.
+  THEY ARE NOT A PROOF THAT NO ARROW EXISTS. The corpus's torsor theorem is that, and it is
+  the corpus's.
+⚑ ALSO RECORDED, NOT YET TESTED: the corpus makes the free bit CONCRETE -- "the sign of the
+  total arbiter lean. Summed over the four clocks the lean is -93 -- the arbiter chose BELOW,
+  leaning into the fold. The mirror world would read +93." That is a measurable number I have
+  not measured, and the four H30 clocks / ten arrangements are the object to build next.
+
 === WHAT THIS DOES AND DOES NOT SAY ===
 ⚑ It does NOT refute the doublet rule. The corpus already grades it CONDITIONAL; this names
   the specific reason the condition is not discharged by the mechanism the corpus points at.
@@ -175,14 +212,51 @@ def main():
                    "it is exact. (Control: if rot 1 were reachable the obstruction would "
                    "not exist.)")
 
-    R.note("⚑ WHAT THIS DOES *NOT* SAY",
-           "it does NOT refute the doublet rule -- the corpus already grades it CONDITIONAL, "
-           "and this names the specific reason the condition is not discharged by the "
-           "mechanism the corpus points at. It does NOT say no arrow exists: something "
-           "outside these two actions could supply one (a hand-chosen orientation, the "
-           "600-cell's two enantiomorphic forms, or a mechanism I have not tested). WHAT IS "
-           "RULED OUT IS SPECIFICALLY 'the hand lives in the tick', read as the two-sided "
-           "tick or as carrier conjugation. Both fail, for DIFFERENT reasons.")
+    # ---- 5. the corpus already had it, as a THEOREM, and better -------------------------
+    g5 = next(n for n in NS if n.order() == 5)
+    g6 = next(n for n in NS if n.order() == 6)
+    fwd = {n: g5 * n * g6 for n in NS}
+    mir = {n: g5.conj() * n * g6.conj() for n in NS}
+    same_set = (sorted(repr(v.q) for v in fwd.values())
+                == sorted(repr(v.q) for v in mir.values()))
+    pointwise = sum(1 for n in NS if fwd[n] == mir[n])
+    R.note("the mirror screw g5bar.x.g6bar vs the screw g5.x.g6",
+           "same IMAGE SET: %s ; agree POINTWISE on %d/120" % (same_set, pointwise))
+    R.check("⛔⛔⛔ RE-DERIVATION CHECK #21: THE CORPUS ALREADY STATES THIS AS A THEOREM AND "
+            "MORE STRONGLY -- Hunt Codex PART III §5: 'its sign CANNOT BE SEEN FROM WITHIN: "
+            "NO INTERNAL OPERATION distinguishes the world from its mirror ... a FREE Z2 "
+            "TORSOR trivialized only by the arbiter's choice.' The mirror screw builds the "
+            "SAME ARRANGEMENT (image set identical: %s) while differing pointwise on %d of "
+            "120 -- total and uniform handedness whose sign is invisible from inside"
+            % (same_set, 120 - pointwise),
+            same_set and pointwise < 120,
+            fault=(not same_set), fault_must_be=False,
+            detail="⇒ MY NEGATIVE IS CORRECT AND CORROBORATED, BUT IT IS NOT MY FINDING, and "
+                   "the corpus's is stronger: not 'the rotations I tried are parity-"
+                   "restricted' but 'NO internal operation can see the sign, in principle'. "
+                   "⛔⛔ AND §4 NAMES WHY MY INSTRUMENT COULD NOT HAVE SEEN IT: 'this is why "
+                   "the first draft's WITHIN-ONE-CLOCK test found no C, P, T: C and P act "
+                   "BETWEEN arrangements and T is invisible to a SET-COMPARISON (it acts on "
+                   "the TRAVERSAL)'. I tested one ring, comparing sets -- the corpus's own "
+                   "first-draft mistake, named and corrected before I repeated it. (Control: "
+                   "if the mirror built a DIFFERENT arrangement, the sign WOULD be visible "
+                   "from inside and the torsor claim would fail.)")
+
+    R.note("⚑ WHAT SURVIVES AS MINE, AND WHAT DOES NOT",
+           "MINE, and not stated in the corpus in this form: (a) the two-sided tick moves 20 "
+           "of 30 belt seats OFF the belt, and (b) conjugation realises exactly the EVEN "
+           "rotations of Z/10, 0 of 120 odd. Those are the MECHANISM by which a "
+           "within-arrangement test must fail. NOT MINE, and not provable by them: that no "
+           "arrow exists -- the corpus's free-Z2-torsor theorem is that claim, and it is the "
+           "corpus's. It does NOT refute the doublet rule; it names why the condition is not "
+           "discharged from inside.")
+    R.note("⚑ RECORDED, NOT MEASURED -- the next object to build",
+           "the corpus makes the free bit CONCRETE: 'the sign of the total arbiter lean. "
+           "Summed over the FOUR CLOCKS the lean is -93 -- the arbiter chose BELOW, leaning "
+           "into the fold. The mirror world would read +93.' And C/P act between TEN "
+           "ARRANGEMENTS (5 colour x 2 charge-conjugate, 'the decagon count, verified'). "
+           "Neither the four H30 clocks nor the ten arrangements nor the -93 lean is built "
+           "here. THAT is where an arrow test would have to live.")
     R.note("⚑ AND THE MIRROR AMBIGUITY DOES NOT NEED THE ARROW",
            "pf/polarring.py showed 4:8 vs 8:4 is selected by WHICH SNARE IS EXCLUDED. The "
            "arrow is needed for up-vs-down INSIDE a hexad (isospin) -- a different question, "
