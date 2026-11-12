@@ -260,6 +260,65 @@ def main():
                    "NATIVITY. (Control: n=1 must read HOSTED, or the test answers NOT "
                    "HOSTED to everything and says nothing.)")
 
+    # ---- 4b. THE SAME TEST ON THE ENGINE'S OTHER SCALARS --------------------------------
+    # ⛔ CO 120700Z-ish: "do a nativity and contamination check." The audit sweeps are
+    #   TRIPWIRES -- they read source text for SM tokens and name->place maps. They cannot
+    #   ask whether a NUMBER is native. This predicate can, so it is pointed at the scalars
+    #   the engine actually multiplies by, not only at the retentions.
+    inv_phi = PHI - ONE                                  # 1/phi = phi - 1, exact
+    scalars = [
+        ("2  (the halving)",            Q5(2, 0)),
+        ("4  (the carrier's own 4<p,q> normalisation)", Q5(4, 0)),
+        ("phi/2   MAJOR currency",      PHI / Q5(2, 0)),
+        ("1/(2phi) MINOR currency",     inv_phi / Q5(2, 0)),
+        ("1/2     THIRD currency (phi-free)", ONE / Q5(2, 0)),
+        ("12 (the VALENCE I averaged by)", Q5(12, 0)),
+        ("30 (the tick order)",         Q5(30, 0)),
+        ("120 (the carrier order)",     Q5(120, 0)),
+        ("2/9 (delta, the 5-design S6 range)", Q5(F(2, 9), 0)),
+        ("12600 (the D in my nine weights)", Q5(12600, 0)),
+    ]
+    cens = []
+    for nm, z in scalars:
+        h = hosted(z)
+        cens.append((nm, h))
+        R.note("hosted? %s" % nm, fmt_hosted(h), "N = %s" % norm(z))
+
+    def got(frag):
+        return next(h for nm, h in cens if nm.startswith(frag))
+
+    # ⚑ THE THREE CURRENCIES ARE ALL HOSTED. That is a positive result and it is the reason
+    #   the charge sector cost what it cost: zforce4 came out 16 ADDS, 0 CARRY8.
+    R.check("all THREE currencies are hosted === the charge sector is native",
+            all(got(f) is not None for f in ("phi/2", "1/(2phi)", "1/2 ")),
+            fault=got("12 (") is not None,
+            detail="phi/2 = +phi^1.2^-1, 1/(2phi) = +phi^-1.2^-1, 1/2 = +phi^0.2^-1 -- each "
+                   "ONE Fibonacci shift and ONE exponent bit. ⇒ WHY zforce4 came out 16 "
+                   "ADDS / 0 CARRY8 while zresolv9 did not. (Control: the valence 12 must "
+                   "read NOT HOSTED, or the test is calling everything native.)")
+
+    # ⛔⛔ AND THE VALENCE IS NOT HOSTED. I had this result already, from DIVERGENCE -- the
+    #   cellular machine blew up at 7.854102 = 12 x 0.6545. This is the ALGEBRAIC reason,
+    #   independent of that run: N(12) = 144, and 144 is not a power of four.
+    R.check("the carrier's normalisation 4 IS hosted but its VALENCE 12 is NOT",
+            got("4  (") is not None and got("12 (") is None and got("2  (") is not None,
+            fault=got("4  (") is None,
+            detail="N(4) = 16 = 4^2 so 4 = +phi^0.2^2; N(12) = 144 and 144 is NOT a power "
+                   "of four (12 = 4.3, and the 3 has no unit). ⇒ AN INDEPENDENT REASON THE "
+                   "1/12 WAS NEVER A CARRIER OPERATION -- I had only the divergence before, "
+                   "which is evidence of a wrong answer, not of a wrong KIND of operand. "
+                   "(Control: 4 must read HOSTED, or the predicate rejects everything.)")
+
+    # ⚠ AND TWO NUMBERS I HAVE QUOTED AS NATIVE RESULTS ARE NOT HOSTED SCALES.
+    R.check("30, 120 and 2/9 are NOT hosted === a COUNT is not a SCALE",
+            all(got(f) is None for f in ("30 (", "120 (", "2/9 ")),
+            fault=got("2  (") is None,
+            detail="N(30)=900, N(120)=14400, N(2/9)=4/81 -- none a power of four. ⇒ THESE "
+                   "ARE NOT A DEFECT: 30 and 120 are ORDERS (cardinalities of a group) and "
+                   "delta is a RATIO of invariants. A count that indexes structure is never "
+                   "multiplied by. The error would be USING one as a datapath scale, and "
+                   "12600 is exactly that error. (Control: 2 must read HOSTED.)")
+
     # ---- 5. what this does and does not license -----------------------------------------
     R.note("⇒⇒ AND THEREFORE THE TICK IS THE MACHINE",
            "the hosted set is {single hop} and the hosted retentions are exactly the "
@@ -285,8 +344,13 @@ def main():
     R.note("⚠ STILL OPEN: (I - (phi/2)R) is NOT (I - Pbar + Pi)",
            "the one-wire machine and the nine-class resolvent solve DIFFERENT operators. "
            "Unreconciled, and this file does not reconcile them.")
-    R.note("⛔ NO MAGNETISM, NO CHARGE, NO SM TOKEN, NO RTL, NO SILICON",
+    R.note("⛔ NO MAGNETISM, NO SM TOKEN, NO RTL, NO SILICON",
            "Z[phi] and integer factorisation only")
+    R.note("⚠ AND 'the charge sector is native' MEANS ONLY THAT ITS SCALES ARE HOSTED",
+           "the three currencies are tested HERE as SCALE FACTORS and nothing else. No "
+           "electric charge value is computed, no magnetic quantity exists in the corpus "
+           "to compute, and F14's Q = T3 + Y is closed by ENGINE RULE 2 (mass-founded). "
+           "Hosted is a statement about ARITHMETIC, not about physics.")
     return R.report()
 
 
