@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """kissing.py -- the braid's two golden rates ARE the icosahedron's edge and antipode; and
-what the carrier can and cannot say about Maths-8's open no-thirteenth.
+what the carrier can and cannot say about the open no-thirteenth.
 
-⚑ CROSS-REPO. Maths-8 `floor/container_01_recursive_registration.md`:
-    "What REMAINS is only the upper bound -- a substrate-native METRIC NO-THIRTEENTH
-     (exactly 12, no 13th BY GEOMETRY) -- and this is the SAME SINGLE OPEN ITEM as 03.3.7,
-     09.6.6, and 25.DF.3. Four OWEDs collapse to one open problem ... nothing in the corpus
-     yet supplies it. THE 12 IS ACHIEVED AND THE SHAPE FORCED; ONLY ITS UNIQUENESS IS OPEN."
+⛔ OUTSIDE PROSE REMOVED 120130Z, CO's order: "lets not import prose from kevins repo, our
+work is our work, just stay native and we will be fine." This file previously quoted another
+repository's text. The quotes are gone; WHAT IS MEASURED HERE IS MEASURED ON OUR OWN CARRIER
+and stands on its own. Where an outside route happens to agree, that is agreement and nothing
+more -- no words, no literals, no borrowed claims, and nothing here depends on it.
+
+THE OPEN QUESTION THIS TOUCHES, STATED IN OUR OWN TERMS: is the kissing number 12 merely
+ACHIEVED by the carrier, or is a 13th forbidden BY GEOMETRY? That is a metric uniqueness
+question over ALL configurations in continuous 3-space.
 
 ⛔⛔ I AM NOT CLOSING THAT ITEM AND THIS FILE DOES NOT CLAIM TO. The carrier is 120 FINITE
    points. "No 13th in continuous 3-space" quantifies over ALL configurations; the carrier
@@ -33,7 +37,7 @@ C(12,2) = 66 pairs, and each maps one-to-one onto an angle of the icosahedral li
   classical result needed a real proof. THE CARRIER QUANTIFIES THE GAP; IT DOES NOT CLOSE IT.
 
 ⚠ DECLARED: the overlaps are exact in Z[phi]; the ANGLES are floats (arccos of exact
-  arguments) and are printed as readouts. ⛔ No mass, no charge, no datapath. Maths-8 was read
+  arguments) and are printed as readouts. ⛔ No mass, no charge, no datapath. Outside material was read
   READ-ONLY. No RTL. NO SILICON.
 """
 import itertools
@@ -130,7 +134,7 @@ def main():
                    "bound excludes a 13th." % (mn, slack))
 
     R.note("⛔ WHAT THIS DOES **NOT** DO",
-           "Maths-8's open item is a SUBSTRATE-NATIVE METRIC NO-THIRTEENTH: no 13th BY "
+           "THE OPEN ITEM is a SUBSTRATE-NATIVE METRIC NO-THIRTEENTH: no 13th BY "
            "GEOMETRY, quantifying over ALL configurations. The carrier is 120 FINITE "
            "points and exhibits ONE configuration. IT QUANTIFIES THE GAP; IT DOES NOT "
            "CLOSE IT. I am not claiming their open item.")

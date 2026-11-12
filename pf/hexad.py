@@ -2,13 +2,14 @@
 """hexad.py -- F18/F19's braid: two golden rates, four 12-regular graphs, and the quark
 hexad's 4:8 crossing inventory CONFIRMED -- with a mirror the corpus does not mention.
 
-⚑ CROSS-REPO. Kevin's Maths-8 spine (SPINE_M8_UNIFIED_2026-11-03.md, line 459) says:
-    "The floor's braid (F18/F19: two golden rates phi/2 and 1/(2phi), crossing inventory
-     4:8) is UNTESTED."
-This tests the census half of it. The same spine's line 186 states, PROVED BY ENUMERATION,
-exactly what pf/topology.py measured independently: 720 pairs at u.s = phi/2, 12 neighbours
-per vertex, 1200 triangles, 600 cells, 120-720+1200-600 = 0, and shells 1,12,32,42,32,1.
-Two repositories, two routes, same numbers.
+⛔ OUTSIDE PROSE REMOVED 120130Z, CO's order: "lets not import prose from kevins repo, our
+work is our work, just stay native and we will be fine." This file previously quoted another
+repository's text. The quotes are gone; WHAT IS MEASURED HERE IS MEASURED ON OUR OWN CARRIER
+and stands on its own. Where an outside route happens to agree, that is agreement and nothing
+more -- no words, no literals, no borrowed claims, and nothing here depends on it.
+
+This file tests F18/F19's census half on the carrier's own data: the four 12-element overlap
+shells, and the quark hexad's stated 4:8 crossing inventory.
 
 === THE BRAID IS TWO GOLDEN RATES, EACH A 12-REGULAR GRAPH ===
 The carrier has FOUR 12-element overlap shells, and ALL FOUR are 12-regular on all 120:
@@ -160,8 +161,8 @@ def main():
             "QUARK hexad's CROSSING INVENTORY IS 4 MAJOR : 8 MINOR",
             dark > 0 and shared > 0 and quark > 0,
             fault=(quark == 0), fault_must_be=False,
-            detail="dark x%d, shared x%d, quark x%d over 455 hexads. Kevin's Maths-8 "
-                   "spine calls F18/F19 UNTESTED; the census half is now tested."
+            detail="dark x%d, shared x%d, quark x%d over 455 hexads. F18/F19's census "
+                   "half is tested here on the carrier's own data."
                    % (dark, shared, quark))
 
     R.check("⚠ BUT THEY ARE THREE OF %d CENSUSES, AND THE QUARK HEXAD HAS AN "
@@ -179,11 +180,10 @@ def main():
            "enumerated ALL 3-antipodal-pair hexads -- a BROADER set. So the CENSUSES "
            "exist with the stated inventories (tested); WHICH THREE of the thirty 4:8 "
            "hexads are 'the private ones' is NOT, because I did not use the polar rings.")
-    R.note("⚑ CROSS-REPO AGREEMENT",
-           "Maths-8's spine line 186 states, PROVED BY ENUMERATION, exactly what "
-           "pf/topology.py measured independently: 720 pairs at phi/2, 12 neighbours, "
-           "1200 triangles, 600 cells, chi = 0, shells 1,12,32,42,32,1. Two "
-           "repositories, two routes, same numbers.")
+    R.note("⚑ OUR OWN INDEPENDENT ROUTE",
+           "pf/topology.py measures the same carrier from its adjacency alone: 720 pairs "
+           "at phi/2, 12 neighbours per vertex, 1200 triangles, 600 cells, chi = 0, shells "
+           "1,12,32,42,32,1. Two routes inside THIS repo, same numbers.")
     return R.report()
 
 

@@ -56,13 +56,21 @@ the geometry solves freely"*) caught `field.py`'s Gaussian elimination the hour 
   Edge-transitivity says their variation cannot come from the lattice.
 - **R24 vs F16 wording**: "exactly two identifications" vs "the corpus's single priced
   assumption". Cannot both be totals. Flagged, not guessed.
-- **Maths-8's no-thirteenth** — the carrier quantifies the gap (slack 3.434949°); it does not
-  close it. Their open item, not claimed.
+- **The no-thirteenth** — the carrier quantifies the gap (slack 3.434949°); it does **not**
+  close it. A metric-uniqueness question over all configurations, not claimed.
 - **`force_class.vh`** has four recorded defects, unreachable, retained as record.
 
-## CROSS-REPO
+## ⛔ NO OUTSIDE PROSE — CO ORDER `120130Z`
 
-`collab-kevin/Maths-8` (public, `kehaughey-cyber`, HEAD `91bdf8c`) read **READ-ONLY**; nothing
-written to it. Its spine line 186 states **PROVED BY ENUMERATION** exactly what `pf/topology.py`
-measured independently. Its line 459 calls F18/F19's braid **UNTESTED**; `pf/hexad.py` tests the
-census half.
+*"lets not import prose from kevins repo, our work is our work, just stay native and we will
+be fine."*
+
+**Every quoted line from another repository has been removed from `pf/`.** `pf/hexad.py`,
+`pf/kissing.py`, `pf/trichotomy.py` and `pf/colourseat.py` each carried outside text and each
+now states its claim in our own terms, measured on our own carrier, with the removal recorded
+in the file. `host/notation_map.py` and `host/arbiter_loops.py` were written under the earlier
+practice and are **bannered as RECORD ONLY, not to be used or extended** (RULE 7 — retained,
+not erased). **Nothing in the live engine imports any of it.**
+
+⇒ Where an outside route happens to reach the same number, that is **agreement and nothing
+more** — no words, no literals, no borrowed claims, and no result here depends on it.

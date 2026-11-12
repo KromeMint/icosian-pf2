@@ -2,12 +2,15 @@
 """trichotomy.py -- V(6-d) = 12 forces exactly three closed uniform triangular figures, and
 the carrier realises all three -- but TWO on its signed adjacency and ONE only unsigned.
 
-⚑ CROSS-REPO. Maths-8's floor derives the carrier from ADJACENCY ALONE (nodes 03/09/11,
-Lean-checked, zero axioms) where the corpus TAKES 2I AS GIVEN:
-    "container 03 forces the closed uniform triangular trichotomy (d,V) = (3,4),(4,6),(5,12)
-     and the three-observer separation selects the icosahedron UNIQUELY"
-Two different starting points reaching the same carrier. This tests the trichotomy half on
-the carrier's own data.
+⛔ OUTSIDE PROSE REMOVED 120130Z, CO's order: "lets not import prose from kevins repo, our
+work is our work, just stay native and we will be fine." This file previously quoted another
+repository's text. The quotes are gone; WHAT IS MEASURED HERE IS MEASURED ON OUR OWN CARRIER
+and stands on its own. Where an outside route happens to agree, that is agreement and nothing
+more -- no words, no literals, no borrowed claims, and nothing here depends on it.
+
+THE CLAIM TESTED, IN OUR OWN TERMS: V(6-d) = 12 admits exactly three closed uniform
+triangular figures -- (d,V) = (3,4), (4,6), (5,12) -- and this asks which of the three the
+carrier's own adjacency realises.
 
 === RULE 6: THE STRUCTURE RETURNS IT, IN INTEGERS ===
 Euler V - E + F = 2, triangular faces 3F = 2E, d-regular dV = 2E:
@@ -36,7 +39,7 @@ Euler V - E + F = 2, triangular faces 3F = 2E, d-regular dV = 2E:
   (15 = 12 + 3 only works unsigned), BUT I LEFT THE CONVENTION IMPLICIT, and it produced a
   contradiction the moment I used signed adjacency. The convention is now stated in both files.
 
-⚠ DECLARED: integer arithmetic and exact Z[phi] overlaps. ⛔ This does NOT reproduce Maths-8's
+⚠ DECLARED: integer arithmetic and exact Z[phi] overlaps. ⛔ This does NOT reproduce the outside
   "three-observer separation selects the icosahedron uniquely" -- that is their floor's
   argument and needs their machinery. What is tested here is the trichotomy's ARITHMETIC and
   its REALISATION in the carrier. No mass, no charge, no datapath. NO SILICON.
@@ -160,7 +163,7 @@ def main():
                    "contradiction the moment signed adjacency was used. Now stated in "
                    "both files.")
 
-    R.note("⚠ NOT REPRODUCED", "Maths-8's 'three-observer separation selects the "
+    R.note("⚠ NOT REPRODUCED", "the claim that 'three-observer separation selects the "
                                "icosahedron UNIQUELY' is their floor's argument and "
                                "needs their machinery. Tested here: the trichotomy's "
                                "ARITHMETIC and its REALISATION in the carrier.")

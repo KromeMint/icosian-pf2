@@ -1,4 +1,12 @@
 #!/usr/bin/env python3
+# ⛔⛔⛔ SUPERSEDED 120130Z BY CO ORDER: "lets not import prose from kevins repo, our work
+#   is our work, just stay native and we will be fine."
+#   THIS FILE IS RETAINED AS RECORD ONLY (ENGINE RULE 7) AND IS NOT TO BE USED OR EXTENDED.
+#   It was written under the earlier practice of mapping an outside repository's notation onto
+#   ours, and it carries that repository's container labels throughout. Nothing in the live
+#   engine imports it, and nothing should. Any cross-check it once provided must be re-derived
+#   on our own carrier if it is wanted.
+
 # =====================================================================================
 # arbiter_loops.py -- THE SYMMETRY BREAKING IS CURVATURE/HELICITY ON THE FOUR ARBITER
 #                     LOOPS, AND THE CARRIER IS ALREADY BUILT.

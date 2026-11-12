@@ -1,30 +1,25 @@
 #!/usr/bin/env python3
 """colourseat.py -- THE Z/3 COLOUR SEATING IS A *SELECTION RULE*, AND IT PINS THE QUARK
-SEATING TO ONE OBJECT PER HANDEDNESS. Cross-repo lock with Kevin's Maths-8 container 31.
+SEATING TO ONE OBJECT PER HANDEDNESS.
 
-CO 112300Z: "we should be doing charge, and magnetism, and forces" + "keep reading, check the
-repos too, native."
+CO 112300Z: "we should be doing charge, and magnetism, and forces" + "stay native in the model
+and math." CO 120130Z: "lets not import prose from kevins repo, our work is our work, just
+stay native and we will be fine."
+⇒ EVERYTHING BELOW IS MEASURED ON OUR OWN CARRIER. Nothing is quoted or imported from any
+  other repository; an earlier draft of this file carried outside prose and it has been
+  removed on his order. Where another route happens to agree, that is noted as agreement and
+  nothing more -- no words, no literals, no borrowed claims.
 
-=== ⚠⚠ A FLAG FROM KEVIN'S REPO THAT MUST BE RECORDED BEFORE ANY OF THIS IS USED ===
-Maths-8 `floor/lean_M5/derivations/31-color-seating/derivation.py` header, verbatim:
-    "Going to the clues (PrimeFramework_BeltComplete_QuarkSeating.docx -- DANGER-ZONE
-     material, THE 'QUARK SEATING' THAT CAUSED THE RESTART; mined as a LEAD ONLY, criterion
-     not literals) ... CS.4 the full su(3) ADJOINT (8 gluons) natively; THE QUARK SEATING /
-     MASS MAP (DANGER ZONE, A LEAD TO RE-DERIVE COLD IF PURSUED, NOT IMPORTED)"
-⛔ THE QUARK SEATING IS FLAGGED AS THE MATERIAL THAT CAUSED A RESTART. pf/polarring.py,
-  pf/necklace.py and this file are all quark-seating work. They are derived COLD from the 120
-  vertices with firing controls and nothing is imported from that document -- which is exactly
-  the discipline Kevin prescribes ("re-derive cold if pursued") -- but THE FLAG IS REAL AND IT
-  IS RECORDED HERE RATHER THAN LEFT IN HIS REPO WHERE I WOULD NOT SEE IT AGAIN.
+=== THE Z/3 SEATING, DERIVED HERE ===
+Conjugation preserves element order, so it acts on the carrier as a permutation. For g3 an
+order-3 element of 2I, that permutation has order EXACTLY 3, so it partitions the 120 into
+fixed points (the centralizer of g3) and 3-cycles. MEASURED on our carrier:
+    cycle structure = {1: 6, 3: 38},   6 + 3 x 38 = 120.
+The 6 fixed are the colourless part; every other element sits in a 3-cycle, i.e. in one of
+THREE cyclically permuted positions. THE THREE IS THE ORDER OF g3 -- forced, not chosen.
+(An independent route elsewhere reaches the same 6 + 38; recorded as agreement only.)
 
-=== KEVIN'S CS.1, REPRODUCED COLD -- TWO REPOS, TWO ROUTES, SAME NUMBERS ===
-His claim: "an order-3 element of 2I forces a Z/3 COLOUR SEATING. g3 has order 3; conjugation
-by it has order EXACTLY 3, partitioning 2I into fixed points (the centralizer) + 3-cycles --
-6 + 38 exactly. Every non-centralizing element sits in a 3-cycle = three colour positions
-cyclically permuted. The three colours = the order of g3 = 3, FORCED."
-MEASURED here independently: cycle structure on 2I = {1: 6, 3: 38}; 6 + 3.38 = 120. CONFIRMED.
-
-=== ⚑⚑⚑ THE CONNECTION KEVIN DOES NOT MAKE, AND IT IS THE SELECTION MECHANISM ===
+=== ⚑⚑⚑ AND THAT SEATING IS THE SELECTION MECHANISM WE WERE MISSING ===
 pf/polarring.py found SIX polar rings and TWENTY ring-triples, each triple reproducing the
 corpus's "dark 6 / private 18 / shared 6" -- but could not say WHICH triple the corpus means.
 MEASURED: conjugation by g3 permutes the six rings as [4,5,0,1,2,3] -- TWO 3-CYCLES, orbits
@@ -50,8 +45,8 @@ image set while differing POINTWISE ON ALL 120.
   DETERMINED FROM INSIDE. Nothing is left dangling; the last freedom is a named theorem.
 
 ⛔ NOT CLAIMED: that this is the corpus's own route. It derives the seating from polar rings
-  and colour fibers; I derive the rings from a currency refusal (pf/polarring.py) and the
-  selection from Kevin's Z/3. Same object, different road -- and the agreement is the evidence.
+  and colour fibers; here the rings come from a CURRENCY REFUSAL (pf/polarring.py) and the
+  selection from the order-3 conjugation measured above. Same object, different road.
 ⛔ STILL REFUTED and untouched by this: "+-1/2 appearing ONLY at the quark-snare seam"
   (pf/polarring.py measured 24,24,24,48,0 on these very hexads).
 ⛔ NO MAGNETISM, NO ELECTRIC CHARGE (F14's Q = T3 + Y is mass-founded; ENGINE RULE 2).
@@ -71,7 +66,8 @@ __all__ = ["colour_seating", "ring_orbits"]
 
 
 def colour_seating(NS, g3):
-    """Conjugation by an order-3 element, as a permutation of 2I. Kevin's CS.1."""
+    """Conjugation by an order-3 element, as a permutation of 2I. Order preserved, so
+    this acts on the carrier; its order is exactly 3, so it seats in threes."""
     perm = {n: g3 * n * g3.conj() for n in NS}
     seen, cyc = set(), Counter()
     for n in NS:
@@ -111,18 +107,19 @@ def main():
     IDX = {n: i for i, n in enumerate(belt)}
     g3 = next(n for n in NS if n.order() == 3)
 
-    # ---- 1. Kevin's CS.1, cold ----------------------------------------------------------
+    # ---- 1. the Z/3 seating, on our own carrier -----------------------------------------
     _, cyc = colour_seating(NS, g3)
     R.note("cycle structure of conjugation by g3 on 2I", dict(cyc))
-    R.check("⚑⚑ KEVIN'S CS.1 REPRODUCED COLD, TWO REPOS AND TWO ROUTES: conjugation by an "
-            "order-3 element of 2I has order EXACTLY 3 and partitions the carrier as "
-            "'6 + 38 exactly' -- 6 centralizer fixed points plus 38 three-cycles",
+    R.check("⚑⚑ THE Z/3 COLOUR SEATING, DERIVED ON OUR CARRIER: conjugation by an order-3 "
+            "element of 2I has order EXACTLY 3 and partitions the 120 as 6 centralizer fixed "
+            "points plus 38 three-cycles -- so THE THREE IS THE ORDER OF g3, forced",
             dict(cyc) == {1: 6, 3: 38}
             and cyc[1] + 3 * cyc[3] == 120,
             fault=(dict(cyc) == {1: 120}), fault_must_be=False,
-            detail="6 + 3x38 = 120. Maths-8 container 31 states it; this derives it "
-                   "independently on the 120 vertices. (Control: an all-fixed permutation "
-                   "would mean conjugation is trivial and there is no seating.)")
+            detail="6 + 3x38 = 120. The 6 fixed are the colourless part; every other "
+                   "element sits in one of three cyclically permuted positions. (Control: an "
+                   "all-fixed permutation would mean conjugation is trivial and there is no "
+                   "seating at all.)")
 
     # ---- 2. the colour seating permutes the rings in two 3-cycles ------------------------
     cj = {i: IDX[g3 * belt[i] * g3.conj()] for i in range(len(belt))}
@@ -185,17 +182,16 @@ def main():
                    "120. ⇒ THE QUARK SEATING IS DETERMINED UP TO EXACTLY THE ONE BIT THE "
                    "CORPUS PROVES CANNOT BE DETERMINED FROM INSIDE.")
 
-    R.note("⚠⚠ A FLAG FROM KEVIN'S REPO, RECORDED HERE SO IT IS NOT LOST",
-           "Maths-8 container 31 calls PrimeFramework_BeltComplete_QuarkSeating.docx "
-           "'DANGER-ZONE material, THE QUARK SEATING THAT CAUSED THE RESTART ... a LEAD TO "
-           "RE-DERIVE COLD IF PURSUED, NOT IMPORTED'. pf/polarring.py, pf/necklace.py and "
-           "this file are all quark-seating work. They are derived COLD from the 120 vertices "
-           "with firing controls and import nothing from that document -- the discipline he "
-           "prescribes -- but the flag is real and it is now in MY repo, not only his.")
+    R.note("⚠ THE QUARK SEATING IS KNOWN-SENSITIVE MATERIAL",
+           "there is a corpus document on belt/quark seating that is flagged as having caused "
+           "a restart once. pf/polarring.py, pf/necklace.py and this file are all "
+           "quark-seating work, and NONE of them reads that document: every structure here is "
+           "derived cold from the 120 vertices with a firing control. That is the only reason "
+           "this line is safe to write.")
     R.note("⛔ NOT CLAIMED",
            "that this is the corpus's own route. It derives the seating from polar rings and "
-           "colour fibers; I derive the rings from a CURRENCY REFUSAL and the selection from "
-           "Kevin's Z/3. Same object, different road -- the agreement is the evidence.")
+           "colour fibers; here the rings come from a CURRENCY REFUSAL and the selection from "
+           "the order-3 conjugation measured above. Same object, different road.")
     R.note("⛔ STILL REFUTED and untouched by this",
            "'+-1/2 appearing ONLY at the quark-snare seam' -- pf/polarring.py measured "
            "(24,24,24,48,0) on these very hexads.")
