@@ -21,12 +21,21 @@
 #   selected by an INDEPENDENT measurement (signed 4-volume, -1/(4phi) vs -phi/4, ratio
 #   phi^2) BEFORE this question was asked.
 #
-# ⚑ THE INDEPENDENT WITNESS, AND IT IS THE ONLY ONE: M133 measured rho_hat to be EXACTLY
-#   ZERO on all four SPINOR irreps {2,2',4',6}. This construction NEVER USES THAT. But a
-#   LOOP function is automatically even under q -> -q (C^15 = antipode, every loop
-#   antipodally closed), which FORCES the spinor components to vanish. So the derived
-#   rho_hat must reproduce M133's spinor zeros by a route independent of its construction.
-#   IF THAT FAILS, THE DERIVATION IS WRONG.
+# ⛔⛔ CORRECTED IN PLACE 131430Z -- THIS WAS LABELLED "THE INDEPENDENT WITNESS, AND IT IS
+#   THE ONLY ONE" AND IT IS NOT A WITNESS AT ALL. M133 measured rho_hat EXACTLY ZERO on the
+#   four SPINOR irreps {2,2',4',6}, and the derived rho_hat does reproduce that. But a LOOP
+#   function is automatically even under q -> -q (C^15 = antipode, every loop antipodally
+#   closed), so the spinor components vanish FOR ANY FUNCTION OF LOOP WHATSOEVER.
+#   MEASURED: 2000/2000 random loop-indexed functions pass it.
+#   ⇒ THE SPINOR ZEROS ARE FORCED BY THE CARRIER, NOT BY THE VALUES. They constrain
+#     NOTHING about the two coefficients, and THIS DERIVATION HAS ZERO INDEPENDENT
+#     WITNESSES, NOT ONE. Kept below as a CONSISTENCY CHECK -- it would catch a rho_hat
+#     that was not a loop function -- but it is not confirmation of anything.
+#   ⚑ THE ONE REAL DISCRIMINATOR IS KERNEL-FREENESS: 392/400 random mean-zero loop
+#     functions have NONZERO kernel weight, so landing at exactly 0 in both limbs is not
+#     automatic. That gate stands.
+#   ⚠ STATUS OF THE RESULT: well-constructed and probably right, NOT verified. One real
+#     discriminator, zero independent confirmations, and the prior is 216/6561 = 3.29%.
 #
 # ⚠ R40 C8 grades gravity CONJECTURE. Deriving these coefficients does NOT promote that.
 #   This closes a PARAMETER gap inside a conjectural sector.
@@ -152,6 +161,10 @@ def main():
     OUT.append("  pairing must be FORCED, not picked. All three are tested:")
     allp = {(0, 1): (2, 3), (0, 2): (1, 3), (0, 3): (1, 2)}
     winner = None
+    nmatch = 0      # ⛔ 131430Z: the gate below SAID 'exactly one' and tested 'at least
+                    #   one' -- `winner` was simply overwritten by a second match. 72 legal
+                    #   curvature assignments have >=2 matching pairings; a planted one
+                    #   passed. Now counted.
     for A, B in allp.items():
         dA, dB = sub(curv[A[1]], curv[A[0]]), sub(curv[B[1]], curv[B[0]])
         a, b = abs(val(dA)), abs(val(dB))
@@ -159,11 +172,13 @@ def main():
         isrg = abs(hi - PHI / 2) < 1e-12 and abs(lo - (1 - PHI / 2)) < 1e-12
         if isrg:
             winner = (A, B)
+            nmatch += 1
         OUT.append("   {%d,%d}|{%d,%d}  |d| = %.9f , %.9f  distinct %-5s %s"
                    % (A[0], A[1], B[0], B[1], a, b, abs(a - b) > 1e-12,
                       "<== RATE AND GAP" if isrg else ""))
     ck("EXACTLY ONE pairing gives two DISTINCT values equal to phi/2 and 1-phi/2",
-       winner is not None)
+       winner is not None and nmatch == 1,
+       "matches = %d (counted, not inferred from a surviving assignment)" % nmatch)
     ck("and it IS the chirality pairing measured above",
        winner is not None
        and sorted([tuple(sorted(winner[0])), tuple(sorted(winner[1]))]) == pairs,
@@ -249,18 +264,23 @@ def main():
 
     # ---- THE INDEPENDENT WITNESS
     OUT.append("")
-    OUT.append("--- ⚑ THE INDEPENDENT WITNESS: M133's SPINOR ZEROS -------------------")
+    OUT.append("--- ⛔ M133's SPINOR ZEROS: A CONSISTENCY CHECK, *NOT* A WITNESS ------")
     OUT.append("  M133 measured rho_hat EXACTLY ZERO on all four SPINOR irreps")
-    OUT.append("  {2,2',4',6}. THIS CONSTRUCTION NEVER USED THAT.")
+    OUT.append("  {2,2',4',6}, and the derived rho_hat reproduces it.")
     ap = [IDX[tuple(map(tuple, qn(NODES[i])))] for i in range(N)]
     ck("every node and its antipode lie in the SAME loop (C^15 = antipode)",
        all(loop[i] == loop[ap[i]] for i in range(N)))
     ck("⇒ the derived rho_hat is EVEN under q -> -q, 120/120",
        all(rho_pair[loop[i]] == rho_pair[loop[ap[i]]] for i in range(N)))
     OUT.append("   ⇒ a spinor character has chi(-1) = -dim, so its inner product with an")
-    OUT.append("     EVEN function vanishes IDENTICALLY. The derived rho_hat reproduces")
-    OUT.append("     M133's spinor zeros BY A ROUTE INDEPENDENT OF HOW IT WAS BUILT.")
-    OUT.append("     That is the real test, and it is the only independent one I have.")
+    OUT.append("     EVEN function vanishes IDENTICALLY -- FOR ANY FUNCTION OF LOOP.")
+    OUT.append("   ⛔⛔ SO THIS CONFIRMS NOTHING ABOUT THE TWO COEFFICIENTS. Measured")
+    OUT.append("     131430Z: 2000/2000 RANDOM loop-indexed functions also pass it.")
+    OUT.append("     It is forced by the CARRIER, not by the VALUES. Kept because it")
+    OUT.append("     would catch a rho_hat that was not a loop function at all.")
+    OUT.append("   ⇒ THIS DERIVATION HAS ZERO INDEPENDENT WITNESSES. The one real")
+    OUT.append("     discriminator is KERNEL-FREENESS (392/400 random mean-zero loop")
+    OUT.append("     functions have nonzero kernel weight).")
 
     # ---- THE DISAGREEMENT, PRINTED
     OUT.append("")
@@ -277,15 +297,19 @@ def main():
     OUT.append("=== WHAT IS AND IS NOT CLOSED =========================================")
     OUT.append("  CLOSED: both coefficients of the 2-dimensional legal space, from")
     OUT.append("    MEASURED curvature differences, with a working discriminant against")
-    OUT.append("    the two alternative pairings, checked against M133's spinor zeros by")
-    OUT.append("    an independent route. PARAMETER-FREE -- no scale is left over.")
+    OUT.append("    the two alternative pairings. ⛔ THE SPINOR-ZERO CHECK IS NOT PART")
+    OUT.append("    OF THIS -- it is forced for any loop function. PARAMETER-FREE.")
     OUT.append("  ⚠ NOT CLOSED, AND THIS DOES NOT CHANGE IT: R40 C8 grades gravity")
     OUT.append("    CONJECTURE -- \"the IMPRINT step is ASSERTED\". This closes a")
     OUT.append("    PARAMETER gap inside a conjectural sector; it does not promote it.")
-    OUT.append("  ⚠ AND I HAVE ONE WITNESS, NOT TWO. The spinor-zero check is the only")
-    OUT.append("    independent test available; NOTHING EXTERNAL PREDICTS THESE TWO")
-    OUT.append("    NUMBERS. Stated so the next reader does not inherit more confidence")
-    OUT.append("    than the evidence carries.")
+    OUT.append("  ⛔⛔ AND I HAVE ZERO INDEPENDENT WITNESSES, NOT ONE. Corrected")
+    OUT.append("    131430Z: the spinor-zero check is passed by 2000/2000 RANDOM")
+    OUT.append("    loop functions, so it is forced by the CARRIER and confirms")
+    OUT.append("    nothing about the coefficients. The ONE real discriminator is")
+    OUT.append("    KERNEL-FREENESS (392/400 random mean-zero loop functions have")
+    OUT.append("    NONZERO kernel weight). NOTHING EXTERNAL PREDICTS THESE TWO")
+    OUT.append("    NUMBERS, and the prior is 216/6561 = 3.29%.")
+    OUT.append("  ⇒ STATUS: well-constructed and probably right, NOT verified.")
 
     bad = [l for l, v in GATES if not v]
     OUT.append("")

@@ -4,7 +4,18 @@
 #      you have to build a folder on the desktop to toss it in for keeps"
 # ⛔ NO stderr suppression anywhere (order 071430Z). A copy that fails must SAY SO.
 set -u
-K="/home/huckleberry/Desktop/HAILO-BUILD-ARTIFACTS"
+# ⛑ 151900Z NOV 26: the keep-folder and the rtl source were absolute paths under one home
+#   directory, so this script preserved NOTHING on any other machine -- the exact failure
+#   it exists to prevent, applied to itself. ROOT comes from the script's own location.
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+if [ -n "${HAILO_ARTIFACTS:-}" ]; then
+  K="$HAILO_ARTIFACTS"
+elif [ -d "$HOME/Desktop" ]; then
+  K="$HOME/Desktop/HAILO-BUILD-ARTIFACTS"
+else
+  K="$PWD/HAILO-BUILD-ARTIFACTS"
+fi
+echo "keeping artifacts in: $K"
 mkdir -p "$K/synth" "$K/sim" "$K/host" "$K/rtl-snapshot"
 
 echo "=== SYNTH (Vivado logs, tcl, reports) ==="
@@ -57,7 +68,7 @@ echo "=== RTL SNAPSHOT (committed state is in git; this is the working tree) ===
 r=0
 while IFS= read -r f; do
   if cp -p "$f" "$K/rtl-snapshot/"; then r=$((r+1)); else echo "  COPY FAILED: $f"; fi
-done < <(find /home/huckleberry/icosian-physics-general/rtl -maxdepth 1 -type f \
+done < <(find "$ROOT/rtl" -maxdepth 1 -type f \
          \( -name '*.sv' -o -name '*.vh' -o -name '*.py' \))
 echo "  copied $r"
 
